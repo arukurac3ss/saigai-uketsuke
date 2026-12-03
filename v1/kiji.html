@@ -1,1 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>避難所の受付は、その人が薬を切らしていることを聞かない ｜ 図解版</title>
+<style>
+:root{
+  --ink:#16283C; --ink2:#4A5B6E; --ink3:#7C8A99;
+  --paper:#E7EAE4; --card:#FFFFFF; --line:#C9D0C7; --line2:#E2E6DF;
+  --med:#00713C; --med-soft:#E4F0E8;
+  --adm:#1B5FA8; --adm-soft:#E3ECF6;
+  --urgent:#C41230; --urgent-soft:#FBE8EB;
+  --warn:#B87400; --warn-soft:#FBF1DC;
+  --sans:"Hiragino Kaku Gothic ProN","Yu Gothic Medium","Noto Sans JP","Meiryo",system-ui,sans-serif;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.95;font-feature-settings:"palt"}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;color:var(--ink3);letter-spacing:.06em;margin-bottom:14px}
+h1{font-family:var(--mincho);font-weight:600;font-size:clamp(24px,4.6vw,34px);line-height:1.5;margin:0 0 20px;letter-spacing:.01em}
+.byline{font-size:13.5px;color:var(--ink2)}
+main{padding:12px 0 80px}
+h2{font-family:var(--mincho);font-weight:600;font-size:22px;line-height:1.5;margin:64px 0 18px;padding-top:26px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0;padding-top:0;margin-top:40px}
+p{margin:0 0 20px}
+strong{font-weight:700;color:var(--ink)}
+ul{padding-left:1.3em;margin:0 0 22px}
+li{margin-bottom:6px}
+.note b{color:var(--ink);font-weight:700}
+.note{font-size:13.5px;color:var(--ink2);background:var(--card);border-left:3px solid var(--line);padding:12px 16px;margin:0 0 22px;border-radius:0 6px 6px 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:36px 0 10px}
+.summary p{margin:0 0 14px;font-size:15px}
+.summary p:last-child{margin-bottom:0}
+.sumhd{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.08em;margin:0 0 14px;padding:0;border:0}
+.toc{margin:20px 0 10px;padding:18px 22px;border:1px solid var(--line);border-radius:10px;background:transparent}
+.tochd{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.08em;margin:0 0 10px;padding:0;border:0}
+.toc ol{margin:0;padding-left:1.5em;font-size:14.5px;line-height:1.9}
+.toc li{margin:0}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{border-bottom-color:var(--ink)}
+.pull{font-family:var(--mincho);font-size:20px;line-height:1.7;margin:30px 0;padding:0 0 0 18px;border-left:3px solid var(--med);color:var(--ink)}
+
+/* 図 */
+figure.fig{margin:34px -20px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 20px 16px}
+@media(min-width:780px){figure.fig{margin:34px -40px;border:1px solid var(--line);border-radius:10px;padding:26px 30px 18px}}
+figure.fig svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+figure.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:560px){.pair{grid-template-columns:1fr}}
+figcaption{font-size:13px;color:var(--ink2);margin-top:14px;line-height:1.7}
+figcaption b{color:var(--ink);font-weight:700}
+figcaption b:first-child{margin-right:8px}
+
+/* 表 */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 10px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:var(--line2);font-weight:700;font-size:12.5px}
+td.c{text-align:center;font-size:15px}
+.tbl{overflow-x:auto;margin:0 -20px 20px;padding:0 20px}
+.tbl table{min-width:560px}
+tr.me td{background:var(--med-soft);font-weight:700}
+.o{color:var(--med)} .x{color:var(--ink3)} .d{color:var(--warn)}
+
+footer{padding:30px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+a{color:var(--adm)}
+@media print{body{background:#fff}figure.fig{break-inside:avoid;border:1px solid var(--line);margin:24px 0}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">災害時支援受付システム（試作）── 問題提起</div>
+    <h1>避難所の受付は、その人が薬を切らしていることを聞かない</h1>
+    <div class="byline">2026年9月　札幌のソフトウェアエンジニアが、調べて、作って、考えたこと</div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="summary">
+  <h2 class="sumhd">この記事について</h2>
+  <p>避難所の受付は、名前と住所を聞きますが、その人が薬を切らしていることは聞きません。聞いても、次に何をするかが決まっていません。調べてみると、被災者を登録する仕組みも、医療者どうしをつなぐ仕組みもありましたが、<strong>登録された人の困りごとが医療者に流れていく経路</strong>が見つかりませんでした。</p>
+  <p>そこで、受付を入口にして、被災していない地域の医師につなぐ仕組みを考え、動く試作を作りました。ただ、中心となる機能はまだ実装できていません。</p>
+  <p>私は医師でも自治体職員でもありません。<strong>この構想を引き取ってくれる人をさがしています。</strong></p>
+</section>
+
+<nav class="toc">
+  <h2 class="tochd">目次</h2>
+  <ol id="tocList"></ol>
+</nav>
+
+<h2>郵便局の記事から始まった</h2>
+<p>石川県七尾市の南大吞郵便局が、オンライン診療の拠点になっているという記事を読んだ。総務省の「郵便局等の公的地域基盤連携推進事業」の第1号で、週2回の予約制。局員がPCの操作を手伝う。本人確認は、マイナンバーカードを画面越しに見せる。</p>
+<p>面白いと思ったのは、最後のところだった。カードを撮影して保存するのではなく、その場で見せて、終わり。記録を残さない本人確認。</p>
+<p>これを災害時に持ち込めないか、と考えはじめた。そして、調べて、動く試作まで作った。以下はその過程で分かったことと、作りながら迷ったことです。</p>
+
+<h2>避難所の受付が聞いていないこと</h2>
+<p>避難所の受付では、名前と住所と家族構成を書く。内閣府の作業グループがまとめた被災者アセスメント調査票には、基本情報・被災状況・現在の状況・医療サポート・要配慮者情報という項目が並んでいる。項目としては、医療のことも入っている。</p>
+<p>ただ、それは行政の記録として集められる。集められたあと、その人が今日じゅうに血圧の薬を飲めるかどうかは、別の話になる。</p>
+<p>受付に立っている人は、その場では判断しない。しても、次に何をすればいいのかが決まっていない。</p>
+
+<h2>名簿に載らない人たち</h2>
+<p>2016年の熊本地震では、車中泊を経験した人が68.3%いた。避難者数の集計に車中泊は含まれず、どこに誰がいるのか把握が難しかった。</p>
+<p>能登半島地震では、NTTドコモが避難所にタブレットを提供し、2024年2月時点で23か所で運用されていた。回線と端末は、実際に届いている。</p>
+<p>2025年12月に公表された首都直下地震の被害想定では、死者1.8万人、医療の「要対処人口」は最大8.6万人とされている。</p>
+<p>数字だけ並べると同じ問題に見えるが、都市の型で姿が違う。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="都市の型ごとに、受付を通らない人の姿が違う">
+  <style>
+    .t{font-size:13px;fill:var(--ink)} .s{font-size:11.5px;fill:var(--ink2)} .h{font-size:14px;font-weight:700;fill:var(--ink)}
+    .box{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+  </style>
+  <!-- 3 columns -->
+  <g transform="translate(6,8)">
+    <rect class="box" x="0" y="0" width="212" height="182" rx="8"/>
+    <text class="h" x="16" y="30">車社会の地方都市</text>
+    <text class="s" x="16" y="50">熊本地震</text>
+    <!-- car icons -->
+    <g transform="translate(16,70)" fill="var(--adm)">
+      <rect x="0" y="10" width="34" height="16" rx="4"/><rect x="6" y="2" width="20" height="10" rx="3"/>
+      <circle cx="8" cy="28" r="4" fill="var(--ink)"/><circle cx="26" cy="28" r="4" fill="var(--ink)"/>
+    </g>
+    <g transform="translate(60,70)" fill="var(--adm)">
+      <rect x="0" y="10" width="34" height="16" rx="4"/><rect x="6" y="2" width="20" height="10" rx="3"/>
+      <circle cx="8" cy="28" r="4" fill="var(--ink)"/><circle cx="26" cy="28" r="4" fill="var(--ink)"/>
+    </g>
+    <g transform="translate(104,70)" fill="var(--adm)">
+      <rect x="0" y="10" width="34" height="16" rx="4"/><rect x="6" y="2" width="20" height="10" rx="3"/>
+      <circle cx="8" cy="28" r="4" fill="var(--ink)"/><circle cx="26" cy="28" r="4" fill="var(--ink)"/>
+    </g>
+    <text class="t" x="16" y="140">車中泊が主役になる</text>
+    <text class="s" x="16" y="160">駐車場が広く、車を持つ人が多い</text>
+  </g>
+  <g transform="translate(234,8)">
+    <rect class="box" x="0" y="0" width="212" height="182" rx="8"/>
+    <text class="h" x="16" y="30">大都市</text>
+    <text class="s" x="16" y="50">首都直下地震の想定</text>
+    <g transform="translate(16,62)" fill="var(--adm)">
+      <rect x="0" y="18" width="18" height="34"/><rect x="24" y="6" width="18" height="46"/><rect x="48" y="24" width="18" height="28"/><rect x="72" y="0" width="18" height="52"/><rect x="96" y="12" width="18" height="40"/>
+    </g>
+    <text class="t" x="16" y="140">規模が桁違いになる</text>
+    <text class="s" x="16" y="160">帰宅困難者、高層階の在宅避難</text>
+  </g>
+  <g transform="translate(462,8)">
+    <rect class="box" x="0" y="0" width="212" height="182" rx="8"/>
+    <text class="h" x="16" y="30">積雪寒冷地</text>
+    <text class="s" x="16" y="50">北海道胆振東部地震</text>
+    <g transform="translate(16,64)" fill="none" stroke="var(--adm)" stroke-width="2.4" stroke-linecap="round">
+      <path d="M20 4v40M0 24h40M6 10l28 28M34 10L6 38"/>
+      <path d="M72 4v40M52 24h40M58 10l28 28M86 10L58 38"/>
+    </g>
+    <text class="t" x="16" y="140">停電と寒さ。全道停電64時間</text>
+    <text class="s" x="16" y="160">車中泊は排気管が雪で塞がる</text>
+  </g>
+  <!-- common line -->
+  <rect x="6" y="208" width="668" height="44" rx="6" fill="var(--med-soft)"/>
+  <text class="h" x="340" y="236" text-anchor="middle" fill="var(--med)">共通するのは一点だけ ── 避難所の名簿に載らない人に、医療が届かない</text>
+</svg>
+<figcaption><b>図1</b>都市の型ごとに、受付を通らない人の姿は違う。</figcaption>
+</figure>
+
+<h2>これまで、薬が切れたらどうしていたか</h2>
+<p>では、名簿に載らない人が薬を切らしたとき、これまではどうしていたのか。経路は、すでにある。自治体の案内では、かかりつけに連絡する、避難所の救護所に相談する、避難所のスタッフに相談する、の3つが挙げられている。お薬手帳があれば処方箋なしで薬局が渡せる特例もあり、東日本大震災でも能登半島地震でも適用された。</p>
+<p>ただ、調べていて引っかかったことが4つあった。</p>
+<p><strong>1. 緊急医療救護所は、避難所ではなかった。</strong>荒川区が配っているチラシに、はっきり書いてある。「※避難所ではありません」。開設されるのは病院の前などで、荒川区の場合は6か所。うち5か所が病院前、1か所が小学校だ。<strong>避難所にいる人は、そこまで移動しなければならない。</strong>車中泊の人はなおさらだ。</p>
+<p><strong>2. そこは、外傷のための場所だった。</strong>発災からおおむね6時間〜72時間、トリアージと応急処置、重症者・中等症者の搬送を行う。区分は赤・黄・緑で、緑は「歩行可能で、今すぐの処置や搬送の必要ないもの」。薬が切れた人は、そのどれにも入らない。</p>
+<p><strong>3. 避難所の医療救護所は、72時間以降だった。</strong>品川区の例では、発災後72時間以降からおおむね1週間までの間、区立学校等13か所の保健室等に設置される。区内の避難所はもっと多いので、全部には置かれない。</p>
+<p><strong>4. その間、通常の診療は行われない。</strong>荒川区のチラシにはこうある。緊急医療救護所の開設時は、原則として一部の医療機関を除き、通常診療は行われません、と。つまり「かかりつけに連絡する」という1つ目の選択肢が、災害直後にはいちばん使いにくい。</p>
+<p>時間軸で並べると、こうなる。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="発災からの時間と、それぞれの医療の窓口が動く期間">
+  <style>
+    .t{font-size:13px;fill:var(--ink)} .s{font-size:11.5px;fill:var(--ink2)} .h{font-size:12.5px;font-weight:700;fill:var(--ink)}
+    .ax{stroke:var(--ink3);stroke-width:1}
+  </style>
+  <line class="ax" x1="160" y1="40" x2="664" y2="40"/>
+  <g class="s" text-anchor="middle">
+    <text x="160" y="28">発災</text>
+    <text x="214" y="28">6時間</text>
+    <text x="420" y="28">72時間</text>
+    <text x="644" y="28">1週間</text>
+  </g>
+  <g stroke="var(--ink3)" stroke-width="1"><line x1="160" y1="36" x2="160" y2="44"/><line x1="214" y1="36" x2="214" y2="44"/><line x1="420" y1="36" x2="420" y2="44"/><line x1="644" y1="36" x2="644" y2="44"/></g>
+  <rect x="214" y="52" width="206" height="150" fill="var(--urgent)" opacity=".06"/>
+  <g>
+    <text class="h" x="6" y="76">緊急医療救護所</text>
+    <rect x="214" y="60" width="206" height="24" rx="4" fill="var(--adm)"/>
+    <text class="s" x="317" y="77" text-anchor="middle" style="fill:#fff;font-weight:700">外傷のトリアージ（赤・黄・緑）</text>
+    <text class="s" x="424" y="77" style="fill:var(--urgent)">※ 避難所ではない（病院の前など）</text>
+  </g>
+  <g>
+    <text class="h" x="6" y="116">避難所の医療救護所</text>
+    <rect x="420" y="100" width="224" height="24" rx="4" fill="var(--adm)" opacity=".55"/>
+    <text class="s" x="532" y="117" text-anchor="middle" style="fill:#fff;font-weight:700">一部の避難所だけ（品川区13か所）</text>
+  </g>
+  <g>
+    <text class="h" x="6" y="156">かかりつけの診療所</text>
+    <rect x="160" y="140" width="260" height="24" rx="4" fill="none" stroke="var(--ink3)" stroke-dasharray="4 3"/>
+    <text class="s" x="290" y="157" text-anchor="middle">一部の医療機関を除き、通常診療は行われない</text>
+    <rect x="420" y="140" width="224" height="24" rx="4" fill="var(--line2)"/>
+    <text class="s" x="532" y="157" text-anchor="middle">順次再開</text>
+  </g>
+  <g>
+    <text class="h" x="6" y="196" style="fill:var(--urgent)">持ち出した薬が切れる</text>
+    <path d="M160 192 L420 192" stroke="var(--urgent)" stroke-width="2"/>
+    <circle cx="420" cy="192" r="6" fill="var(--urgent)"/>
+    <text class="s" x="432" y="196" style="fill:var(--urgent)">3日分なら、ここ</text>
+    <text class="s" x="160" y="216">持ち出せていなければ、もっと早い</text>
+  </g>
+  <g>
+    <text class="h" x="6" y="256" style="fill:var(--med)">この試作</text>
+    <rect x="160" y="240" width="484" height="24" rx="4" fill="var(--med)"/>
+    <text class="s" x="402" y="257" text-anchor="middle" style="fill:#fff;font-weight:700">発災直後から。全避難所と、車中泊・在宅にも</text>
+  </g>
+  <text class="s" x="160" y="290">救護所が立ち上がったら、そちらへ引き継ぐ。避難所から動けない人を、その場で受ける。</text>
+</svg>
+<figcaption><b>図2</b>発災6〜72時間の緊急医療救護所は外傷のための場所で、避難所の医療救護所は72時間以降に一部だけ開く。薬が切れるのは、その谷間にあたる。</figcaption>
+</figure>
+
+<p>熊本地震では死者276人のうち221人が災害関連死で、その大半が70歳以上だった。緑に見えて、数日後に亡くなる人がいる。</p>
+<p><strong>この谷間を埋めるものが、すでにあるのではないか。</strong>そう思って、調べた。</p>
+
+<h2>既存の仕組みを調べた</h2>
+<p>先に、すでにあるものを調べた。公開されている資料で確認できた範囲を表にする。いちばん下の行が、私が作った試作（詳しくは後半）です。</p>
+
+<div class="tbl">
+<table>
+<tr><th></th><th>名簿を<br>つくる</th><th>車中泊・在宅<br>を登録する</th><th>医療の困りごと<br>を聞き取る</th><th>医師に<br>つなぐ</th><th>薬を<br>手配する</th><th>安否照会<br>に答える</th></tr>
+<tr><td>クラウド型被災者支援システム<br><span class="x">内閣府／J-LIS</span></td><td class="c o">○</td><td class="c d">△</td><td class="c d">△</td><td class="c x">×</td><td class="c x">×</td><td class="c d">△</td></tr>
+<tr><td>D-VICS</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td></tr>
+<tr><td>らくらく避難所くん</td><td class="c o">○</td><td class="c o">○</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td></tr>
+<tr><td>Googleパーソンファインダー</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td></tr>
+<tr><td>J-anpi</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c o">○</td></tr>
+<tr><td>EMIS</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td><td class="c x">×</td></tr>
+<tr class="me"><td>この試作</td><td class="c d">△</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td><td class="c o">○</td></tr>
+</table>
+</div>
+<p class="note"><b>表の読み方</b>　<span class="o">○</span>＝できる　<span class="d">△</span>＝一部だけ、または他のシステムと組み合わせて　<span class="x">×</span>＝公開情報の範囲では確認できなかった<br>
+×は、できないと断定するものではありません。誤りがあればご指摘ください。この試作の「名簿をつくる」が△なのは、受付票は出せるものの、入退所の管理そのものは既存システムに任せる前提だからです。</p>
+
+<p><strong>D-VICS</strong>は特に近い。厚生労働科学特別研究事業で開発されたもので、LINEの中でアセスメント調査票を入力でき、チャットボットで安否確認や避難場所の登録ができる。CSVで出せるので、台帳を持つシステムとも連携できる。</p>
+<p><strong>この試作が足したいのは、その先の1歩だ。</strong>聞き取ったニーズを行政や保健の側に集約するところまでは、D-VICSがやっている。集約されたあと、その人を医師につなぐところが空いている。逆に言えば、D-VICSに医療への導線を足すのでも目的は果たせる。私が作ったものである必要はない。</p>
+<p><strong>らくらく避難所くん</strong>も、受付の中で在宅避難や車中泊の状況を登録でき、避難所に来ない住民の安否確認ができる。受付のところは、かなり作り込まれている。すでに自治体に導入されているものに医療の導線を足すほうが、新しいものを1から入れてもらうより現実的だとも思う。</p>
+<p><strong>EMIS</strong>（広域災害・救急医療情報システム）は、医療機関の被災状況やDMATの活動を関係者間で共有する。利用者は厚生労働省・都道府県・医療機関・医療支援チームで、避難所にいる個人は登場しない。</p>
+
+<h2>5年前に、同じことを考えた人がいた</h2>
+<p>調べているうちに、新聞記事に行き当たった。</p>
+<p>2021年、DMATの隊員で神戸学院大の中田敬司教授（災害医療）らが、避難所の人を地元の医療機関にオンライン診療してもらい、薬が届く仕組みを考案していた。避難所ではかかりつけ医の診察を受けることが難しく、薬の処方が受けられない場合も多い、と記事にはある。</p>
+<p class="pull">私が言おうとしていたことと、同じだ。</p>
+<p>しかも実地で試している。2020年7月の九州豪雨で被害が出た熊本県人吉・球磨地域の避難所で、電話を使って試行。車が浸水して通院できない人たちが受診し、薬が届いたという。</p>
+<p>仕組みはこうだ。被災地でオンライン診療に対応し、いち早く復旧した医療機関をリスト化して避難所に掲示する。受診を希望する人はその中から医療機関を選ぶ。避難所に薬を届けられる薬局のリストも作り、医師は近くの薬局に処方箋を送る。</p>
+<p>考えたことは、新しくなかった。ただ、違うところが3つある。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 680 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中田教授らの仕組みと、この試作の違い">
+  <style>
+    .t{font-size:13px;fill:var(--ink)} .s{font-size:11.5px;fill:var(--ink2)} .h{font-size:13px;font-weight:700;fill:var(--ink)}
+    .box{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+    .ar{fill:none;stroke:var(--ink3);stroke-width:1.6;marker-end:url(#ah5)}
+  </style>
+  <defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink3)"/></marker></defs>
+
+  <text class="h" x="6" y="20">中田教授らの仕組み（2021）</text>
+  <rect class="box" x="6" y="30" width="150" height="46" rx="8"/>
+  <text class="t" x="81" y="50" text-anchor="middle">避難所に掲示</text>
+  <text class="s" x="81" y="66" text-anchor="middle">復旧した医療機関のリスト</text>
+  <path class="ar" d="M156 53H196"/>
+  <rect class="box" x="198" y="30" width="140" height="46" rx="8" style="fill:var(--warn-soft);stroke:var(--warn)"/>
+  <text class="t" x="268" y="50" text-anchor="middle">本人が選ぶ</text>
+  <text class="s" x="268" y="66" text-anchor="middle">どの医療機関にかかるか</text>
+  <path class="ar" d="M338 53H378"/>
+  <rect class="box" x="380" y="30" width="150" height="46" rx="8"/>
+  <text class="t" x="455" y="50" text-anchor="middle">被災地の医療機関</text>
+  <text class="s" x="455" y="66" text-anchor="middle">いち早く復旧したところ</text>
+  <path class="ar" d="M530 53H570"/>
+  <rect class="box" x="572" y="30" width="102" height="46" rx="8"/>
+  <text class="t" x="623" y="57" text-anchor="middle">近くの薬局へ</text>
+
+  <line x1="6" y1="108" x2="674" y2="108" stroke="var(--line)" stroke-width="1"/>
+
+  <text class="h" x="6" y="140" style="fill:var(--med)">この試作</text>
+  <rect class="box" x="6" y="150" width="150" height="46" rx="8"/>
+  <text class="t" x="81" y="170" text-anchor="middle">受付・巡回</text>
+  <text class="s" x="81" y="186" text-anchor="middle">聞き取って番号を出す</text>
+  <path class="ar" d="M156 173H196"/>
+  <rect class="box" x="198" y="150" width="140" height="46" rx="8" style="fill:var(--med-soft);stroke:var(--med)"/>
+  <text class="t" x="268" y="170" text-anchor="middle">自動で割り当て</text>
+  <text class="s" x="268" y="186" text-anchor="middle">待ち時間の長い順に</text>
+  <path class="ar" d="M338 173H378"/>
+  <rect class="box" x="380" y="150" width="150" height="46" rx="8"/>
+  <text class="t" x="455" y="170" text-anchor="middle">被災していない地域</text>
+  <text class="s" x="455" y="186" text-anchor="middle">全国の医師プール</text>
+  <path class="ar" d="M530 173H570"/>
+  <rect class="box" x="572" y="150" width="102" height="46" rx="8"/>
+  <text class="t" x="623" y="177" text-anchor="middle">薬局・配送</text>
+
+  <rect x="6" y="222" width="330" height="66" rx="8" fill="var(--warn-soft)"/>
+  <text class="s" x="20" y="244">被災地に頼ると、その地域が大きく被災したときに</text>
+  <text class="s" x="20" y="260">成り立たない。ただし地元の医師は土地勘があり、</text>
+  <text class="s" x="20" y="276">かかりつけである可能性も高い。</text>
+  <rect x="344" y="222" width="330" height="66" rx="8" fill="var(--med-soft)"/>
+  <text class="s" x="358" y="244">全国から集めれば、規模の制約がなくなる。ただし</text>
+  <text class="s" x="358" y="260">初対面の医師になる。どちらが良いという話ではなく、</text>
+  <text class="s" x="358" y="276">両方あっていい。</text>
+</svg>
+<figcaption><b>図3</b>2021年に考案された仕組みとの違い。誰が診るか、どう選ぶか、入口はどこか。</figcaption>
+</figure>
+
+<p>記事には「各地の医師会などに協力を呼びかけ、災害関連死の防止につなげたい」とある。広域化の意図は、はじめからあったようだ。</p>
+<p>5年経って、この仕組みがサービスとして動いているのを私は見つけられなかった。私の探し方が悪いのかもしれないし、どこかで止まっているのかもしれない。<strong>もし続きをご存じの方がいたら、教えてください。</strong></p>
+
+<h2>避難者から見ると、どうなっているか</h2>
+<p>避難している本人は、これらのサービスにどこで出会うのか。</p>
+
+<div class="tbl">
+<table>
+<tr><th></th><th>どこで出会うか</th><th>何をするか</th></tr>
+<tr><td>クラウド型被災者支援システム</td><td>出会わない</td><td>受付で書いた紙を、職員が入力する</td></tr>
+<tr><td>D-VICS</td><td>自治体が案内するLINE</td><td>自分で調査票を入力。チャットボットで安否や避難場所を登録</td></tr>
+<tr><td>らくらく避難所くん</td><td>避難所の受付</td><td>マイナンバーカードや免許証をかざす。事前登録のQR、掲示のQR、音声、紙</td></tr>
+<tr><td>Googleパーソンファインダー</td><td>自分で検索してたどりつく</td><td>自分の名前を登録する。探す側は名前で検索する</td></tr>
+<tr><td>J-anpi</td><td>同上</td><td>電話番号や名前で検索する</td></tr>
+<tr><td>EMIS</td><td>出会わない</td><td>―</td></tr>
+<tr class="me"><td>この試作</td><td>避難所の受付。車中泊の車まで巡回スタッフが行く</td><td>画面の質問に答える。医師と話したいときは受付番号を受け取り、掲示に番号が出たら呼ばれる</td></tr>
+</table>
+</div>
+<p class="note">「らくらく避難所くん」（テレネット）と「らくらく避難所」（別会社）は名前が似ていますが別のサービスです。上の表は前者です。</p>
+
+<p class="pull">避難者が自分で何かをするのは、受付の1回だけ。そしてその1回でできるのは、名簿に載ることだけだ。</p>
+<p>名簿に載ったあと、体調が悪くなっても、薬が切れたことに気づいても、もう一度何かを入力する場所がない。受付は一度きりの手続きになっている。そこを、何度でも戻ってこられる窓口にしたい。</p>
+
+<h2>すでにある仕組みの、あいだを埋めます</h2>
+<p>ここまで調べたうえで、作ろうとしているものの位置を書いておく。この仕組みは、救護所の代わりではない。<strong>外傷は救護所へ。</strong>そこは変えない。受けたいのは、赤黄緑のどこにも入らないものだ。</p>
+<ul>
+  <li>薬が切れた、足りない</li>
+  <li>眠れない、気持ちがつらい</li>
+  <li>持病のことで相談したい</li>
+  <li>この症状は受診したほうがいいのか判断がつかない</li>
+</ul>
+<p>救護所がある避難所でも使えたほうがいい。救護所には開設時間があり、医師が24時間いるわけではない。夜中に薬が切れたことに気づいた人が、翌朝まで待つ理由はない。</p>
 
