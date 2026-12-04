@@ -6,24 +6,28 @@
   <title>災害時支援受付システム（試作）モック</title>
   <style>
     /* =========================================================
-       デザイントークン・基本スタイル
+       デザイントークン（3色統一パレット）
        ========================================================= */
     :root {
-      /* 3色の統一パレット（アイコン・アクセント兼用） */
+      /* 1. ネイビー：標準・受付・掲示・呼び出し・使い方 */
       --navy: #0f4c81;
       --navy-hover: #0a365c;
       --navy-bg: #eef5fb;
       --navy-border: #bfd7ea;
 
+      /* 2. ティールグリーン：医療・被災地外の医師・お薬リクエスト */
       --teal: #0d7a5f;
+      --teal-hover: #095c47;
       --teal-bg: #ecfdf5;
       --teal-border: #a7f3d0;
 
+      /* 3. アンバー：巡回・優先・注意・アラート */
       --amber: #b45309;
+      --amber-hover: #92400e;
       --amber-bg: #fef3c7;
       --amber-border: #fcd34d;
 
-      /* ベース・ニュートラル */
+      /* ニュートラル */
       --bg: #f5f7fa;
       --surface: #ffffff;
       --text: #1f2937;
@@ -31,19 +35,15 @@
       --border: #d1d5db;
       --border-light: #e5e7eb;
 
-      --danger-bg: #fef2f2;
-      --danger-border: #ef4444;
-      --danger-text: #991b1b;
-
       /* デモ制御UI（実運用UIと明確に分離） */
-      --demo-bg: #0f172a;
-      --demo-surface: #1e293b;
+      --demo-bg: #1e293b;
+      --demo-surface: #0f172a;
       --demo-text: #f8fafc;
       --demo-muted: #cbd5e1;
 
       --radius: 10px;
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.22);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.24);
     }
 
     * {
@@ -74,7 +74,7 @@
     }
 
     /* =========================================================
-       SVGアイコン用コンテナ（3色統一・46px角丸）
+       SVGアイコンコンテナ（26px SVG / 46px 角丸コンテナ）
        ========================================================= */
     .icon-box {
       width: 46px;
@@ -149,7 +149,7 @@
     }
 
     /* =========================================================
-       最上部：極細1行デモ帯（高さ34px固定・ダークネイビー）
+       1. 画面最上部：極細の1行デモ帯（高さ34px）
        ========================================================= */
     .demo-strip {
       position: sticky;
@@ -171,10 +171,16 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      flex: 1;
       min-width: 0;
-      overflow: hidden;
+      overflow-x: auto;
       white-space: nowrap;
-      text-overflow: ellipsis;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .demo-strip-left::-webkit-scrollbar {
+      display: none;
     }
 
     .demo-dot {
@@ -186,11 +192,9 @@
     }
 
     .demo-strip-title {
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
-      color: var(--demo-text);
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     .demo-strip-right {
@@ -198,180 +202,41 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-    }
-
-    .strip-btn {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 4px;
-      padding: 2px 8px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      line-height: 1.4;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background 0.15s;
     }
-
-    .strip-btn:hover {
-      background: #334155;
-    }
-
-    .strip-btn-accent {
-      background: #0ea5e9;
-      color: #082f49;
-      border-color: #38bdf8;
-      font-weight: 700;
-    }
-
-    .strip-btn-accent:hover {
-      background: #38bdf8;
-    }
-
-    /* =========================================================
-       下部：フローティング操作ガイド（折りたたみ可能）
-       ========================================================= */
-    .floating-guide {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 110;
-      width: calc(100% - 24px);
-      max-width: 560px;
-      background: var(--demo-surface);
-      color: var(--demo-text);
-      border: 1px solid #475569;
-      border-radius: 12px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .guide-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .guide-step-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #f59e0b;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 0.74rem;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .guide-min-btn {
-      background: transparent;
-      color: var(--demo-muted);
-      border: 1px solid #475569;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .guide-min-btn:hover {
-      background: #334155;
-      color: #ffffff;
-    }
-
-    .guide-instruction {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.45;
-      margin-bottom: 4px;
-    }
-
-    .guide-intent {
-      font-size: 0.77rem;
-      color: var(--demo-muted);
-      line-height: 1.4;
-    }
-
-    .guide-actions {
-      margin-top: 8px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .guide-complete-btn {
-      background: #10b981;
-      color: #022c22;
-      border: none;
-      border-radius: 6px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .guide-chip {
-      position: fixed;
-      bottom: 14px;
-      right: 14px;
-      z-index: 110;
-      background: var(--demo-surface);
-      color: #ffffff;
-      border: 1px solid #475569;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .guide-chip:hover {
-      background: #334155;
-    }
-
-    /* =========================================================
-       実運用UI：ヘッダー & コンテナ
-       ========================================================= */
-    .app-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-
-    .app-header.doctor-mode {
-      background: var(--teal-bg);
-      border-bottom-color: var(--teal-border);
-    }
-
     .app-header-inner {
       max-width: 960px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .app-title-group {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .app-title-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .app-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .facility-name {
@@ -381,6 +246,8 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .app-header.doctor-mode .facility-name {
@@ -392,163 +259,8 @@
       color: var(--text-muted);
       padding-left: 10px;
       border-left: 1px solid var(--border);
-    }
-
-    .main-container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 150px;
-    }
-
-    /* =========================================================
-       汎用コンポーネント
-       ========================================================= */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0 0 10px;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-heading {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin: 22px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-heading:first-child {
-      margin-top: 0;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s, transform 0.05s;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--navy);
-      color: #ffffff;
-    }
-    .btn-primary:hover {
-      background: var(--navy-hover);
-    }
-
-    .btn-teal {
-      background: var(--teal);
-      color: #ffffff;
-    }
-    .btn-teal:hover {
-      background: #095c47;
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--navy);
-      border-color: var(--navy);
-    }
-    .btn-secondary:hover {
-      background: var(--navy-bg);
-    }
-
-    .btn-ghost {
-      background: #ffffff;
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-ghost:hover {
-      background: var(--bg);
-    }
-
-    .btn-warn {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border-color: var(--amber-border);
-    }
-    .btn-warn:hover {
-      background: #fde68a;
-    }
-
-    .btn-danger-outline {
-      background: #ffffff;
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-    }
-    .btn-danger-outline:hover {
-      background: var(--danger-bg);
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.84rem;
-    }
-
-    .btn-lg {
-      padding: 13px 22px;
-      font-size: 1rem;
-    }
-
-    /* 長押しロック解除ボタン */
-    .hold-btn {
-      position: relative;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .hold-btn-progress {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: rgba(15, 76, 129, 0.18);
-      pointer-events: none;
-      transition: width 0.05s linear;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      flex-shrink: 0;
       white-space: nowrap;
-    }
-
-    .badge-navy {
-      background: var(--navy-bg);
-      color: var(--navy);
-      border: 1px solid var(--navy-border);
     }
 
     .badge-teal {
@@ -561,12 +273,6 @@
       background: var(--amber-bg);
       color: var(--amber);
       border: 1px solid var(--amber-border);
-    }
-
-    .badge-danger {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1px solid var(--danger-border);
     }
 
     .badge-neutral {
@@ -604,7 +310,7 @@
     }
 
     /* =========================================================
-       ホーム画面メニュー（大きめSVGアイコン配置）
+       ホーム画面メニュー
        ========================================================= */
     .menu-grid {
       display: grid;
@@ -780,7 +486,7 @@
     }
 
     /* =========================================================
-       リスト・記録・医師画面
+       リスト・医師画面
        ========================================================= */
     .item-card {
       background: #ffffff;
@@ -1012,32 +718,27 @@
       .floating-guide {
         padding: 10px 12px;
       }
-      .icon-box {
-        width: 44px;
-        height: 44px;
-      }
     }
   </style>
 </head>
 <body>
 
   <!-- =========================================================
-       最上部：極細1行デモ帯（高さ34px固定）
+       1. 画面最上部：極細1行デモ帯（高さ34px）
        ========================================================= -->
   <div id="demoStrip" class="demo-strip no-print">
     <div class="demo-strip-left">
       <span class="demo-dot"></span>
-      <span id="demoStripTitle" class="demo-strip-title">デモ体験中：シナリオを選択してください</span>
+      <span id="demoStripTitle" class="demo-strip-title">デモ体験：シナリオを選択</span>
     </div>
     <div class="demo-strip-right">
-      <button id="btnFreeRoleSwitch" class="strip-btn strip-btn-accent hidden" onclick="togglePerspective()">医師画面へ</button>
-      <button class="strip-btn" onclick="openScenarioModal()">シナリオ変更</button>
+      <button class="strip-btn" onclick="openModal('scenario')">シナリオ変更</button>
       <button class="strip-btn" onclick="resetDemo()">リセット</button>
     </div>
   </div>
 
   <!-- =========================================================
-       実運用UI：ヘッダー（デモ用リセットは置かない）
+       3. 実運用UI：ヘッダー（デモ用リセットは置かない）
        ========================================================= -->
   <header id="appHeader" class="app-header">
     <div class="app-header-inner" id="appHeaderContent"></div>
@@ -1049,7 +750,7 @@
   <main id="appMain" class="main-container"></main>
 
   <!-- =========================================================
-       下部：フローティング操作ガイド（折りたたみ可能）
+       2. 画面下部：折りたたみ可能なフローティング・ガイドカード
        ========================================================= -->
   <div id="floatingGuide" class="floating-guide hidden no-print">
     <div class="guide-top">
@@ -1076,16 +777,16 @@
   </button>
 
   <!-- =========================================================
-       モーダル：初回・シナリオ選択（4択・大きめSVGアイコン）
+       モーダル：初回・シナリオ選択（立場別の体験シナリオ）
        ========================================================= -->
-  <div id="scenarioModal" class="modal-backdrop">
+  <div id="scenarioModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <h2 class="modal-title">立場を選んで試作を体験する</h2>
       <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--text-muted);">
-        ダミーデータで動作し、外部へ送信されません。まずはご自身の立場に近いシナリオを選んでみてください。
+        ダミーデータで動作し、外部へ送信されません。スマホの「戻る」操作でモック内の前の画面に戻れます。
       </p>
 
-      <!-- シナリオ1：避難所スタッフ（受付〜薬） -->
+      <!-- シナリオ1 -->
       <button class="scenario-option featured" onclick="startScenario(1)">
         <div class="icon-box icon-navy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1097,16 +798,16 @@
         </div>
         <div class="scenario-option-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--navy); font-size:0.95rem;">①【避難所スタッフ】受付〜お薬のまとめ依頼まで</strong>
+            <strong style="color:var(--navy); font-size:0.95rem;">1. 【避難所スタッフ】受付〜お薬のまとめ依頼まで</strong>
             <span class="badge badge-navy">約2分</span>
           </div>
           <div style="font-size:0.82rem; color:var(--text-muted);">
-            受付（サンプル自動入力） → 名前を出さない掲示板 → 遠隔医師と連携された「お薬のリクエスト（薬局向けFAXプレビュー）」まで体験します。
+            受付（サンプル自動入力可）→ 掲示板の確認 → お薬リクエスト → 薬局向け印刷プレビューを体験します。
           </div>
         </div>
       </button>
 
-      <!-- シナリオ2：被災地外の医師 -->
+      <!-- シナリオ2 -->
       <button class="scenario-option featured" onclick="startScenario(2)">
         <div class="icon-box icon-teal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1117,16 +818,16 @@
         </div>
         <div class="scenario-option-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--teal); font-size:0.95rem;">②【被災地外の医師】待機登録〜自動割り当て・診察</strong>
+            <strong style="color:var(--teal); font-size:0.95rem;">2. 【被災地外の医師】待機登録〜自動割り当て・診察</strong>
             <span class="badge badge-teal">約1分</span>
           </div>
           <div style="font-size:0.82rem; color:var(--text-muted);">
-            最初から<strong>医師画面</strong>で起動します。4項目の待機登録 → 優先患者の自動割り当て → 撮影しない確認＆ワンタップ離脱を体験します。
+            最初から医師画面で起動。4項目の待機登録 → 優先患者（大槻さん79歳・12番）の自動割り当て → 通話・診察完了を体験します。
           </div>
         </div>
       </button>
 
-      <!-- シナリオ3：巡回〜優先 -->
+      <!-- シナリオ3 -->
       <button class="scenario-option" onclick="startScenario(3)">
         <div class="icon-box icon-amber">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1138,16 +839,16 @@
         </div>
         <div class="scenario-option-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--amber); font-size:0.95rem;">③【避難所スタッフ】車中泊の巡回〜優先引き上げ</strong>
+            <strong style="color:var(--amber); font-size:0.95rem;">3. 【避難所スタッフ】車中泊の巡回〜優先引き上げ</strong>
             <span class="badge badge-amber">約1分</span>
           </div>
           <div style="font-size:0.82rem; color:var(--text-muted);">
-            経過時間で強調された車中泊リストから体調悪化を優先へ上げ、掲示板では周囲に悟られない表示になることを確認します。
+            巡回リスト → 体調悪化で優先引き上げ → 掲示板で周囲に悟られない（見た目が変わらない）ことを確認します。
           </div>
         </div>
       </button>
 
-      <!-- シナリオ4：自由操作 -->
+      <!-- シナリオ4 -->
       <button class="scenario-option" onclick="startScenario(0)" style="margin-bottom:0;">
         <div class="icon-box icon-navy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1156,9 +857,9 @@
           </svg>
         </div>
         <div class="scenario-option-body">
-          <strong style="color:var(--text); font-size:0.93rem;">④ ガイドなしで自由に触る</strong>
+          <strong style="color:var(--text); font-size:0.93rem;">4. ガイドなしで自由に触る</strong>
           <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
-            上部のボタンで「避難所画面」「医師画面」をいつでも切り替えながら自由に操作できます。
+            すべての画面を自由に操作できます。ホーム画面から避難所側・医師側の切り替えも可能です。
           </div>
         </div>
       </button>
@@ -1186,38 +887,39 @@
       <div id="completePoints" class="notice-box notice-navy" style="font-size:0.85rem;"></div>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
         <button id="btnCrossExperience" class="btn btn-primary" onclick="startCrossScenario()"></button>
-        <button class="btn btn-secondary" onclick="openScenarioModalFromComplete()">シナリオ一覧へ</button>
+        <button class="btn btn-secondary" onclick="openModal('scenario')">シナリオ一覧へ</button>
         <button class="btn btn-ghost" onclick="closeCompleteToFree()">このまま自由に触る</button>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       モーダル：薬局向け印刷・FAXプレビュー
+       モーダル：薬局・モバイルファーマシー向け 印刷・FAXプレビュー
        ========================================================= -->
-  <div id="faxModal" class="modal-backdrop hidden">
+  <div id="printModal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width: 760px;">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
         <div>
           <span class="badge badge-teal">薬局・モバイルファーマシー提出用</span>
           <h2 class="modal-title" style="margin-top:6px;">お薬リクエスト まとめ一覧（印刷・FAXプレビュー）</h2>
         </div>
-        <button class="btn btn-ghost btn-sm no-print" onclick="closeFaxModal(false)">閉じる</button>
+        <button class="btn btn-ghost btn-sm no-print" onclick="closeModal()">閉じる</button>
       </div>
-      <div id="faxPreviewContent"></div>
+      <div id="printPreviewContent"></div>
       <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:16px;">
         <button class="btn btn-secondary" onclick="window.print()">印刷 / PDF保存</button>
-        <button id="btnFaxConfirm" class="btn btn-teal" onclick="closeFaxModal(true)">送信イメージを確認した</button>
+        <button id="btnPrintConfirm" class="btn btn-teal" onclick="confirmPrintPreview()">送信イメージを確認した</button>
       </div>
     </div>
   </div>
 
-  <!-- トースト通知 -->
+  <!-- トースト通知（alert() の代替） -->
   <div id="toast" class="toast hidden no-print"></div>
 
   <script>
     /* =========================================================
-       共通SVGラインアイコン定義（fill="none", stroke-width="1.8"）
+       インラインSVGラインアイコン定義（Unicode絵文字は一切不使用）
+       stroke-width="1.8", stroke-linecap="round", stroke-linejoin="round"
        ========================================================= */
     const SVG_PATHS = {
       clipboard: `<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>`,
@@ -1225,20 +927,20 @@
       bell: `<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`,
       pill: `<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>`,
       car: `<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><line x1="6" y1="12" x2="18" y2="12"/>`,
-      folder: `<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>`,
       book: `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`,
       stethoscope: `<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>`,
       building: `<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>`,
       lock: `<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
       unlock: `<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>`,
       shield: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
-      cameraOff: `<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>`,
+      camera: `<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>`,
       user: `<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
       arrowLeft: `<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>`,
       alert: `<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>`,
       info: `<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>`,
       video: `<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>`,
-      printer: `<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>`
+      printer: `<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>`,
+      check: `<polyline points="20 6 9 17 4 12"/>`
     };
 
     function svgTag(name) {
@@ -1254,7 +956,7 @@
     }
 
     /* =========================================================
-       状態初期化
+       アプリケーション状態管理
        ========================================================= */
     function createInitialState(scenarioNum = 0) {
       const baseRecords = [
@@ -1262,13 +964,11 @@
           id: 'rec-10',
           ticketNumber: 10,
           category: 'からだ・薬',
-          personType: '本人',
           name: '高橋 誠',
           age: 64,
           stayType: '避難所の中',
           stayDetail: '体育館 東側',
           medsOut: false,
-          medsBypass: false,
           symptoms: '血圧の薬があと1日分。めまいが少しある',
           clinic: '小石川クリニック',
           allergy: 'なし',
@@ -1284,13 +984,11 @@
           id: 'rec-11',
           ticketNumber: 11,
           category: 'からだ・薬',
-          personType: '本人',
           name: '鈴木 陽子',
           age: 42,
           stayType: '避難所の中',
           stayDetail: '2階 教室B',
           medsOut: false,
-          medsBypass: false,
           symptoms: '眠れず不安が強い（こころの相談）',
           clinic: 'なし',
           allergy: 'なし',
@@ -1306,13 +1004,11 @@
           id: 'rec-patrol-1',
           ticketNumber: null,
           category: '物資・生活',
-          personType: '本人',
           name: '佐藤 花子',
           age: 68,
           stayType: '車中泊',
           stayDetail: '公民館 駐車場・銀色のコンパクトカー',
           medsOut: false,
-          medsBypass: false,
           symptoms: '足のむくみ・だるさ（前回確認時は様子見）',
           clinic: 'みどり内科',
           allergy: 'なし',
@@ -1329,19 +1025,17 @@
       const waitingQueue = ['rec-10', 'rec-11'];
       let nextTicketNumber = 12;
 
-      // シナリオ2（医師画面独立）では大槻さん(12番)が既に受付済みの状態から開始
+      // シナリオ2（医師画面独立）では大槻進さん（79歳・12番）が受付済みの状態
       if (scenarioNum === 2) {
         baseRecords.unshift({
           id: 'rec-12-otsuki',
           ticketNumber: 12,
           category: 'からだ・薬',
-          personType: '本人',
           name: '大槻 進',
           age: 79,
           stayType: '車中泊',
           stayDetail: '道の駅・白の軽',
           medsOut: true,
-          medsBypass: false,
           symptoms: 'インスリン注射／薬が切れている',
           clinic: 'なかむら内科（照合済）',
           allergy: 'そば',
@@ -1358,18 +1052,20 @@
       }
 
       return {
-        perspective: scenarioNum === 2 ? 'doctor' : 'shelter',
-        shelterView: 'home', // home | intake | intake_done | board | call_ops | meds | patrol | records | help
+        role: scenarioNum === 2 ? 'doctor' : 'shelter', // 'shelter' | 'doctor'
+        screen: 'home', // home | intake | intake_done | board | call_ops | meds | patrol | help
+        doctorStep: 'register', // register | searching | assigned | calling
+        modal: null, // null | 'scenario' | 'complete' | 'print'
+
         boardLocked: false,
         nextTicketNumber,
         lastRegisteredId: null,
-        openRecordIds: {},
         intakeSampleFilled: false,
         currentCallingNumber: 9,
+        completeScenarioNum: 1,
 
         doctor: {
           name: '山田 太郎 医師（札幌・内科）',
-          status: 'unregistered', // unregistered | searching | assigned | calling
           until: '今日 18:00 まで',
           maxCases: '続けて 5件 まで',
           scope: '処方の相談・診察も可',
@@ -1389,12 +1085,148 @@
     }
 
     let state = createInitialState(0);
+    let historyDepth = 0; // アプリ内でpushStateした深さを追跡
     let doctorSearchTimer = null;
     let toastTimer = null;
-
-    /* 長押しロック解除用タイマー */
     let holdTimer = null;
     let holdProgress = 0;
+
+    /* =========================================================
+       History API（pushState / popstate）によるナビゲーション管理
+       ========================================================= */
+    function buildHash(nav) {
+      if (nav.modal) {
+        return `#modal/${nav.modal}`;
+      }
+      if (nav.role === 'doctor') {
+        return `#doctor/${nav.doctorStep}`;
+      }
+      return `#shelter/${nav.screen}`;
+    }
+
+    function getNavSnapshot() {
+      return {
+        role: state.role,
+        screen: state.screen,
+        doctorStep: state.doctorStep,
+        modal: state.modal
+      };
+    }
+
+    /**
+     * 画面・医師ステップ・モーダルを統一的に遷移させ、History APIに記録する
+     * @param {Object} next - { role?, screen?, doctorStep?, modal? }
+     * @param {boolean} fromPopState - popstateイベントからの復元ならtrue（二重push防止）
+     * @param {boolean} replace - pushStateではなくreplaceStateを使う場合true
+     */
+    function navigate(next, fromPopState = false, replace = false) {
+      if (next.role !== undefined) state.role = next.role;
+      if (next.screen !== undefined) state.screen = next.screen;
+      if (next.doctorStep !== undefined) state.doctorStep = next.doctorStep;
+      if (next.modal !== undefined) state.modal = next.modal;
+
+      const snapshot = getNavSnapshot();
+      const hash = buildHash(snapshot);
+
+      if (!fromPopState) {
+        try {
+          if (replace) {
+            history.replaceState(snapshot, '', hash);
+          } else {
+            history.pushState(snapshot, '', hash);
+            historyDepth++;
+          }
+        } catch (err) {
+          // file:// プロトコル等の制約下でも動作を継続
+        }
+      }
+
+      renderAll();
+      if (!snapshot.modal) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /**
+     * アプリ内の「← もどる」ボタン用
+     * 履歴があれば history.back() で戻り、なければホームへ遷移
+     */
+    function goBack() {
+      if (state.boardLocked && state.screen === 'board') {
+        showToast('モニター掲示ロック中です。右上のボタンを長押しして解除してください。');
+        return;
+      }
+      if (historyDepth > 0) {
+        history.back();
+      } else {
+        navigate({ role: 'shelter', screen: 'home', modal: null }, false, true);
+      }
+    }
+
+    // スマホのスワイプバック・ブラウザの「戻る／進む」を検知
+    window.addEventListener('popstate', (e) => {
+      clearTimeout(doctorSearchTimer);
+      clearInterval(holdTimer);
+
+      if (historyDepth > 0) {
+        historyDepth--;
+      }
+
+      if (e.state && e.state.role) {
+        // 掲示板ロック中に戻る操作された場合は解除して安全に戻す
+        if (state.boardLocked && e.state.screen !== 'board') {
+          state.boardLocked = false;
+        }
+        navigate({
+          role: e.state.role,
+          screen: e.state.screen || 'home',
+          doctorStep: e.state.doctorStep || 'register',
+          modal: e.state.modal || null
+        }, true);
+      } else {
+        navigate({ role: 'shelter', screen: 'home', doctorStep: 'register', modal: null }, true);
+      }
+    });
+
+    /* =========================================================
+       モーダル開閉（History API連動）
+       ========================================================= */
+    function openModal(modalName) {
+      if (modalName === 'print') {
+        buildPrintPreview();
+      }
+      navigate({ modal: modalName }, false);
+    }
+
+    function closeModal() {
+      if (historyDepth > 0 && state.modal !== null) {
+        history.back();
+      } else {
+        navigate({ modal: null }, false, true);
+      }
+    }
+
+    /* =========================================================
+       トースト通知（alert() の代替）
+       ========================================================= */
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2800);
+    }
+
+    /* =========================================================
+       モニター掲示ロック（約1秒間の長押しで解除）
+       ========================================================= */
+    function lockBoard() {
+      state.boardLocked = true;
+      renderAll();
+      showToast('モニター掲示をロックしました（解除は右上のボタンを約1秒長押し）');
+    }
 
     function startHoldUnlock(e) {
       if (e) e.preventDefault();
@@ -1408,7 +1240,7 @@
           clearInterval(holdTimer);
           state.boardLocked = false;
           renderAll();
-          showToast('掲示板ロックを解除しました');
+          showToast('モニター掲示ロックを解除しました');
         }
       }, 60);
     }
@@ -1424,38 +1256,19 @@
     }
 
     /* =========================================================
-       トースト通知（alertの代替）
-       ========================================================= */
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 2800);
-    }
-
-    /* =========================================================
        シナリオ制御
        ========================================================= */
-    function openScenarioModal() {
-      document.getElementById('scenarioModal').classList.remove('hidden');
-    }
-
-    function openScenarioModalFromComplete() {
-      document.getElementById('completeModal').classList.add('hidden');
-      openScenarioModal();
-    }
-
     function startScenario(num) {
       clearTimeout(doctorSearchTimer);
       clearInterval(holdTimer);
-      document.getElementById('scenarioModal').classList.add('hidden');
-      document.getElementById('completeModal').classList.add('hidden');
       state = createInitialState(num);
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // シナリオ開始時はモーダルを閉じて対象画面をreplaceStateで基準にする
+      navigate({
+        role: state.role,
+        screen: state.screen,
+        doctorStep: state.doctorStep,
+        modal: null
+      }, false, true);
     }
 
     function resetDemo() {
@@ -1463,7 +1276,12 @@
       clearInterval(holdTimer);
       const current = state.scenario.active;
       state = createInitialState(current);
-      renderAll();
+      navigate({
+        role: state.role,
+        screen: state.screen,
+        doctorStep: state.doctorStep,
+        modal: null
+      }, false, true);
       showToast('初期状態にリセットしました');
     }
 
@@ -1477,23 +1295,14 @@
       renderFloatingGuide();
     }
 
-    function togglePerspective() {
-      state.perspective = state.perspective === 'shelter' ? 'doctor' : 'shelter';
-      if (state.perspective === 'shelter') {
-        state.shelterView = 'home';
-      }
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function navigateShelter(view) {
-      if (state.boardLocked && view !== 'board') {
-        showToast('モニター掲示ロック中です。長押しでロックを解除してください。');
+    function navigateShelter(screen) {
+      if (state.boardLocked && screen !== 'board') {
+        showToast('モニター掲示ロック中です。長押しで解除してください。');
         return;
       }
-      state.shelterView = view;
 
-      if (state.scenario.active === 1 && state.scenario.step === 2 && view === 'board') {
+      // シナリオ進行判定
+      if (state.scenario.active === 1 && state.scenario.step === 2 && screen === 'board') {
         state.scenario.step = 3;
         const rec = state.records.find(r => r.id === state.lastRegisteredId);
         if (rec && !rec.doctorAssignedName) {
@@ -1501,22 +1310,30 @@
           rec.medsRequested = true;
         }
       }
-      if (state.scenario.active === 1 && state.scenario.step === 3 && view === 'meds') {
+      if (state.scenario.active === 1 && state.scenario.step === 3 && screen === 'meds') {
         state.scenario.step = 4;
       }
-      if (state.scenario.active === 3 && state.scenario.step === 1 && view === 'patrol') {
+      if (state.scenario.active === 3 && state.scenario.step === 1 && screen === 'patrol') {
         state.scenario.step = 2;
       }
 
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigate({ role: 'shelter', screen, modal: null }, false);
+    }
+
+    function switchToDoctorFree() {
+      navigate({ role: 'doctor', doctorStep: state.doctorStep, modal: null }, false);
+    }
+
+    function switchToShelterFree() {
+      navigate({ role: 'shelter', screen: 'home', modal: null }, false);
     }
 
     function finishActiveScenario() {
-      showCompleteModal(state.scenario.active);
+      openCompleteModal(state.scenario.active);
     }
 
-    function showCompleteModal(scenarioNum) {
+    function openCompleteModal(scenarioNum) {
+      state.completeScenarioNum = scenarioNum;
       const titleEl = document.getElementById('completeTitle');
       const bodyEl = document.getElementById('completeBody');
       const pointsEl = document.getElementById('completePoints');
@@ -1524,25 +1341,25 @@
 
       if (scenarioNum === 1) {
         titleEl.textContent = '避難所スタッフ体験（受付〜お薬依頼）を完了しました';
-        bodyEl.textContent = '受付で薬切れを聞き取り、プライバシーを守って掲示し、遠隔の医師と連携された処方情報を薬局向けにまとめて出力する流れを体験いただきました。';
+        bodyEl.textContent = '受付で薬切れを聞き取り、プライバシーを守って掲示し、遠隔医師と連携された処方情報を薬局向けにまとめて出力する流れを体験いただきました。';
         pointsEl.innerHTML = `${inlineIcon('info')}<div><strong>設計のポイント：</strong>医療内容は行政台帳へ渡さず、薬局側も専用ログイン不要で印刷・FAXのまま調剤準備に入れる設計です。</div>`;
-        crossBtn.textContent = '続けて医師画面を体験する';
+        crossBtn.textContent = '続けて医師画面も体験する';
         crossBtn.dataset.target = '2';
       } else if (scenarioNum === 2) {
         titleEl.textContent = '被災地外の医師体験（待機〜自動割り当て・診察）を完了しました';
         bodyEl.textContent = '4項目だけの待機登録から、全避難所の優先患者の自動割り当て、撮影しない本人確認、そしてお薬リクエストへの自動連携までを体験いただきました。';
         pointsEl.innerHTML = `${inlineIcon('info')}<div><strong>設計のポイント：</strong>早く押した避難所が勝つのではなく待ち時間と薬切れで自動割り当てされ、医師はいつでもワンタップで離脱できます。</div>`;
-        crossBtn.textContent = '続けて避難所画面を体験する';
+        crossBtn.textContent = '続けて避難所画面も体験する';
         crossBtn.dataset.target = '1';
       } else {
         titleEl.textContent = '避難所スタッフ体験（巡回〜優先引き上げ）を完了しました';
         bodyEl.textContent = '車中泊・在宅の方の経過アラートから巡回先で即座に順番を先頭へ上げ、掲示板では周囲に悟られない表示になることを確認いただきました。';
         pointsEl.innerHTML = `${inlineIcon('info')}<div><strong>設計のポイント：</strong>避難所の外にいる人を自動で巡回対象にし、掲示板では番号の見た目を変えずに左から順に表示することでプライバシーを守ります。</div>`;
-        crossBtn.textContent = '続けて医師画面を体験する';
+        crossBtn.textContent = '続けて医師画面も体験する';
         crossBtn.dataset.target = '2';
       }
 
-      document.getElementById('completeModal').classList.remove('hidden');
+      openModal('complete');
     }
 
     function startCrossScenario() {
@@ -1551,33 +1368,23 @@
     }
 
     function closeCompleteToFree() {
-      document.getElementById('completeModal').classList.add('hidden');
       state.scenario.active = 0;
       state.scenario.step = 0;
-      renderAll();
+      navigate({ modal: null }, false, true);
     }
 
     /* =========================================================
-       上部極細帯 & 下部フローティングガイドの描画
+       上部極細デモ帯 & 下部フローティングガイド描画
        ========================================================= */
     function renderDemoStrip() {
       const titleEl = document.getElementById('demoStripTitle');
-      const freeBtn = document.getElementById('btnFreeRoleSwitch');
-
       const names = {
         0: '自由操作モード',
         1: '避難所スタッフ（受付〜お薬依頼）',
         2: '被災地外の医師（待機〜診察）',
         3: '避難所スタッフ（巡回〜優先）'
       };
-      titleEl.textContent = `デモ体験中：${names[state.scenario.active]}`;
-
-      if (state.scenario.active === 0) {
-        freeBtn.classList.remove('hidden');
-        freeBtn.textContent = state.perspective === 'shelter' ? '医師画面へ切替' : '避難所画面へ切替';
-      } else {
-        freeBtn.classList.add('hidden');
-      }
+      titleEl.textContent = `デモ体験：${names[state.scenario.active]}`;
     }
 
     function renderFloatingGuide() {
@@ -1589,7 +1396,7 @@
       const actions = document.getElementById('guideActions');
       const compBtn = document.getElementById('btnGuideComplete');
 
-      if (state.scenario.active === 0) {
+      if (state.scenario.active === 0 || state.modal === 'scenario' || state.modal === 'complete') {
         card.classList.add('hidden');
         chip.classList.add('hidden');
         return;
@@ -1612,17 +1419,17 @@
       if (s === 1) {
         pill.textContent = `ステップ ${step}/4`;
         if (step === 1) {
-          inst.textContent = state.shelterView === 'intake'
-            ? (state.intakeSampleFilled ? '「受付を登録する」を押してください' : '「サンプル自動入力」を押し、そのまま登録してください')
+          inst.textContent = state.screen === 'intake'
+            ? (state.intakeSampleFilled ? '「受付を登録する」を押してください' : '「サンプル：大槻さん(79)を自動入力」を押し、そのまま登録してください')
             : '「受付をする」を押して聞き取り画面を開いてください';
           intent.textContent = '意図：受付の入口で薬切れを必ず聞き、医療内容は行政台帳へ渡しません。';
         } else if (step === 2) {
           inst.textContent = '「いまの待ち状況を見る」を開いて、掲示板での見え方を確認してください';
           intent.textContent = '意図：お名前も優先度も表示せず、受付順で左から並びます。';
         } else if (step === 3) {
-          inst.textContent = state.shelterView === 'home'
+          inst.textContent = state.screen === 'home'
             ? '「お薬のリクエスト」を開いて、遠隔医師と連携された一覧を確認してください'
-            : '「ホームへ戻る」を押し、「お薬のリクエスト」を開いてください';
+            : '「← もどる」でホームに戻り、「お薬のリクエスト」を開いてください';
           intent.textContent = '意図：遠隔の医師（山田医師）の診察が完了し、お薬リストに自動連携されました。';
         } else if (step === 4) {
           inst.textContent = '「薬局向け印刷・FAXプレビュー」を押して出力イメージを確認してください';
@@ -1634,7 +1441,7 @@
           inst.textContent = '4項目の条件を確認し、「この内容で待機に入る」を押してください';
           intent.textContent = '意図：30分・1件からでも協力でき、右上のボタンでいつでもワンタップ離脱できます。';
         } else if (step === 2) {
-          inst.textContent = state.doctor.status === 'searching'
+          inst.textContent = state.doctorStep === 'searching'
             ? '全避難所の待ち行列から優先度の高い方を自動割り当てしています…'
             : '割り当てられた受付票を確認し、「通話をはじめる」を押してください';
           intent.textContent = '意図：早く押した避難所ではなく、待ち時間と薬切れ優先で自動割り当てされます。';
@@ -1648,10 +1455,10 @@
           inst.textContent = '「巡回する」を開いて、車中泊・在宅の方のリストを確認してください';
           intent.textContent = '意図：避難所の外にいる方が自動で巡回対象に入り、経過時間で強調表示されます。';
         } else if (step === 2) {
-          inst.textContent = '佐藤 花子さんの「優先して医師へ」ボタンを押してください';
+          inst.textContent = '佐藤 花子さんの「体調悪化：優先して医師へ」ボタンを押してください';
           intent.textContent = '意図：巡回中に体調悪化を見つけた場合、その場から待ちの先頭へ引き上げられます。';
         } else if (step === 3) {
-          if (state.shelterView === 'board') {
+          if (state.screen === 'board') {
             inst.textContent = '先頭（一番左）に入ったのに、見た目が他の番号と同じであることを確認してください';
             intent.textContent = '意図：周囲の避難者に体調悪化や優先対応を悟られないプライバシー設計です。';
             actions.classList.remove('hidden');
@@ -1665,13 +1472,22 @@
     }
 
     /* =========================================================
+       モーダル表示状態の同期
+       ========================================================= */
+    function renderModals() {
+      document.getElementById('scenarioModal').classList.toggle('hidden', state.modal !== 'scenario');
+      document.getElementById('completeModal').classList.toggle('hidden', state.modal !== 'complete');
+      document.getElementById('printModal').classList.toggle('hidden', state.modal !== 'print');
+    }
+
+    /* =========================================================
        実運用UI：ヘッダー描画
        ========================================================= */
     function renderHeader() {
       const header = document.getElementById('appHeader');
       const content = document.getElementById('appHeaderContent');
 
-      if (state.perspective === 'shelter') {
+      if (state.role === 'shelter') {
         header.classList.remove('doctor-mode');
         const labels = {
           home: 'ホーム',
@@ -1681,18 +1497,17 @@
           call_ops: '呼び出しの操作',
           meds: 'お薬のリクエスト',
           patrol: '巡回する',
-          records: '受付の記録',
           help: '使い方をみる'
         };
-        const hlBack = (state.scenario.active === 1 && state.scenario.step === 3 && state.shelterView === 'board') ? 'guide-highlight' : '';
+        const hlBack = (state.scenario.active === 1 && state.scenario.step === 3 && state.screen === 'board') ? 'guide-highlight' : '';
 
-        if (state.boardLocked && state.shelterView === 'board') {
+        if (state.boardLocked && state.screen === 'board') {
           content.innerHTML = `
             <div class="app-title-group">
               <span class="facility-name">${inlineIcon('building')}小石川公民館</span>
               <span class="screen-name">モニター掲示モード（操作ロック中）</span>
             </div>
-            <div>
+            <div class="app-header-actions">
               <button class="btn btn-ghost btn-sm hold-btn"
                 onmousedown="startHoldUnlock(event)"
                 onmouseup="cancelHoldUnlock()"
@@ -1710,12 +1525,15 @@
           content.innerHTML = `
             <div class="app-title-group">
               <span class="facility-name">${inlineIcon('building')}小石川公民館</span>
-              <span class="screen-name">${labels[state.shelterView] || ''}</span>
+              <span class="screen-name">${labels[state.screen] || ''}</span>
             </div>
-            <div>
-              ${state.shelterView !== 'home'
-                ? `<button class="btn btn-ghost btn-sm ${hlBack}" onclick="navigateShelter('home')">${inlineIcon('arrowLeft', true)}ホームへ戻る</button>`
-                : `<span class="badge badge-teal">${inlineIcon('shield', true)}オフライン受付対応</span>`
+            <div class="app-header-actions">
+              ${state.screen !== 'home'
+                ? `<button class="btn btn-ghost btn-sm ${hlBack}" onclick="goBack()">${inlineIcon('arrowLeft', true)}もどる</button>`
+                : (state.scenario.active === 0
+                    ? `<button class="btn btn-secondary btn-sm" onclick="switchToDoctorFree()">${inlineIcon('stethoscope', true)}医師画面へ</button>`
+                    : `<span class="badge badge-teal">${inlineIcon('shield', true)}オフライン受付対応</span>`
+                  )
               }
             </div>
           `;
@@ -1723,21 +1541,24 @@
       } else {
         header.classList.add('doctor-mode');
         const stMap = {
-          unregistered: { text: '未登録', cls: 'badge-neutral' },
-          searching: { text: '割り当て確認中', cls: 'badge-amber' },
+          register: { text: '未登録', cls: 'badge-neutral' },
+          searching: { text: '割り当て検索中', cls: 'badge-amber' },
           assigned: { text: '待機中（割り当て済）', cls: 'badge-teal' },
           calling: { text: 'オンライン通話中', cls: 'badge-navy' }
         };
-        const st = stMap[state.doctor.status];
+        const st = stMap[state.doctorStep] || stMap.register;
         content.innerHTML = `
           <div class="app-title-group">
             <span class="facility-name">${inlineIcon('stethoscope')}被災地外の医師（札幌・内科 山田）</span>
             <span class="badge ${st.cls}">${st.text}</span>
           </div>
-          <div>
-            ${state.doctor.status !== 'unregistered'
-              ? `<button class="btn btn-danger-outline btn-sm" onclick="doctorLeaveOneTap()">いまは手が離せない（ワンタップ離脱）</button>`
-              : `<span class="badge badge-teal">広域オンライン支援枠</span>`
+          <div class="app-header-actions">
+            ${state.doctorStep !== 'register'
+              ? `<button class="btn btn-amber btn-sm" onclick="doctorLeaveOneTap()">いまは手が離せない（ワンタップ離脱）</button>`
+              : (state.scenario.active === 0
+                  ? `<button class="btn btn-ghost btn-sm" onclick="switchToShelterFree()">${inlineIcon('building', true)}避難所画面へ</button>`
+                  : `<span class="badge badge-teal">広域オンライン支援枠</span>`
+                )
             }
           </div>
         `;
@@ -1745,11 +1566,11 @@
     }
 
     /* =========================================================
-       避難所側：各画面テンプレート
+       避難所側の実運用画面
        ========================================================= */
     function renderShelterMain() {
       const main = document.getElementById('appMain');
-      switch (state.shelterView) {
+      switch (state.screen) {
         case 'home': main.innerHTML = tplShelterHome(); break;
         case 'intake': main.innerHTML = tplShelterIntake(); break;
         case 'intake_done': main.innerHTML = tplShelterIntakeDone(); break;
@@ -1757,8 +1578,8 @@
         case 'call_ops': main.innerHTML = tplShelterCallOps(); break;
         case 'meds': main.innerHTML = tplShelterMeds(); break;
         case 'patrol': main.innerHTML = tplShelterPatrol(); break;
-        case 'records': main.innerHTML = tplShelterRecords(); break;
         case 'help': main.innerHTML = tplShelterHelp(); break;
+        default: main.innerHTML = tplShelterHome(); break;
       }
     }
 
@@ -1766,7 +1587,6 @@
       const waitCount = state.waitingQueue.length;
       const medsCount = state.records.filter(r => r.medsRequested).length;
       const patrolCount = state.records.filter(r => r.stayType === '車中泊' || r.stayType === '在宅').length;
-      const recCount = state.records.length;
 
       const hlIntake = (state.scenario.active === 1 && state.scenario.step === 1) ? 'guide-highlight' : '';
       const hlMeds = (state.scenario.active === 1 && state.scenario.step === 3) ? 'guide-highlight' : '';
@@ -1774,7 +1594,7 @@
       const hlBoard = ((state.scenario.active === 1 && state.scenario.step === 2) || (state.scenario.active === 3 && state.scenario.step === 3)) ? 'guide-highlight' : '';
 
       return `
-        <div class="section-heading">避難されている方向け</div>
+        <div class="section-heading"><span>避難されている方向け</span></div>
         <div class="menu-grid">
           <button class="menu-card ${hlBoard}" onclick="navigateShelter('board')">
             ${iconBox('monitor', 'navy')}
@@ -1783,12 +1603,12 @@
                 <span class="menu-card-title">いまの待ち状況を見る</span>
                 <span class="badge badge-navy">待ち ${waitCount}名</span>
               </div>
-              <p class="menu-card-desc">モニター掲示用。呼び出し中とお待ちの番号のみ表示（お名前・優先度は出しません）。</p>
+              <p class="menu-card-desc">モニター掲示用。呼び出し中とお待ちの番号のみ表示（名前・優先度は出しません）。</p>
             </div>
           </button>
         </div>
 
-        <div class="section-heading" style="margin-top:24px;">スタッフ向け</div>
+        <div class="section-heading" style="margin-top:24px;"><span>スタッフ向け（小石川公民館）</span></div>
         <div class="menu-grid">
           <button class="menu-card ${hlIntake}" onclick="navigateShelter('intake')">
             ${iconBox('clipboard', 'navy')}
@@ -1797,7 +1617,7 @@
                 <span class="menu-card-title">受付をする</span>
                 <span class="badge badge-navy">入口</span>
               </div>
-              <p class="menu-card-desc">からだ・薬、物資・生活、人をさがすの聞き取りを行います。</p>
+              <p class="menu-card-desc">からだ・薬、物資・生活、人をさがすの聞き取り。掲示板・巡回・お薬へ自動連動します。</p>
             </div>
           </button>
 
@@ -1808,7 +1628,7 @@
                 <span class="menu-card-title">呼び出しの操作</span>
                 <span class="badge badge-neutral">現在 ${state.currentCallingNumber}番</span>
               </div>
-              <p class="menu-card-desc">次の方の呼び出し、診察完了、順番の調整を行います。</p>
+              <p class="menu-card-desc">次の方を呼ぶ、診察を終える操作を行います。掲示板にリアルタイム反映されます。</p>
             </div>
           </button>
 
@@ -1819,7 +1639,7 @@
                 <span class="menu-card-title">お薬のリクエスト</span>
                 <span class="badge badge-teal">${medsCount}件</span>
               </div>
-              <p class="menu-card-desc">処方相談の一覧。締め切りまでにまとめて薬局向け印刷・FAX出力できます。</p>
+              <p class="menu-card-desc">薬切れ・処方相談の一覧。薬局・モバイルファーマシー向け印刷・FAXプレビュー出力。</p>
             </div>
           </button>
 
@@ -1830,18 +1650,7 @@
                 <span class="menu-card-title">巡回する</span>
                 <span class="badge badge-amber">対象 ${patrolCount}名</span>
               </div>
-              <p class="menu-card-desc">車中泊・在宅の方の安否確認。体調悪化時はその場で優先引き上げできます。</p>
-            </div>
-          </button>
-
-          <button class="menu-card" onclick="navigateShelter('records')">
-            ${iconBox('folder', 'navy')}
-            <div class="menu-card-body">
-              <div class="menu-card-top">
-                <span class="menu-card-title">受付の記録</span>
-                <span class="badge badge-neutral">${recCount}件</span>
-              </div>
-              <p class="menu-card-desc">のぞき見防止のため、一覧では中身を隠し押したときだけ開きます。</p>
+              <p class="menu-card-desc">車中泊・在宅避難者の一覧。経過時間でアラート表示し、体調悪化時は先頭へ引き上げ。</p>
             </div>
           </button>
 
@@ -1852,7 +1661,7 @@
                 <span class="menu-card-title">使い方をみる</span>
                 <span class="badge badge-neutral">原則</span>
               </div>
-              <p class="menu-card-desc">プライバシー配慮の原則や、非医療スタッフ向けの優先判断目安を確認できます。</p>
+              <p class="menu-card-desc">プライバシー配慮の原則（撮影しない本人確認など）と、非医療スタッフ向けの優先目安。</p>
             </div>
           </button>
         </div>
@@ -1867,21 +1676,21 @@
         <div class="notice-box notice-navy" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
           <div style="display:flex; align-items:center; gap:8px;">
             ${inlineIcon('info')}
-            <span><strong>デモ用1タップ入力：</strong>「大槻 進さん(79)・車中泊・インスリン切れ」を自動入力できます。</span>
+            <span><strong>デモ用自動入力：</strong>車中泊でインスリンが切れた79歳の方を1タップで入力できます。</span>
           </div>
           <button type="button" class="btn btn-primary btn-sm ${hlSample}" onclick="fillSampleOtsuki()">
-            サンプル自動入力（大槻さん・79歳）
+            サンプル：大槻さん(79)を自動入力
           </button>
         </div>
 
         <div class="notice-box notice-teal">
           ${inlineIcon('shield')}
-          <div><strong>行政と医療の分離：</strong>「からだ・薬」で聞き取った内容は、行政（災害対策本部）の台帳には渡しません。お名前を残したくない場合は理由を聞かずに配慮します。</div>
+          <div><strong>行政と医療の分離：</strong>「からだ・薬」の内容は行政（災害対策本部）の台帳には渡しません。居場所や名前を残したくない場合は理由を聞かずに配慮します。</div>
         </div>
 
         <form class="card" onsubmit="submitIntake(event)">
           <div class="form-group">
-            <label class="form-label">1. どうされましたか？（ご用件の分岐）</label>
+            <label class="form-label">1. ご用件</label>
             <div class="radio-pills">
               <label class="radio-pill"><input type="radio" name="category" value="からだ・薬" checked><span>からだ・薬（こころの相談も）</span></label>
               <label class="radio-pill"><input type="radio" name="category" value="物資・生活"><span>物資・生活</span></label>
@@ -1891,14 +1700,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">2. どなたのことですか</label>
-              <select id="fPersonType" class="form-select">
-                <option value="本人">ご本人</option>
-                <option value="家族・代理">ご家族・代理（ご本人が嫌がる場合は進めない）</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">お名前（匿名・ニックネーム可）</label>
+              <label class="form-label">2. お名前（匿名・ニックネーム可）</label>
               <input id="fName" class="form-input" type="text" placeholder="例：大槻 進" required>
             </div>
             <div class="form-group">
@@ -1909,7 +1711,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">3. いまどこにいますか（車中泊・在宅は巡回へ自動登録）</label>
+              <label class="form-label">3. 滞在場所（車中泊・在宅は巡回リストへ自動追加）</label>
               <select id="fStayType" class="form-select">
                 <option value="避難所の中">避難所の中</option>
                 <option value="車中泊">車中泊</option>
@@ -1923,24 +1725,17 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">4. お薬・体調のこと</label>
+            <label class="form-label">4. 持病・お薬切れの確認</label>
             <label class="checkbox-box" style="margin-bottom:10px; background:var(--amber-bg); border-color:var(--amber-border);">
               <input id="fMedsOut" type="checkbox">
               <span><strong>いつもの薬が切れている（または今日・明日で切れる）</strong></span>
-            </label>
-            <label class="checkbox-box" style="margin-bottom:10px;">
-              <input id="fMedsBypass" type="checkbox">
-              <span>
-                <strong>お薬手帳（または薬の包装）があり、体調に変化はない</strong><br>
-                <span style="font-size:0.8rem; color:var(--text-muted);">※医師の診察待ちを飛ばし、お薬のリクエスト（薬剤師）へ直行します（薬機法49条特例）。</span>
-              </span>
             </label>
             <textarea id="fSymptoms" class="form-textarea" rows="2" placeholder="例：インスリン注射／薬が切れている"></textarea>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">かかりつけ医療機関</label>
+              <label class="form-label">かかりつけ医</label>
               <input id="fClinic" class="form-input" type="text" placeholder="例：なかむら内科（照合済）">
             </div>
             <div class="form-group">
@@ -1950,23 +1745,16 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">5. だれかに居場所をたずねられたとき</label>
+            <label class="form-label">5. プライバシー確認（だれかに居場所をたずねられたとき）</label>
             <select id="fInquiryPolicy" class="form-select">
               <option value="本人に確認してから">必ず本人に確認してからにする</option>
               <option value="伝えてよい">家族であれば伝えてよい</option>
-              <option value="伝えない">誰にも伝えない（理由は聞きません）</option>
+              <option value="伝えない">居場所を伝えない（理由は聞きません）</option>
             </select>
           </div>
 
-          <div class="form-group">
-            <label class="checkbox-box">
-              <input id="fConsent" type="checkbox" required>
-              <span><strong>必要な範囲で医療側（または行政側）へ共有することに同意いただきました</strong>（口頭確認・スタッフ代筆可）</span>
-            </label>
-          </div>
-
           <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:18px;">
-            <button type="button" class="btn btn-ghost" onclick="navigateShelter('home')">キャンセル</button>
+            <button type="button" class="btn btn-ghost" onclick="goBack()">もどる</button>
             <button id="btnSubmitIntake" type="submit" class="btn btn-primary btn-lg ${hlSubmit}">受付を登録する</button>
           </div>
         </form>
@@ -1976,18 +1764,15 @@
     function fillSampleOtsuki() {
       const radio = document.querySelector('input[name="category"][value="からだ・薬"]');
       if (radio) radio.checked = true;
-      document.getElementById('fPersonType').value = '本人';
       document.getElementById('fName').value = '大槻 進';
       document.getElementById('fAge').value = '79';
       document.getElementById('fStayType').value = '車中泊';
       document.getElementById('fStayDetail').value = '道の駅・白の軽';
       document.getElementById('fMedsOut').checked = true;
-      document.getElementById('fMedsBypass').checked = false;
       document.getElementById('fSymptoms').value = 'インスリン注射／薬が切れている';
       document.getElementById('fClinic').value = 'なかむら内科（照合済）';
       document.getElementById('fAllergy').value = 'そば';
       document.getElementById('fInquiryPolicy').value = '本人に確認してから';
-      document.getElementById('fConsent').checked = true;
 
       state.intakeSampleFilled = true;
       renderFloatingGuide();
@@ -2009,14 +1794,13 @@
       const stayType = document.getElementById('fStayType').value;
       const stayDetail = document.getElementById('fStayDetail').value.trim();
       const medsOut = document.getElementById('fMedsOut').checked;
-      const medsBypass = document.getElementById('fMedsBypass').checked;
       const symptoms = document.getElementById('fSymptoms').value.trim();
       const clinic = document.getElementById('fClinic').value.trim() || '未記入';
       const allergy = document.getElementById('fAllergy').value.trim() || 'なし';
       const inquiryPolicy = document.getElementById('fInquiryPolicy').value;
 
       const isMedical = category === 'からだ・薬';
-      const ticketNumber = isMedical && !medsBypass ? state.nextTicketNumber++ : null;
+      const ticketNumber = isMedical ? state.nextTicketNumber++ : null;
       const recId = 'rec-' + Date.now();
       const now = new Date();
       const createdAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -2025,21 +1809,19 @@
         id: recId,
         ticketNumber,
         category,
-        personType: document.getElementById('fPersonType').value,
         name,
         age,
         stayType,
         stayDetail,
         medsOut,
-        medsBypass,
         symptoms,
         clinic,
         allergy,
         inquiryPolicy,
-        status: isMedical ? (medsBypass ? 'pharmacy_only' : 'waiting') : 'recorded',
+        status: isMedical ? 'waiting' : 'recorded',
         priority: medsOut,
         patrolHoursAgo: (stayType === '車中泊' || stayType === '在宅') ? 0 : null,
-        medsRequested: isMedical && (medsOut || medsBypass || symptoms.includes('薬') || symptoms.includes('インスリン')),
+        medsRequested: isMedical && (medsOut || symptoms.includes('薬') || symptoms.includes('インスリン')),
         doctorAssignedName: '',
         createdAt
       };
@@ -2060,9 +1842,7 @@
         state.scenario.step = 2;
       }
 
-      state.shelterView = 'intake_done';
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigate({ role: 'shelter', screen: 'intake_done', modal: null }, false);
     }
 
     function tplShelterIntakeDone() {
@@ -2076,14 +1856,12 @@
           ${rec.ticketNumber !== null ? `
             <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">紙に書いてご本人へお渡しする番号</div>
             <div style="font-size:3.2rem; font-weight:900; color:var(--navy); margin:6px 0;">${rec.ticketNumber}番</div>
-          ` : rec.medsBypass ? `
-            <h2 style="margin:8px 0; color:var(--teal);">お薬のリクエスト（薬剤師直行）に登録しました</h2>
           ` : `
             <h2 style="margin:8px 0; color:var(--navy);">記録を保存しました</h2>
           `}
 
           <div style="text-align:left; max-width:460px; margin:16px auto; background:var(--bg); border-radius:8px; padding:14px; font-size:0.86rem;">
-            <strong>自動で振り分けられた先：</strong>
+            <strong>自動で連動した先：</strong>
             <ul style="margin:6px 0 0; padding-left:1.3em;">
               ${rec.ticketNumber !== null ? `<li>掲示板の待ち行列（番号のみ表示・優先度は隠す）</li>` : ''}
               ${(rec.stayType === '車中泊' || rec.stayType === '在宅') ? `<li>巡回リスト（${rec.stayType}のため自動追加）</li>` : ''}
@@ -2106,7 +1884,7 @@
       const tiles = state.waitingQueue.map(id => {
         const r = state.records.find(rec => rec.id === id);
         if (!r || r.ticketNumber === null) return '';
-        // 優先度によって見た目を変えない（周囲に悟られないプライバシー設計）
+        // 優先度によって見た目を変えない（周囲に悟られない設計）
         return `<div class="board-num-tile">${r.ticketNumber}番</div>`;
       }).join('');
 
@@ -2136,17 +1914,11 @@
         ${!state.boardLocked ? `
           <div style="display:flex; justify-content:flex-end; margin-top:10px;">
             <button class="btn btn-ghost btn-sm" onclick="lockBoard()">
-              ${inlineIcon('lock', true)}モニター掲示ロック（スタッフメニュー非表示）
+              ${inlineIcon('lock', true)}モニター掲示ロック（スタッフ操作を隠す）
             </button>
           </div>
         ` : ''}
       `;
-    }
-
-    function lockBoard() {
-      state.boardLocked = true;
-      renderAll();
-      showToast('掲示画面をロックしました（解除は右上のボタンを長押し）');
     }
 
     function tplShelterCallOps() {
@@ -2163,8 +1935,8 @@
                 ${r.priority ? `<span class="badge badge-amber" style="margin-left:6px;">優先</span>` : ''}
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                ${idx > 0 ? `<button class="btn btn-warn btn-sm" onclick="moveQueueTop('${r.id}')">先頭へ</button>` : ''}
-                <button class="btn btn-primary btn-sm" onclick="callNextPatient('${r.id}')">呼び出す</button>
+                ${idx > 0 ? `<button class="btn btn-amber btn-sm" onclick="moveQueueTop('${r.id}')">先頭へ</button>` : ''}
+                <button class="btn btn-primary btn-sm" onclick="callNextPatient('${r.id}')">次の方を呼ぶ</button>
               </div>
             </div>
             <div class="item-meta" style="margin-bottom:0;">
@@ -2180,10 +1952,13 @@
             <div style="font-size:0.84rem; color:var(--text-muted);">現在、間仕切り奥の診察PCで通話中</div>
             <div style="font-size:1.5rem; font-weight:900; color:var(--navy);">${state.currentCallingNumber}番</div>
           </div>
-          <button class="btn btn-secondary" onclick="navigateShelter('board')">${inlineIcon('monitor', true)}掲示板の表示を確認</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-teal btn-sm" onclick="finishCurrentCallOps()">${inlineIcon('check', true)}診察を終える</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigateShelter('board')">${inlineIcon('monitor', true)}掲示板を確認</button>
+          </div>
         </div>
 
-        <div class="section-heading">お待ちの順番（スタッフにのみお名前・優先度を表示）</div>
+        <div class="section-heading"><span>お待ちの順番（スタッフにのみお名前・優先度を表示）</span></div>
         ${queueItems || '<div class="card">現在お待ちの方はいません。</div>'}
       `;
     }
@@ -2202,15 +1977,28 @@
       const rec = state.records.find(r => r.id === recId);
       if (!rec) return;
       state.currentCallingNumber = rec.ticketNumber;
-      rec.status = 'done';
+      rec.status = 'calling';
       state.waitingQueue = state.waitingQueue.filter(id => id !== recId);
       renderAll();
       showToast(`${rec.ticketNumber}番をお呼び出ししました（掲示板に反映済）`);
     }
 
+    function finishCurrentCallOps() {
+      const currentNum = state.currentCallingNumber;
+      const rec = state.records.find(r => r.ticketNumber === currentNum);
+      if (rec) {
+        rec.status = 'done';
+      }
+      if (state.waitingQueue.length > 0) {
+        callNextPatient(state.waitingQueue[0]);
+      } else {
+        showToast(`${currentNum}番の診察を完了しました`);
+      }
+    }
+
     function tplShelterMeds() {
       const medList = state.records.filter(r => r.medsRequested);
-      const hlFax = (state.scenario.active === 1 && state.scenario.step === 4) ? 'guide-highlight' : '';
+      const hlPrint = (state.scenario.active === 1 && state.scenario.step === 4) ? 'guide-highlight' : '';
 
       const items = medList.map(r => `
         <div class="item-card">
@@ -2220,11 +2008,9 @@
               ${r.ticketNumber ? `<span class="badge badge-neutral" style="margin-left:6px;">${r.ticketNumber}番</span>` : ''}
             </div>
             <div>
-              ${r.medsBypass
-                ? `<span class="badge badge-teal">薬剤師直行（薬機法49条）</span>`
-                : r.doctorAssignedName
-                  ? `<span class="badge badge-teal">遠隔医師 確認済：${r.doctorAssignedName}</span>`
-                  : `<span class="badge badge-amber">医師の診察待ち</span>`
+              ${r.doctorAssignedName
+                ? `<span class="badge badge-teal">遠隔医師 確認済：${r.doctorAssignedName}</span>`
+                : `<span class="badge badge-amber">医師の診察待ち</span>`
               }
             </div>
           </div>
@@ -2240,10 +2026,10 @@
         <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
           <div>
             <div style="font-weight:800; color:var(--teal);">本日のまとめ送信 締め切り：15:00</div>
-            <div style="font-size:0.84rem; color:var(--text-muted);">都度配送せず、締め切りまでにまとめて地域の薬局・モバイルファーマシーへ送ります。</div>
+            <div style="font-size:0.84rem; color:var(--text-muted);">締め切りまでにまとめて地域の薬局・モバイルファーマシーへ送ります。</div>
           </div>
-          <button class="btn btn-teal ${hlFax}" onclick="openFaxModal()">
-            ${inlineIcon('printer')}薬局向け印刷・FAXプレビューを開く
+          <button class="btn btn-teal ${hlPrint}" onclick="openModal('print')">
+            ${inlineIcon('printer')}薬局向け印刷・FAXプレビュー
           </button>
         </div>
 
@@ -2251,7 +2037,7 @@
       `;
     }
 
-    function openFaxModal() {
+    function buildPrintPreview() {
       const medList = state.records.filter(r => r.medsRequested);
       const now = new Date();
       const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -2262,11 +2048,11 @@
           <td><strong>${r.name}</strong><br>${r.age ? `${r.age}歳` : ''}</td>
           <td>${r.symptoms || '-'}</td>
           <td>${r.clinic}<br><span style="color:#6b7280;">アレルギー: ${r.allergy}</span></td>
-          <td>${r.medsBypass ? '薬剤師直行（薬機法49条）' : (r.doctorAssignedName || '診察待ち')}</td>
+          <td>${r.doctorAssignedName || '診察待ち'}</td>
         </tr>
       `).join('');
 
-      document.getElementById('faxPreviewContent').innerHTML = `
+      document.getElementById('printPreviewContent').innerHTML = `
         <div style="border:1px solid #374151; padding:16px; border-radius:6px; background:#ffffff;">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.84rem; margin-bottom:10px; border-bottom:2px solid #111827; padding-bottom:8px;">
             <div><strong>送信元：</strong>小石川公民館 避難所受付</div>
@@ -2282,7 +2068,7 @@
                 <th style="width:115px;">氏名・年齢</th>
                 <th>お薬・症状メモ</th>
                 <th>かかりつけ・アレルギー</th>
-                <th style="width:165px;">確認医師 / 区分</th>
+                <th style="width:165px;">確認医師</th>
               </tr>
             </thead>
             <tbody>
@@ -2295,15 +2081,15 @@
         </div>
       `;
 
-      const confirmBtn = document.getElementById('btnFaxConfirm');
+      const confirmBtn = document.getElementById('btnPrintConfirm');
       confirmBtn.classList.toggle('guide-highlight', state.scenario.active === 1 && state.scenario.step === 4);
-      document.getElementById('faxModal').classList.remove('hidden');
     }
 
-    function closeFaxModal(confirmed) {
-      document.getElementById('faxModal').classList.add('hidden');
-      if (confirmed && state.scenario.active === 1 && state.scenario.step === 4) {
-        showCompleteModal(1);
+    function confirmPrintPreview() {
+      if (state.scenario.active === 1 && state.scenario.step === 4) {
+        openCompleteModal(1);
+      } else {
+        closeModal();
       }
     }
 
@@ -2338,8 +2124,8 @@
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               ${!isTop ? `
-                <button class="btn btn-warn btn-sm ${hlPrior}" onclick="prioritizeFromPatrol('${r.id}')">
-                  ${inlineIcon('alert', true)}優先して医師へ（待ちの先頭へ上げる）
+                <button class="btn btn-amber btn-sm ${hlPrior}" onclick="prioritizeFromPatrol('${r.id}')">
+                  ${inlineIcon('alert', true)}体調悪化：優先して医師へ
                 </button>
               ` : `
                 <button class="btn btn-primary btn-sm ${hlBoard}" onclick="navigateShelter('board')">
@@ -2355,7 +2141,7 @@
       return `
         <div class="notice-box notice-amber">
           ${inlineIcon('car')}
-          <div>車中泊・在宅で避難されている方が自動で表示されます。経過時間が長くなると強調表示され、見落としを防ぎます。</div>
+          <div>車中泊・在宅で避難されている方が自動で表示されます。経過時間が長くなるとアンバーで強調表示され、見落としを防ぎます。</div>
         </div>
         ${items || '<div class="card">現在、巡回対象の方はいません。</div>'}
       `;
@@ -2389,87 +2175,41 @@
       showToast(`${rec.name}さんの安否を確認済にしました`);
     }
 
-    function tplShelterRecords() {
-      const items = state.records.map(r => {
-        const isOpen = !!state.openRecordIds[r.id];
-        return `
-          <div class="item-card">
-            <div class="item-header" style="margin-bottom:0;">
-              <div>
-                <span class="badge badge-neutral">${r.createdAt}</span>
-                <strong style="margin-left:6px;">${r.name}</strong>
-                <span class="badge badge-navy" style="margin-left:6px;">${r.category}</span>
-                ${r.ticketNumber ? `<span class="badge badge-neutral" style="margin-left:4px;">${r.ticketNumber}番</span>` : ''}
-              </div>
-              <button class="btn btn-ghost btn-sm" onclick="toggleRecordDetail('${r.id}')">
-                ${isOpen ? '詳細を閉じる' : '詳細を開く'}
-              </button>
-            </div>
-            ${isOpen ? `
-              <div class="detail-box">
-                <div><strong>年齢：</strong>${r.age ? r.age + '歳' : '未記入'}</div>
-                <div><strong>滞在：</strong>${r.stayType}（${r.stayDetail || 'メモなし'}）</div>
-                <div><strong>状況・薬：</strong>${r.symptoms || 'なし'}</div>
-                <div><strong>かかりつけ：</strong>${r.clinic}</div>
-                <div><strong>アレルギー：</strong>${r.allergy}</div>
-                <div><strong>たずねられた時：</strong>${r.inquiryPolicy}</div>
-                <div><strong>行政台帳への出力：</strong>${r.category === 'からだ・薬' ? '<span style="color:var(--teal); font-weight:700;">医療内容は除外</span>' : '対象'}</div>
-                ${r.doctorAssignedName ? `<div><strong>確認医師：</strong>${r.doctorAssignedName}</div>` : ''}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-
-      return `
-        <div class="notice-box notice-teal">
-          ${inlineIcon('shield')}
-          <div>のぞき見防止のため、一覧では中身を隠しています。確認が必要な方だけ「詳細を開く」を押してください。</div>
-        </div>
-        ${items}
-      `;
-    }
-
-    function toggleRecordDetail(id) {
-      state.openRecordIds[id] = !state.openRecordIds[id];
-      renderShelterMain();
-    }
-
     function tplShelterHelp() {
       return `
         <div class="card">
           <h2 class="card-title">${inlineIcon('shield')}プライバシーと人権配慮の原則</h2>
           <ul style="padding-left:1.3em; margin:0; font-size:0.9rem;">
             <li style="margin-bottom:8px;"><strong>理由を聞かない：</strong>お名前を残したくない・居場所を知られたくない場合、理由は聞きません。</li>
-            <li style="margin-bottom:8px;"><strong>代理でも本人の意向を優先：</strong>ご家族からの依頼でも、ご本人が嫌がっている場合は進めません。</li>
+            <li style="margin-bottom:8px;"><strong>撮影しない本人確認：</strong>お薬手帳やマイナンバーカードはカメラにかざすだけで、端末に画像は残しません。</li>
             <li style="margin-bottom:8px;"><strong>医療と行政を分ける：</strong>病気や薬の情報は災害対策本部の台帳には渡しません。</li>
-            <li><strong>撮影しない確認：</strong>お薬手帳やマイナンバーカードはカメラにかざすだけで、端末に画像は残しません。</li>
+            <li><strong>掲示板で優先度を隠す：</strong>順番を先頭へ上げても、掲示板の見た目は他の番号と同じにします。</li>
           </ul>
         </div>
 
         <div class="card">
-          <h2 class="card-title">${inlineIcon('alert')}迷ったときの目安（非医療スタッフ向け）</h2>
+          <h2 class="card-title">${inlineIcon('alert')}迷ったら優先してよい目安（非医療スタッフ向け）</h2>
           <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
-            受付スタッフは医学的判断（トリアージ）を行いません。本人の申告をそのまま医師へつなぎます。
+            受付スタッフは医学的判断（トリアージ）を行いません。迷ったときは遠慮なく優先枠へ上げて医師へつなぎます。
           </p>
           <ul style="padding-left:1.3em; margin:0; font-size:0.9rem;">
-            <li style="margin-bottom:8px;"><strong style="color:var(--danger-text);">すぐ119番・救護班へ：</strong>意識がもうろうとしている、強い胸の痛み、激しい息苦しさ、止まらない出血。</li>
-            <li><strong style="color:var(--amber);">迷ったら「優先」にしてよい例：</strong>インスリン・てんかん薬・心臓の薬など切らすと危ない薬が切れている、車中泊で強いだるさや足のむくみがある。</li>
+            <li style="margin-bottom:8px;"><strong>すぐ119番・救護班へ：</strong>意識がもうろうとしている、強い胸の痛み、激しい息苦しさ、止まらない出血。</li>
+            <li><strong style="color:var(--amber);">迷ったら優先にしてよい例：</strong>インスリン・てんかん薬・心臓の薬など切らすと危ない薬が切れている、車中泊で強いだるさや足のむくみがある。</li>
           </ul>
         </div>
       `;
     }
 
     /* =========================================================
-       医師側（被災地外の医師）：各画面と操作
+       被災地外の医師側の実運用画面
        ========================================================= */
     function renderDoctorMain() {
       const main = document.getElementById('appMain');
-      if (state.doctor.status === 'unregistered') {
+      if (state.doctorStep === 'register') {
         main.innerHTML = tplDoctorRegister();
-      } else if (state.doctor.status === 'searching') {
+      } else if (state.doctorStep === 'searching') {
         main.innerHTML = tplDoctorSearching();
-      } else if (state.doctor.status === 'assigned') {
+      } else if (state.doctorStep === 'assigned') {
         main.innerHTML = tplDoctorAssigned();
       } else {
         main.innerHTML = tplDoctorCalling();
@@ -2485,7 +2225,7 @@
         </div>
 
         <form class="card" onsubmit="doctorEnterWaiting(event)">
-          <h2 class="card-title">本日の待機登録（4項目のみ・初期値入り）</h2>
+          <h2 class="card-title">ステップ1：本日の待機登録（4項目のみ・初期値セット済）</h2>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">1. いつまで対応できそうですか</label>
@@ -2532,20 +2272,21 @@
       state.doctor.maxCases = document.getElementById('dMax').value;
       state.doctor.scope = document.getElementById('dScope').value;
       state.doctor.specialty = document.getElementById('dSpec').value;
-      state.doctor.status = 'searching';
 
       if (state.scenario.active === 2 && state.scenario.step === 1) {
         state.scenario.step = 2;
       }
-      renderAll();
+
+      // 1秒間の待ち行列検索ローディング演出
+      navigate({ role: 'doctor', doctorStep: 'searching', modal: null }, false);
 
       clearTimeout(doctorSearchTimer);
       doctorSearchTimer = setTimeout(() => {
-        state.doctor.status = 'assigned';
         state.doctor.assignedRecordId = state.waitingQueue[0] || null;
-        renderAll();
+        // 検索画面を置き換えて割り当て画面へ（戻るで検索画面に留まらないようにする）
+        navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false, true);
         if (state.doctor.assignedRecordId) {
-          showToast('全避難所の待ち行列から優先度の高い方が自動割り当てされました');
+          showToast('全避難所の待ち行列から優先度の高い方が割り当てられました');
         }
       }, 1000);
     }
@@ -2554,7 +2295,7 @@
       return `
         <div class="card" style="text-align:center; padding:42px 20px;">
           <div class="spinner"></div>
-          <h2 class="card-title" style="justify-content:center;">全避難所の待ち行列を確認しています…</h2>
+          <h2 class="card-title" style="justify-content:center;">全避難所の待ち行列を検索しています…</h2>
           <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
             待ち時間の長い順 ＋ 薬切れ優先で自動割り当てを行います。
           </p>
@@ -2564,12 +2305,11 @@
 
     function doctorLeaveOneTap() {
       clearTimeout(doctorSearchTimer);
-      state.doctor.status = 'unregistered';
       state.doctor.assignedRecordId = null;
       if (state.scenario.active === 2) {
         state.scenario.step = 1;
       }
-      renderAll();
+      navigate({ role: 'doctor', doctorStep: 'register', modal: null }, false);
       showToast('待機を解除しました（ワンタップ離脱）');
     }
 
@@ -2589,7 +2329,7 @@
       return `
         <div class="notice-box notice-teal">
           ${inlineIcon('info')}
-          <div><strong>自動割り当て完了：</strong>全避難所の待ち行列から、待ち時間と薬切れ優先度にもとづき自動で割り当てられました。</div>
+          <div><strong>自動割り当て完了：</strong>全避難所の待ち行列から優先度の高い方が割り当てられました。</div>
         </div>
 
         <div class="card">
@@ -2599,7 +2339,7 @@
               <span style="font-size:0.82rem; color:var(--text-muted); margin-left:6px;">受付 ${rec.createdAt}</span>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              ${rec.medsOut ? `<span class="badge badge-amber">${inlineIcon('alert', true)}インスリン切れ（優先）</span>` : ''}
+              ${rec.medsOut ? `<span class="badge badge-amber">${inlineIcon('alert', true)}薬切れ（インスリン）</span>` : ''}
               ${rec.stayType !== '避難所の中' ? `<span class="badge badge-amber">${rec.stayType}</span>` : ''}
               <span class="badge badge-neutral">医師画面にのみ表示</span>
             </div>
@@ -2611,7 +2351,7 @@
 
           <div class="detail-box" style="margin-top:0; padding-top:10px;">
             <div><strong>滞在場所：</strong>${rec.stayType}${rec.stayDetail ? `（${rec.stayDetail}）` : ''}</div>
-            <div><strong>状況・お薬：</strong><strong style="color:var(--danger-text);">${rec.symptoms || '特記事項なし'}</strong></div>
+            <div><strong>状況・お薬：</strong><strong style="color:var(--amber);">${rec.symptoms || '特記事項なし'}</strong></div>
             <div><strong>かかりつけ：</strong>${rec.clinic}</div>
             <div><strong>アレルギー：</strong>${rec.allergy}</div>
           </div>
@@ -2630,11 +2370,10 @@
       if (rec && rec.ticketNumber !== null) {
         state.currentCallingNumber = rec.ticketNumber;
       }
-      state.doctor.status = 'calling';
       if (state.scenario.active === 2 && state.scenario.step === 2) {
         state.scenario.step = 3;
       }
-      renderAll();
+      navigate({ role: 'doctor', doctorStep: 'calling', modal: null }, false);
     }
 
     function tplDoctorCalling() {
@@ -2652,8 +2391,8 @@
             ${rec ? rec.symptoms : ''}
           </div>
           <div class="video-privacy-note">
-            ${inlineIcon('cameraOff')}
-            <span>お薬手帳・マイナンバーカードは撮影せず、カメラにかざして確認します（端末に画像は保存しません）</span>
+            ${inlineIcon('camera')}
+            <span>お薬手帳・マイナンバーカードはカメラにかざして確認。端末に画像は保存しません。</span>
           </div>
         </div>
 
@@ -2685,32 +2424,41 @@
         state.waitingQueue = state.waitingQueue.filter(id => id !== rec.id);
       }
 
-      state.doctor.status = 'assigned';
       state.doctor.assignedRecordId = state.waitingQueue[0] || null;
-      renderAll();
 
       if (state.scenario.active === 2 && state.scenario.step === 3) {
-        showCompleteModal(2);
+        navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false, true);
+        openCompleteModal(2);
       } else {
+        navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false);
         showToast('診察を完了し、避難所のお薬リクエストへ医師名を連携しました');
       }
     }
 
     /* =========================================================
-       全体再描画
+       全体再描画 & 初期化
        ========================================================= */
     function renderAll() {
       renderDemoStrip();
       renderHeader();
-      if (state.perspective === 'shelter') {
+      if (state.role === 'shelter') {
         renderShelterMain();
       } else {
         renderDoctorMain();
       }
       renderFloatingGuide();
+      renderModals();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      // 初期表示：まずホーム画面を履歴の起点として replaceState し、初回シナリオモーダルを表示
+      state.modal = 'scenario';
+      const initialSnapshot = getNavSnapshot();
+      try {
+        history.replaceState(initialSnapshot, '', buildHash(initialSnapshot));
+      } catch (err) {
+        // file:// 等の環境でも安全に継続
+      }
       renderAll();
     });
   </script>
