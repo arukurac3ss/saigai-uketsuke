@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>避難所の受付から、医師につなぐまで ｜ 災害時支援受付システム（試作）</title>
-  <meta name="description" content="避難所の受付を入口にして、被災していない地域の医師につなぐ仕組みの試作。ブラウザで動くデモと設計資料を公開しています。">
+  <meta name="description" content="避難所の受付を入口に、待ち掲示・車中泊の巡回・お薬のまとめ依頼・被災地外の医師とのオンライン診療までをつなぐ災害時支援受付Webアプリ（試作）。ブラウザで動くデモと設計資料を公開しています。">
   <style>
     :root {
       --bg: #ffffff;
@@ -18,6 +18,12 @@
       --primary-hover: #0a365c;
       --accent-bg: #eef5fb;
       --accent-border: #bfd7ea;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
       --warn-bg: #fef3c7;
       --warn-border: #f59e0b;
       --warn-text: #92400e;
@@ -25,7 +31,7 @@
       --ok-border: #10b981;
       --ok-text: #065f46;
       --radius: 10px;
-      --max-w: 880px;
+      --max-w: 940px;
     }
 
     * { box-sizing: border-box; }
@@ -90,7 +96,7 @@
 
     /* Header / Hero */
     .hero {
-      padding: 48px 0 56px;
+      padding: 36px 0 44px;
       background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 100%);
       border-bottom: 1px solid var(--border-light);
     }
@@ -104,20 +110,184 @@
       border: 1px solid var(--accent-border);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin-bottom: 14px;
     }
 
     .lead {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text-muted);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    .lead strong {
+      color: var(--text);
     }
 
     .btn-group {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 24px 0 12px;
+      margin: 20px 0 10px;
+    }
+
+    /* Hero App Overview & Feature Cards */
+    .app-overview {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 76, 129, 0.05);
+    }
+
+    .app-overview-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .app-overview-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .role-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .role-pill.navy {
+      color: var(--primary);
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+    }
+
+    .role-pill.teal {
+      color: var(--teal);
+      background: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+
+    .role-pill.amber {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .feature-card {
+      background: #fafbfd;
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-card-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .feature-icon.navy {
+      background: var(--accent-bg);
+      color: var(--primary);
+    }
+
+    .feature-icon.teal {
+      background: var(--teal-bg);
+      color: var(--teal);
+    }
+
+    .feature-icon.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .feature-meta {
+      min-width: 0;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .feature-tag.navy { color: var(--primary); }
+    .feature-tag.teal { color: var(--teal); }
+    .feature-tag.amber { color: var(--amber); }
+
+    .feature-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .feature-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .app-overview-foot {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 14px;
     }
 
     .btn {
@@ -314,12 +484,57 @@
       padding: 10px;
     }
 
-    /* CTA Box */
     .cta-box {
       background: var(--accent-bg);
       border: 1px solid var(--accent-border);
       border-radius: var(--radius);
-      padding: 28px 24px;
+      padding: 26px 24px;
+    }
+
+    .scenario-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0 4px;
+    }
+
+    .scenario-item {
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 12px 13px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .scenario-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .scenario-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-bg);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .scenario-item.teal .scenario-time {
+      color: var(--teal);
+      background: var(--teal-bg);
+    }
+
+    .scenario-item.amber .scenario-time {
+      color: var(--amber);
+      background: var(--amber-bg);
     }
 
     /* Cards Grid */
@@ -330,29 +545,11 @@
       margin: 20px 0;
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 16px 0 28px;
-    }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius);
       padding: 16px;
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--bg-alt);
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-top: 8px;
     }
 
     /* Tables */
@@ -395,51 +592,184 @@
     }
 
     /* Responsive */
+    @media (max-width: 860px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 720px) {
       section { padding: 40px 0; }
+      .hero { padding: 28px 0 36px; }
+      .app-overview { padding: 15px; }
       .timeline-grid {
         grid-template-columns: 1fr;
       }
       .tl-head { display: none; }
       .tl-span-2, .tl-span-3 { grid-column: span 1; }
-      .branch-grid, .queue-flow, .grid-2, .grid-4 {
+      .branch-grid, .queue-flow, .grid-2, .scenario-strip {
         grid-template-columns: 1fr;
       }
       .btn { width: 100%; }
+    }
+
+    @media (max-width: 560px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
   <!-- =========================================================
-       セクション1：ヒーロー（最上部）
+       セクション1：ヒーロー（最上部：アプリの概要と主な機能）
        ========================================================= -->
   <header class="hero">
     <div class="container">
-      <span class="badge">災害時支援受付システム（試作）</span>
+      <span class="badge">災害時支援受付システム（試作・Webアプリ）</span>
       <h1>避難所の受付を、全国の医師につながる入口にする。</h1>
       <p class="lead">
-        避難所の受付は、名前と住所を聞きます。でも、その人が薬を切らしていることは聞きません。<br>
-        受付を入口にして、<strong>被災していない地域の医師</strong>につなぐ仕組みを考え、動く試作を作りました。避難所を運営する自治体、地域の医師会・薬剤師会、防災に関わる方に向けて公開しています。
+        避難所の受付から、<strong>待ち掲示・車中泊の巡回・お薬のまとめ依頼・被災地外の医師とのオンライン診療</strong>までをひとつにつなぐWebアプリ（試作）です。自治体・地域の医師会・薬剤師会・防災に関わる方に向けて公開しています。
       </p>
+
       <div class="btn-group">
         <a class="btn btn-primary" href="mock.html">3分で試作を触ってみる</a>
         <a class="btn btn-secondary" href="kiji.html">調査と設計の記事を読む</a>
       </div>
-      <p class="note-small">※ブラウザで動きます。登録も通信も不要です（ダミーデータが入っています）。</p>
+      <p class="note-small">※ブラウザで動きます。登録も通信も不要（ダミーデータ入り）です。</p>
+
+      <div class="app-overview" aria-label="アプリの概要と主な機能">
+        <div class="app-overview-head">
+          <p class="app-overview-title">このアプリでできること（避難所側と全国の医師側の主な6機能）</p>
+          <div class="role-pills">
+            <span class="role-pill navy">避難所スタッフ・掲示用</span>
+            <span class="role-pill amber">車中泊・在宅巡回</span>
+            <span class="role-pill teal">薬局連携・全国医師</span>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card-top">
+              <span class="feature-icon navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                  <rect x="9" y="3" width="6" height="4" rx="1"/>
+                  <line x1="9" y1="12" x2="15" y2="12"/>
+                  <line x1="9" y1="16" x2="13" y2="16"/>
+                </svg>
+              </span>
+              <div class="feature-meta">
+                <span class="feature-tag navy">避難所・タブレット</span>
+                <p class="feature-name">受付と自動振り分け</p>
+              </div>
+            </div>
+            <p class="feature-desc">「からだ・薬」「物資・生活」「人をさがす」を聞き取り。医療の内容は行政台帳に渡さず分離し、掲示板・巡回・お薬へ自動連動します。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-top">
+              <span class="feature-icon navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </span>
+              <div class="feature-meta">
+                <span class="feature-tag navy">掲示モニター・呼出</span>
+                <p class="feature-name">番号だけの待ち掲示板</p>
+              </div>
+            </div>
+            <p class="feature-desc">名前も優先度も隠して番号のみ表示。ロック機能と呼び出し操作つき。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-top">
+              <span class="feature-icon teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+                  <path d="m8.5 8.5 7 7"/>
+                </svg>
+              </span>
+              <div class="feature-meta">
+                <span class="feature-tag teal">薬局・モバイルファーマシー</span>
+                <p class="feature-name">お薬のまとめ依頼</p>
+              </div>
+            </div>
+            <p class="feature-desc">薬切れ相談を一覧化し印刷・FAX出力。手帳ありは薬剤師直行も可。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-top">
+              <span class="feature-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 17h14v-5l-2-5H7l-2 5v5z"/>
+                  <circle cx="7.5" cy="17" r="1.8"/>
+                  <circle cx="16.5" cy="17" r="1.8"/>
+                  <line x1="6" y1="12" x2="18" y2="12"/>
+                </svg>
+              </span>
+              <div class="feature-meta">
+                <span class="feature-tag amber">避難所外・スマホ</span>
+                <p class="feature-name">車中泊・在宅の巡回</p>
+              </div>
+            </div>
+            <p class="feature-desc">避難所外を自動リスト化。経過アラートと、周囲に悟られない優先引き上げ。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-top">
+              <span class="feature-icon teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                  <circle cx="20" cy="10" r="2"/>
+                </svg>
+              </span>
+              <div class="feature-meta">
+                <span class="feature-tag teal">被災地外の医師・PC</span>
+                <p class="feature-name">4項目の待機登録</p>
+              </div>
+            </div>
+            <p class="feature-desc">時間・件数など4項目で30分・1件から参加。いつでもワンタップ離脱。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-card-top">
+              <span class="feature-icon teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </span>
+              <div class="feature-meta">
+                <span class="feature-tag teal">被災地外の医師・通話</span>
+                <p class="feature-name">自動割り当て・診察</p>
+              </div>
+            </div>
+            <p class="feature-desc">待ち時間＋薬切れ優先で接続。手帳は撮影せず確認し、お薬一覧へ連携。</p>
+          </div>
+        </div>
+
+        <div class="app-overview-foot">
+          <span>※専用機器は不要で、手元のタブレット・PC・スマホ等で動きます。サーバー連携は<a href="#status">未実装</a>ですが、避難所側・医師側の全画面を体験できます。</span>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
 
     <!-- =========================================================
-         セクション2：問題（6〜72時間の谷間）
+         セクション2：背景（なぜ受付から医師につなぐのか）
          ========================================================= -->
     <section id="problem">
       <div class="container">
-        <h2>薬が切れるのは、医療の「谷間」のタイミングです</h2>
+        <h2>なぜ受付から医師につなぐのか：発災6〜72時間の「医療の谷間」</h2>
         <p>
-          災害時、けがの手当てをする仕組みはすでにあります。けれど、持病の薬が切れた人や、車中泊で体調を崩した人を受け止める場所が、発災直後には空いています。
+          避難所の受付は名前と住所を聞きますが、薬が切れていることは聞きません。一方、発災直後は外傷以外の受け皿が空いています。
         </p>
 
         <div class="diagram-box">
@@ -474,11 +804,6 @@
           </div>
         </div>
 
-        <ul>
-          <li><strong>緊急医療救護所（6〜72時間）</strong>は病院の前などに置かれ、外傷のトリアージが中心です。避難所ではありません。</li>
-          <li><strong>避難所の医療救護所</strong>が開くのは72時間以降で、すべての避難所には置かれません。</li>
-          <li>その間、地域の<strong>かかりつけ医</strong>も通常診療を止めています。</li>
-        </ul>
         <p class="note-small">
           熊本地震では車中泊を経験した人が68.3%、首都直下地震の被害想定（2025年12月公表）では医療の「要対処人口」が最大8.6万人とされています。避難所の名簿に載らない人ほど、医療から遠くなります。
         </p>
@@ -486,14 +811,11 @@
     </section>
 
     <!-- =========================================================
-         セクション3：解決策（コア構造）
+         セクション3：解決策（仕組みの核）
          ========================================================= -->
     <section id="solution" class="alt">
       <div class="container">
-        <h2>受付でひとこと聞いて、被災地外の医師に自動でつなぐ</h2>
-        <p>
-          新しい受付業務を増やすのではなく、避難所スタッフがタブレットで聞き取る流れの中に、医療への出口を足します。
-        </p>
+        <h2>仕組みの核は2つ：記録を分ける、全国の医師へ割り当てる</h2>
 
         <h3>1. 入口はひとつ、記録の行き先はふたつ</h3>
         <div class="diagram-box">
@@ -520,12 +842,9 @@
           </div>
         </div>
 
-        <h3>2. 診るのは、被災していない地域の医師</h3>
+        <h3>2. 被災していない地域の医師へ、待ち時間順で自動割り当て</h3>
         <p>
-          大きな災害では、地元の医師も同じように被災します。あらかじめ登録した全国の医師に「今日、何時まで・何件まで対応できるか」を4項目だけで申告してもらい、ワンタップで離脱できる受け皿を作ります。
-        </p>
-        <p>
-          早く押した避難所が勝つ仕組みにせず、<strong>全避難所の待ち時間の長い順</strong>に自動で割り当てます（薬切れや配送締め切りが近い方は優先）。
+          地元の医師も同じように被災するため、被災地外の医師に待機枠を出してもらい、<strong>全避難所の待ち時間の長い順（薬切れ優先）</strong>に自動でつなぎます。
         </p>
 
         <div class="diagram-box">
@@ -548,7 +867,7 @@
             </div>
           </div>
           <p class="note-small" style="margin-top: 12px;">
-            ※JMATなど既存の医師ネットワークに「オンライン対応枠」を足す形を想定しています。30分・1件からでも参加でき、ワンタップで離脱できます。
+            ※JMATなど既存の医師ネットワークに「オンライン対応枠」を足す形を想定しています。
           </p>
         </div>
       </div>
@@ -560,15 +879,33 @@
     <section id="demo">
       <div class="container">
         <div class="cta-box">
-          <h2>動く試作で、現場の流れを確かめられます</h2>
+          <h2>3つのガイド付きシナリオで、すぐ試せます</h2>
           <p>
-            画面の操作感や、プライバシーへの配慮をブラウザ上で体験できます。ダミーデータが入っており、どこにも送信されません。
+            読むより触る方が早いです。立場を選んで、避難所側・医師側の画面をブラウザ上で操作できます（登録・通信不要）。
           </p>
-          <ul>
-            <li><strong>受付と掲示：</strong>車中泊・薬切れの方を受け付け、名前も優先度も出さない掲示板へ反映</li>
-            <li><strong>巡回との連動：</strong>避難所の外にいる方が自動で巡回リストに入り、経過時間でアラート表示</li>
-            <li><strong>お薬のまとめ依頼：</strong>処方相談を締め切りまでにまとめて薬局側へ送る流れ</li>
-          </ul>
+          <div class="scenario-strip">
+            <div class="scenario-item">
+              <div class="scenario-item-head">
+                <span>① 避難所スタッフ</span>
+                <span class="scenario-time">約2分</span>
+              </div>
+              <div>受付 → 掲示板 → お薬まとめ依頼・印刷プレビュー</div>
+            </div>
+            <div class="scenario-item teal">
+              <div class="scenario-item-head">
+                <span>② 被災地外の医師</span>
+                <span class="scenario-time">約1分</span>
+              </div>
+              <div>4項目の待機登録 → 自動割り当て → 通話・診察完了</div>
+            </div>
+            <div class="scenario-item amber">
+              <div class="scenario-item-head">
+                <span>③ 避難所スタッフ</span>
+                <span class="scenario-time">約1分</span>
+              </div>
+              <div>車中泊の巡回 → 周囲に悟られず優先引き上げ</div>
+            </div>
+          </div>
           <div class="btn-group">
             <a class="btn btn-primary" href="mock.html">試作を触ってみる（登録・通信不要）</a>
           </div>
@@ -581,44 +918,14 @@
          ========================================================= -->
     <section id="fit" class="alt">
       <div class="container">
-        <h2>すでにある仕組みと特例の上で動きます</h2>
-        <p>
-          新しい制度や専用機器は必要ありません。現場にあるタブレットやノートPCで、既存の仕組みのあいだを埋めます。
-        </p>
-
-        <h3>端末は4つの役割に分けられます</h3>
-        <div class="grid-4">
-          <div class="card">
-            <strong>受付する</strong>
-            <p class="note-small" style="margin-top:6px;">聞き取り、記録、お薬のリクエスト。通信が切れていても受付可能。</p>
-            <span class="card-tag">タブレット</span>
-          </div>
-          <div class="card">
-            <strong>診察する</strong>
-            <p class="note-small" style="margin-top:6px;">間仕切りの奥に置き、受付を止めずにオンライン通話。</p>
-            <span class="card-tag">ノートPC</span>
-          </div>
-          <div class="card">
-            <strong>掲示する</strong>
-            <p class="note-small" style="margin-top:6px;">待ち番号だけを映しっぱなし。操作ボタンも名前も出さない。</p>
-            <span class="card-tag">モニター</span>
-          </div>
-          <div class="card">
-            <strong>巡回する</strong>
-            <p class="note-small" style="margin-top:6px;">車中泊・在宅の方をまわり、悪化していればその場で先頭へ。</p>
-            <span class="card-tag">スマホ</span>
-          </div>
-        </div>
-
-        <h3>災害時の特例に沿っています</h3>
+        <h2>既存の仕組みと災害時の特例の上で動きます</h2>
         <ul>
-          <li><strong>処方箋なしでの交付：</strong>薬機法第49条第1項の特例により、お薬手帳や薬の包装で確認できれば薬剤師が薬を渡せます。</li>
-          <li><strong>初診のオンライン診療：</strong>被災地で対面が困難な場合、初診でも実施可能とされています。</li>
-          <li><strong>救急要請は止めない：</strong>急を要する状態は名前を聞くより先に確認し、119番や救護班へ切り替えます。</li>
+          <li><strong>処方箋なしでの交付：</strong>薬機法第49条第1項の特例により、お薬手帳や薬の包装で確認できれば薬剤師が交付可能。</li>
+          <li><strong>初診のオンライン診療：</strong>被災地で対面が困難な場合、初診でも実施可能。</li>
+          <li><strong>救急要請は止めない：</strong>急を要する状態は名前を聞く前に確認し、119番や救護班へ切り替え。</li>
         </ul>
 
-        <h3 style="margin-top: 28px;">既存の仕組みとの分担（抜粋）</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-top: 22px;">
           <table>
             <thead>
               <tr>
@@ -631,12 +938,12 @@
               <tr>
                 <td><strong>避難者名簿・入退所</strong></td>
                 <td>らくらく避難所くん、クラウド型被災者支援システム等</td>
-                <td>そのまま使います。内閣府「被災者アセスメント調査票」に合わせて出力</td>
+                <td>そのまま利用。内閣府「被災者アセスメント調査票」に合わせて出力</td>
               </tr>
               <tr>
                 <td><strong>けがの手当て・救護所</strong></td>
                 <td>緊急医療救護所（6〜72h）、避難所救護所（72h〜）</td>
-                <td>外傷はそちらへ。開設までの谷間と、救護所がない避難所を埋めます</td>
+                <td>外傷はそちらへ。開設までの谷間と救護所のない避難所を埋める</td>
               </tr>
               <tr>
                 <td><strong>災害医療・オンライン診療</strong></td>
@@ -661,17 +968,17 @@
 
         <div class="grid-2">
           <div class="card">
-            <h3>この試作で検証できること</h3>
+            <h3>この試作で体験できること</h3>
             <ul>
-              <li>避難所側の受付、掲示、巡回、お薬リクエストの画面と導線</li>
+              <li>避難所側の受付、掲示板、呼び出し、巡回、お薬まとめ依頼の画面と導線</li>
+              <li>被災地外の医師側の待機登録、自動割り当て、通話・診察完了の流れ</li>
               <li>プライバシー配慮（撮影しない本人確認、優先度を隠す掲示など）</li>
-              <li>ブラウザ完結（将来的にはPWA）での訓練・図上演習</li>
             </ul>
           </div>
           <div class="card">
             <h3>実運用に向けて必要な開発（未実装）</h3>
             <ul>
-              <li><strong>全避難所の待ち行列をサーバーで集約し、空いた医師へ自動割り当て（中心機能）</strong></li>
+              <li><strong>全避難所の待ち行列集約と、空いた医師への自動割り当て（中心機能）</strong></li>
               <li>医師の待機登録・ワンタップ離脱と、本人確認の認証</li>
               <li>同じ避難所の端末どうしの同期と、映像通話の組み込み</li>
               <li>自治体システム・既存台帳との連携</li>
@@ -684,18 +991,16 @@
 
         <h3 style="margin-top: 32px;">この構想を引き取ってくださる方を探しています</h3>
         <p>
-          私は医師でも、自治体の職員でも、防災の専門家でもありません。札幌でソフトウェアを書いている一般人です。
-        </p>
-        <p>
-          避難所に置くのも、医師を集めるのも、私一人ではできません。<strong>既存の防災システムやオンライン診療サービスに組み込んでくださる方、自治体・医師会・Civic Techなどで引き取ってくださる方を探しています。</strong>
+          私は医師でも、自治体職員でも、防災の専門家でもありません。札幌でソフトウェアを書いている一般人です。避難所に置くのも医師を集めるのも一人ではできないため、<strong>既存の防災システムやオンライン診療サービスへの組み込み、自治体・医師会・Civic Techなどで引き取ってくださる方</strong>を探しています。
         </p>
         <p>
           改変していただいてかまいません。名前が残らなくてもかまいません。「現場はここが違う」というご指摘だけでもありがたいです。
         </p>
 
         <div class="btn-group">
+          <a class="btn btn-primary" href="mock.html">3分で試作を触ってみる</a>
           <a class="btn btn-secondary" href="kiji.html">調査と設計の記事を読む</a>
-          <a class="btn btn-secondary" href="https://github.com/arukurac3ss/saigai-uketsuke/issues" target="_blank" rel="noopener">ご意見・ご指摘はこちら（GitHub Issue）</a>
+          <a class="btn btn-secondary" href="https://github.com/arukurac3ss/saigai-uketsuke/issues" target="_blank" rel="noopener">ご意見・ご指摘（GitHub Issue）</a>
         </div>
       </div>
     </section>
