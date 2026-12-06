@@ -16,37 +16,37 @@
       --navy-border: #bfd7ea;
 
       /* 2. ティールグリーン：医療・被災地外の医師・お薬リクエスト */
-      --teal: #0d7a5f;
-      --teal-hover: #095c47;
-      --teal-bg: #ecfdf5;
-      --teal-border: #a7f3d0;
+      --teal: #0d9488;
+      --teal-hover: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
 
       /* 3. アンバー：巡回・優先・注意・アラート */
-      --amber: #b45309;
-      --amber-hover: #92400e;
-      --amber-bg: #fef3c7;
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --amber-bg: #fffbeb;
       --amber-border: #fcd34d;
 
       /* ニュートラル */
-      --bg: #f5f7fa;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --text: #1f2937;
-      --text-muted: #4b5563;
-      --border: #d1d5db;
-      --border-light: #e5e7eb;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
 
       /* デモ制御UI（実運用UIと明確に分離） */
-      --demo-bg: #1e293b;
-      --demo-surface: #0f172a;
+      --demo-bg: #0f172a;
+      --demo-guide-bg: #1e293b;
       --demo-text: #f8fafc;
       --demo-muted: #cbd5e1;
 
-      --radius: 10px;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.24);
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.28);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -67,6 +67,8 @@
 
     button {
       cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
     }
 
     .hidden {
@@ -130,18 +132,18 @@
        ========================================================= */
     @keyframes guidePulse {
       0% {
-        box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.72);
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.72);
       }
       70% {
-        box-shadow: 0 0 0 10px rgba(180, 83, 9, 0);
+        box-shadow: 0 0 0 10px rgba(217, 119, 6, 0);
       }
       100% {
-        box-shadow: 0 0 0 0 rgba(180, 83, 9, 0);
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
       }
     }
 
     .guide-highlight {
-      outline: 3px solid #d97706 !important;
+      outline: 3px solid var(--amber) !important;
       outline-offset: 2px;
       animation: guidePulse 1.5s infinite;
       position: relative;
@@ -149,32 +151,33 @@
     }
 
     /* =========================================================
-       1. 画面最上部：極細の1行デモ帯（高さ34px）
+       1. 画面最上部：極細1行デモ帯（高さ38px）
        ========================================================= */
     .demo-strip {
       position: sticky;
       top: 0;
-      z-index: 120;
-      height: 34px;
+      z-index: 100;
+      height: 38px;
       background: var(--demo-bg);
       color: var(--demo-text);
       padding: 0 12px;
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 12px;
       border-bottom: 1px solid #334155;
     }
 
     .demo-strip-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
       flex: 1;
       min-width: 0;
       overflow-x: auto;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -192,37 +195,69 @@
     }
 
     .demo-strip-title {
-      white-space: nowrap;
       font-weight: 600;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
     .demo-strip-right {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
       white-space: nowrap;
     }
+
+    .strip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .strip-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* =========================================================
+       2. 実運用UI：ヘッダー（スマホ幅でも絶対に折り返さない）
+       ========================================================= */
+    .app-header {
+      position: sticky;
+      top: 38px;
+      z-index: 80;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 14px;
+    }
+
     .app-header-inner {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .app-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: nowrap;
       flex: 1;
       min-width: 0;
       overflow-x: auto;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -232,20 +267,20 @@
     }
 
     .app-header-actions {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 6px;
       white-space: nowrap;
     }
 
     .facility-name {
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--navy);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -254,13 +289,181 @@
       color: var(--teal);
     }
 
-    .screen-name {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      padding-left: 10px;
-      border-left: 1px solid var(--border);
+    .screen-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 600;
       flex-shrink: 0;
       white-space: nowrap;
+    }
+
+    /* =========================================================
+       3. メインコンテナ & 共通カード・セクション
+       ========================================================= */
+    .main-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 120px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================
+       4. ボタン共通スタイル（ブラウザ標準灰色を完全排除）
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 7px;
+    }
+
+    .btn-lg {
+      padding: 12px 20px;
+      font-size: 0.96rem;
+      border-radius: 9px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-hover);
+      border-color: var(--teal-hover);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #ffffff;
+      border-color: var(--amber);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-hover);
+      border-color: var(--amber-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-bg);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    /* 長押しロック解除ボタン */
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .hold-btn-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(15, 76, 129, 0.22);
+      pointer-events: none;
+      transition: width 0.05s linear;
+    }
+
+    /* =========================================================
+       5. バッジ & 通知ボックス
+       ========================================================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-navy {
+      background: var(--navy-bg);
+      color: var(--navy);
+      border: 1px solid var(--navy-border);
     }
 
     .badge-teal {
@@ -276,25 +479,19 @@
     }
 
     .badge-neutral {
-      background: #f3f4f6;
-      color: #374151;
-      border: 1px solid #d1d5db;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid var(--border);
     }
 
     .notice-box {
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.88rem;
       margin-bottom: 16px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
-    }
-
-    .notice-teal {
-      background: var(--teal-bg);
-      border: 1px solid var(--teal-border);
-      color: var(--teal);
     }
 
     .notice-navy {
@@ -303,31 +500,152 @@
       color: var(--navy);
     }
 
+    .notice-teal {
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      color: #0f766e;
+    }
+
     .notice-amber {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
-      color: var(--amber);
+      color: #b45309;
     }
 
     /* =========================================================
-       ホーム画面メニュー
+       6. 下部フローティング・ガイド（#guide-float）
+       ========================================================= */
+    #guide-float {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 560px;
+      z-index: 90;
+      background: var(--demo-guide-bg);
+      color: var(--demo-text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #334155;
+    }
+
+    .guide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .guide-step-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .guide-min-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+    }
+
+    .guide-min-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .guide-instruction {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .guide-intent {
+      font-size: 0.78rem;
+      color: var(--demo-muted);
+      line-height: 1.4;
+    }
+
+    .guide-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .guide-complete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--teal);
+      color: #ffffff;
+      border: 1px solid #2dd4bf;
+    }
+
+    .guide-complete-btn:hover {
+      background: var(--teal-hover);
+    }
+
+    .guide-chip {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--demo-guide-bg);
+      color: #ffffff;
+      border: 1px solid #475569;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .guide-chip:hover {
+      background: #334155;
+    }
+
+    /* =========================================================
+       7. ホーム画面メニュー
        ========================================================= */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
     }
 
     .menu-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
       padding: 16px;
       text-align: left;
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       transition: border-color 0.15s, background 0.15s;
       width: 100%;
     }
@@ -347,24 +665,24 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .menu-card-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--text);
     }
 
     .menu-card-desc {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin: 0;
       line-height: 1.5;
     }
 
     /* =========================================================
-       フォーム要素
+       8. フォーム要素
        ========================================================= */
     .form-group {
       margin-bottom: 16px;
@@ -373,7 +691,7 @@
     .form-label {
       display: block;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-bottom: 6px;
       color: var(--text);
     }
@@ -385,16 +703,22 @@
       border-radius: 8px;
       background: #ffffff;
       color: var(--text);
+      line-height: 1.4;
+    }
+
+    .form-input, .form-select {
+      height: 44px;
     }
 
     .form-input:focus, .form-select:focus, .form-textarea:focus {
       outline: 2px solid var(--navy);
+      outline-offset: -1px;
       border-color: var(--navy);
     }
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
 
@@ -408,13 +732,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #ffffff;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .radio-pill:has(input:checked) {
@@ -432,6 +756,7 @@
       border-radius: 8px;
       background: #ffffff;
       cursor: pointer;
+      font-size: 0.9rem;
     }
 
     .checkbox-box input {
@@ -442,25 +767,25 @@
     }
 
     /* =========================================================
-       掲示板（モニター用）
+       9. 掲示板（モニター用）
        ========================================================= */
     .board-now {
       background: var(--navy);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 24px 20px;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .board-now-label {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       opacity: 0.92;
       margin-bottom: 6px;
     }
 
     .board-now-num {
-      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
       font-weight: 900;
       letter-spacing: 0.04em;
     }
@@ -468,32 +793,33 @@
     .board-waiting-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       margin: 14px 0;
     }
 
     .board-num-tile {
-      min-width: 108px;
-      padding: 16px 20px;
+      min-width: 100px;
+      padding: 14px 18px;
       background: #ffffff;
       border: 2px solid var(--border);
       border-radius: 12px;
       text-align: center;
-      font-size: 1.85rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: var(--text);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
 
     /* =========================================================
-       リスト・医師画面
+       10. リスト・医師画面
        ========================================================= */
     .item-card {
       background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
     }
 
     .item-card.alert-amber {
@@ -517,7 +843,7 @@
     }
 
     .detail-box {
-      margin-top: 12px;
+      margin-top: 10px;
       padding-top: 12px;
       border-top: 1px dashed var(--border);
       font-size: 0.88rem;
@@ -544,7 +870,7 @@
       background: #0f172a;
       color: #f8fafc;
       border-radius: 12px;
-      padding: 26px 20px;
+      padding: 24px 18px;
       text-align: center;
       margin-bottom: 16px;
       border: 2px solid #334155;
@@ -554,9 +880,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(13, 122, 95, 0.28);
-      color: #6ee7b7;
-      border: 1px solid #10b981;
+      background: rgba(13, 148, 136, 0.25);
+      color: #5eead4;
+      border: 1px solid #14b8a6;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -584,12 +910,12 @@
 
     .video-privacy-note {
       margin-top: 14px;
-      background: rgba(13, 122, 95, 0.35);
-      border: 1px solid #10b981;
-      color: #d1fae5;
+      background: rgba(13, 148, 136, 0.3);
+      border: 1px solid #14b8a6;
+      color: #ccfbf1;
       border-radius: 8px;
       padding: 10px 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -597,7 +923,7 @@
     }
 
     /* =========================================================
-       モーダル & トースト通知
+       11. モーダル & トースト通知
        ========================================================= */
     .modal-backdrop {
       position: fixed;
@@ -613,16 +939,16 @@
     .modal-box {
       background: #ffffff;
       border-radius: 14px;
-      max-width: 640px;
+      max-width: 620px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     .modal-title {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin: 0 0 8px;
       color: var(--navy);
@@ -632,7 +958,7 @@
       width: 100%;
       text-align: left;
       background: #ffffff;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--border-light);
       border-radius: 12px;
       padding: 13px 14px;
       margin-bottom: 10px;
@@ -649,7 +975,7 @@
 
     .scenario-option.featured {
       border-color: var(--navy-border);
-      background: #f9fcff;
+      background: #fafdff;
     }
 
     .scenario-option-body {
@@ -659,7 +985,7 @@
 
     .toast {
       position: fixed;
-      top: 44px;
+      top: 48px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 250;
@@ -667,7 +993,7 @@
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       box-shadow: var(--shadow-lg);
       max-width: 92vw;
@@ -683,18 +1009,18 @@
     }
 
     .fax-table th, .fax-table td {
-      border: 1px solid #374151;
+      border: 1px solid #334155;
       padding: 8px;
       text-align: left;
       vertical-align: top;
     }
 
     .fax-table th {
-      background: #f3f4f6;
+      background: #f1f5f9;
     }
 
     @media print {
-      .demo-strip, .floating-guide, .guide-chip, .app-header, .no-print {
+      .demo-strip, #guide-float, .guide-chip, .app-header, .no-print {
         display: none !important;
       }
       .modal-backdrop {
@@ -711,12 +1037,12 @@
 
     @media (max-width: 640px) {
       .board-num-tile {
-        min-width: 86px;
-        font-size: 1.5rem;
+        min-width: 84px;
+        font-size: 1.45rem;
         padding: 12px 14px;
       }
-      .floating-guide {
-        padding: 10px 12px;
+      .card {
+        padding: 16px;
       }
     }
   </style>
@@ -724,7 +1050,7 @@
 <body>
 
   <!-- =========================================================
-       1. 画面最上部：極細1行デモ帯（高さ34px）
+       1. 画面最上部：極細1行デモ帯（高さ38px）
        ========================================================= -->
   <div id="demoStrip" class="demo-strip no-print">
     <div class="demo-strip-left">
@@ -738,21 +1064,21 @@
   </div>
 
   <!-- =========================================================
-       3. 実運用UI：ヘッダー（デモ用リセットは置かない）
+       2. 実運用UI：ヘッダー（1行固定・タイトル横スクロール・ボタン優先）
        ========================================================= -->
   <header id="appHeader" class="app-header">
     <div class="app-header-inner" id="appHeaderContent"></div>
   </header>
 
   <!-- =========================================================
-       実運用UI：メインコンテンツ
+       3. 実運用UI：メインコンテンツ
        ========================================================= -->
   <main id="appMain" class="main-container"></main>
 
   <!-- =========================================================
-       2. 画面下部：折りたたみ可能なフローティング・ガイドカード
+       4. 下部フローティング・ガイド（#guide-float）
        ========================================================= -->
-  <div id="floatingGuide" class="floating-guide hidden no-print">
+  <div id="guide-float" class="hidden no-print">
     <div class="guide-top">
       <span id="guideStepPill" class="guide-step-pill">ステップ 1/4</span>
       <button class="guide-min-btn" onclick="minimizeGuide()">
@@ -764,7 +1090,7 @@
     <div id="guideIntent" class="guide-intent"></div>
     <div id="guideActions" class="guide-actions hidden">
       <button id="btnGuideComplete" class="guide-complete-btn" onclick="finishActiveScenario()">
-        <span class="icon-inline sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span class="icon-inline sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
         確認できた（体験を完了）
       </button>
     </div>
@@ -777,16 +1103,15 @@
   </button>
 
   <!-- =========================================================
-       モーダル：初回・シナリオ選択（立場別の体験シナリオ）
+       モーダル：初回・シナリオ選択（4択）
        ========================================================= -->
   <div id="scenarioModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <h2 class="modal-title">立場を選んで試作を体験する</h2>
-      <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--text-muted);">
-        ダミーデータで動作し、外部へ送信されません。スマホの「戻る」操作でモック内の前の画面に戻れます。
+      <p style="margin: 0 0 14px; font-size: 0.86rem; color: var(--text-muted);">
+        ダミーデータで動作し、外部へ送信されません。スマホの「戻る」操作でモック内の前の画面へ戻れます。
       </p>
 
-      <!-- シナリオ1 -->
       <button class="scenario-option featured" onclick="startScenario(1)">
         <div class="icon-box icon-navy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -798,16 +1123,15 @@
         </div>
         <div class="scenario-option-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--navy); font-size:0.95rem;">1. 【避難所スタッフ】受付〜お薬のまとめ依頼まで</strong>
+            <strong style="color:var(--navy); font-size:0.93rem;">1. 【避難所スタッフ】受付〜お薬まとめ依頼</strong>
             <span class="badge badge-navy">約2分</span>
           </div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">
+          <div style="font-size:0.81rem; color:var(--text-muted);">
             受付（サンプル自動入力可）→ 掲示板の確認 → お薬リクエスト → 薬局向け印刷プレビューを体験します。
           </div>
         </div>
       </button>
 
-      <!-- シナリオ2 -->
       <button class="scenario-option featured" onclick="startScenario(2)">
         <div class="icon-box icon-teal">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -818,16 +1142,15 @@
         </div>
         <div class="scenario-option-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--teal); font-size:0.95rem;">2. 【被災地外の医師】待機登録〜自動割り当て・診察</strong>
+            <strong style="color:var(--teal); font-size:0.93rem;">2. 【被災地外の医師】待機登録〜自動割り当て・診察</strong>
             <span class="badge badge-teal">約1分</span>
           </div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">
-            最初から医師画面で起動。4項目の待機登録 → 優先患者（大槻さん79歳・12番）の自動割り当て → 通話・診察完了を体験します。
+          <div style="font-size:0.81rem; color:var(--text-muted);">
+            最初から医師画面で起動。4項目の待機登録 → 大槻さん（79歳・12番）の自動割り当て → 通話・診察完了を体験します。
           </div>
         </div>
       </button>
 
-      <!-- シナリオ3 -->
       <button class="scenario-option" onclick="startScenario(3)">
         <div class="icon-box icon-amber">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -839,16 +1162,15 @@
         </div>
         <div class="scenario-option-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--amber); font-size:0.95rem;">3. 【避難所スタッフ】車中泊の巡回〜優先引き上げ</strong>
+            <strong style="color:var(--amber); font-size:0.93rem;">3. 【避難所スタッフ】車中泊の巡回〜優先引き上げ</strong>
             <span class="badge badge-amber">約1分</span>
           </div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">
+          <div style="font-size:0.81rem; color:var(--text-muted);">
             巡回リスト → 体調悪化で優先引き上げ → 掲示板で周囲に悟られない（見た目が変わらない）ことを確認します。
           </div>
         </div>
       </button>
 
-      <!-- シナリオ4 -->
       <button class="scenario-option" onclick="startScenario(0)" style="margin-bottom:0;">
         <div class="icon-box icon-navy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -858,7 +1180,7 @@
         </div>
         <div class="scenario-option-body">
           <strong style="color:var(--text); font-size:0.93rem;">4. ガイドなしで自由に触る</strong>
-          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+          <div style="font-size:0.81rem; color:var(--text-muted); margin-top:2px;">
             すべての画面を自由に操作できます。ホーム画面から避難所側・医師側の切り替えも可能です。
           </div>
         </div>
@@ -918,8 +1240,7 @@
 
   <script>
     /* =========================================================
-       インラインSVGラインアイコン定義（Unicode絵文字は一切不使用）
-       stroke-width="1.8", stroke-linecap="round", stroke-linejoin="round"
+       統一インラインSVGラインアイコン定義（絵文字は一切不使用）
        ========================================================= */
     const SVG_PATHS = {
       clipboard: `<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>`,
@@ -969,6 +1290,7 @@
           stayType: '避難所の中',
           stayDetail: '体育館 東側',
           medsOut: false,
+          pharmacistBypass: false,
           symptoms: '血圧の薬があと1日分。めまいが少しある',
           clinic: '小石川クリニック',
           allergy: 'なし',
@@ -989,6 +1311,7 @@
           stayType: '避難所の中',
           stayDetail: '2階 教室B',
           medsOut: false,
+          pharmacistBypass: false,
           symptoms: '眠れず不安が強い（こころの相談）',
           clinic: 'なし',
           allergy: 'なし',
@@ -1009,6 +1332,7 @@
           stayType: '車中泊',
           stayDetail: '公民館 駐車場・銀色のコンパクトカー',
           medsOut: false,
+          pharmacistBypass: false,
           symptoms: '足のむくみ・だるさ（前回確認時は様子見）',
           clinic: 'みどり内科',
           allergy: 'なし',
@@ -1025,7 +1349,6 @@
       const waitingQueue = ['rec-10', 'rec-11'];
       let nextTicketNumber = 12;
 
-      // シナリオ2（医師画面独立）では大槻進さん（79歳・12番）が受付済みの状態
       if (scenarioNum === 2) {
         baseRecords.unshift({
           id: 'rec-12-otsuki',
@@ -1036,6 +1359,7 @@
           stayType: '車中泊',
           stayDetail: '道の駅・白の軽',
           medsOut: true,
+          pharmacistBypass: false,
           symptoms: 'インスリン注射／薬が切れている',
           clinic: 'なかむら内科（照合済）',
           allergy: 'そば',
@@ -1052,10 +1376,10 @@
       }
 
       return {
-        role: scenarioNum === 2 ? 'doctor' : 'shelter', // 'shelter' | 'doctor'
-        screen: 'home', // home | intake | intake_done | board | call_ops | meds | patrol | help
-        doctorStep: 'register', // register | searching | assigned | calling
-        modal: null, // null | 'scenario' | 'complete' | 'print'
+        role: scenarioNum === 2 ? 'doctor' : 'shelter',
+        screen: 'home',
+        doctorStep: 'register',
+        modal: null,
 
         boardLocked: false,
         nextTicketNumber,
@@ -1074,7 +1398,7 @@
         },
 
         scenario: {
-          active: scenarioNum, // 0:自由, 1:避難所受付〜薬, 2:医師独立, 3:巡回〜優先
+          active: scenarioNum,
           step: scenarioNum === 0 ? 0 : 1,
           minimized: false
         },
@@ -1085,7 +1409,7 @@
     }
 
     let state = createInitialState(0);
-    let historyDepth = 0; // アプリ内でpushStateした深さを追跡
+    let historyDepth = 0;
     let doctorSearchTimer = null;
     let toastTimer = null;
     let holdTimer = null;
@@ -1095,12 +1419,8 @@
        History API（pushState / popstate）によるナビゲーション管理
        ========================================================= */
     function buildHash(nav) {
-      if (nav.modal) {
-        return `#modal/${nav.modal}`;
-      }
-      if (nav.role === 'doctor') {
-        return `#doctor/${nav.doctorStep}`;
-      }
+      if (nav.modal) return `#modal/${nav.modal}`;
+      if (nav.role === 'doctor') return `#doctor/${nav.doctorStep}`;
       return `#shelter/${nav.screen}`;
     }
 
@@ -1113,12 +1433,6 @@
       };
     }
 
-    /**
-     * 画面・医師ステップ・モーダルを統一的に遷移させ、History APIに記録する
-     * @param {Object} next - { role?, screen?, doctorStep?, modal? }
-     * @param {boolean} fromPopState - popstateイベントからの復元ならtrue（二重push防止）
-     * @param {boolean} replace - pushStateではなくreplaceStateを使う場合true
-     */
     function navigate(next, fromPopState = false, replace = false) {
       if (next.role !== undefined) state.role = next.role;
       if (next.screen !== undefined) state.screen = next.screen;
@@ -1137,7 +1451,7 @@
             historyDepth++;
           }
         } catch (err) {
-          // file:// プロトコル等の制約下でも動作を継続
+          // file:// 等の環境でも安全に継続
         }
       }
 
@@ -1147,10 +1461,6 @@
       }
     }
 
-    /**
-     * アプリ内の「← もどる」ボタン用
-     * 履歴があれば history.back() で戻り、なければホームへ遷移
-     */
     function goBack() {
       if (state.boardLocked && state.screen === 'board') {
         showToast('モニター掲示ロック中です。右上のボタンを長押しして解除してください。');
@@ -1163,17 +1473,12 @@
       }
     }
 
-    // スマホのスワイプバック・ブラウザの「戻る／進む」を検知
     window.addEventListener('popstate', (e) => {
       clearTimeout(doctorSearchTimer);
       clearInterval(holdTimer);
-
-      if (historyDepth > 0) {
-        historyDepth--;
-      }
+      if (historyDepth > 0) historyDepth--;
 
       if (e.state && e.state.role) {
-        // 掲示板ロック中に戻る操作された場合は解除して安全に戻す
         if (state.boardLocked && e.state.screen !== 'board') {
           state.boardLocked = false;
         }
@@ -1189,12 +1494,10 @@
     });
 
     /* =========================================================
-       モーダル開閉（History API連動）
+       モーダル開閉 & トースト通知
        ========================================================= */
     function openModal(modalName) {
-      if (modalName === 'print') {
-        buildPrintPreview();
-      }
+      if (modalName === 'print') buildPrintPreview();
       navigate({ modal: modalName }, false);
     }
 
@@ -1206,21 +1509,16 @@
       }
     }
 
-    /* =========================================================
-       トースト通知（alert() の代替）
-       ========================================================= */
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 2800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
     /* =========================================================
-       モニター掲示ロック（約1秒間の長押しで解除）
+       モニター掲示ロック（長押し解除プログレス演出）
        ========================================================= */
     function lockBoard() {
       state.boardLocked = true;
@@ -1262,7 +1560,6 @@
       clearTimeout(doctorSearchTimer);
       clearInterval(holdTimer);
       state = createInitialState(num);
-      // シナリオ開始時はモーダルを閉じて対象画面をreplaceStateで基準にする
       navigate({
         role: state.role,
         screen: state.screen,
@@ -1301,7 +1598,6 @@
         return;
       }
 
-      // シナリオ進行判定
       if (state.scenario.active === 1 && state.scenario.step === 2 && screen === 'board') {
         state.scenario.step = 3;
         const rec = state.records.find(r => r.id === state.lastRegisteredId);
@@ -1388,7 +1684,7 @@
     }
 
     function renderFloatingGuide() {
-      const card = document.getElementById('floatingGuide');
+      const card = document.getElementById('guide-float');
       const chip = document.getElementById('guideChip');
       const pill = document.getElementById('guideStepPill');
       const inst = document.getElementById('guideInstruction');
@@ -1429,7 +1725,7 @@
         } else if (step === 3) {
           inst.textContent = state.screen === 'home'
             ? '「お薬のリクエスト」を開いて、遠隔医師と連携された一覧を確認してください'
-            : '「← もどる」でホームに戻り、「お薬のリクエスト」を開いてください';
+            : '「もどる」でホームに戻り、「お薬のリクエスト」を開いてください';
           intent.textContent = '意図：遠隔の医師（山田医師）の診察が完了し、お薬リストに自動連携されました。';
         } else if (step === 4) {
           inst.textContent = '「薬局向け印刷・FAXプレビュー」を押して出力イメージを確認してください';
@@ -1471,9 +1767,6 @@
       }
     }
 
-    /* =========================================================
-       モーダル表示状態の同期
-       ========================================================= */
     function renderModals() {
       document.getElementById('scenarioModal').classList.toggle('hidden', state.modal !== 'scenario');
       document.getElementById('completeModal').classList.toggle('hidden', state.modal !== 'complete');
@@ -1481,7 +1774,7 @@
     }
 
     /* =========================================================
-       実運用UI：ヘッダー描画
+       実運用UI：ヘッダー描画（余計な縦線なし・横スクロール・ボタン固定）
        ========================================================= */
     function renderHeader() {
       const header = document.getElementById('appHeader');
@@ -1493,7 +1786,7 @@
           home: 'ホーム',
           intake: '受付をする',
           intake_done: '受付完了',
-          board: 'いまの待ち状況（掲示）',
+          board: 'いまの待ち状況',
           call_ops: '呼び出しの操作',
           meds: 'お薬のリクエスト',
           patrol: '巡回する',
@@ -1505,7 +1798,7 @@
           content.innerHTML = `
             <div class="app-title-group">
               <span class="facility-name">${inlineIcon('building')}小石川公民館</span>
-              <span class="screen-name">モニター掲示モード（操作ロック中）</span>
+              <span class="screen-pill">モニター掲示ロック中</span>
             </div>
             <div class="app-header-actions">
               <button class="btn btn-ghost btn-sm hold-btn"
@@ -1525,14 +1818,14 @@
           content.innerHTML = `
             <div class="app-title-group">
               <span class="facility-name">${inlineIcon('building')}小石川公民館</span>
-              <span class="screen-name">${labels[state.screen] || ''}</span>
+              <span class="screen-pill">${labels[state.screen] || ''}</span>
             </div>
             <div class="app-header-actions">
               ${state.screen !== 'home'
                 ? `<button class="btn btn-ghost btn-sm ${hlBack}" onclick="goBack()">${inlineIcon('arrowLeft', true)}もどる</button>`
                 : (state.scenario.active === 0
                     ? `<button class="btn btn-secondary btn-sm" onclick="switchToDoctorFree()">${inlineIcon('stethoscope', true)}医師画面へ</button>`
-                    : `<span class="badge badge-teal">${inlineIcon('shield', true)}オフライン受付対応</span>`
+                    : `<span class="badge badge-teal">${inlineIcon('shield', true)}オフライン対応</span>`
                   )
               }
             </div>
@@ -1554,10 +1847,10 @@
           </div>
           <div class="app-header-actions">
             ${state.doctorStep !== 'register'
-              ? `<button class="btn btn-amber btn-sm" onclick="doctorLeaveOneTap()">いまは手が離せない（ワンタップ離脱）</button>`
+              ? `<button class="btn btn-amber btn-sm" onclick="doctorLeaveOneTap()">ワンタップ離脱</button>`
               : (state.scenario.active === 0
                   ? `<button class="btn btn-ghost btn-sm" onclick="switchToShelterFree()">${inlineIcon('building', true)}避難所画面へ</button>`
-                  : `<span class="badge badge-teal">広域オンライン支援枠</span>`
+                  : `<span class="badge badge-teal">広域支援枠</span>`
                 )
             }
           </div>
@@ -1608,7 +1901,7 @@
           </button>
         </div>
 
-        <div class="section-heading" style="margin-top:24px;"><span>スタッフ向け（小石川公民館）</span></div>
+        <div class="section-heading" style="margin-top:22px;"><span>スタッフ向け（小石川公民館）</span></div>
         <div class="menu-grid">
           <button class="menu-card ${hlIntake}" onclick="navigateShelter('intake')">
             ${iconBox('clipboard', 'navy')}
@@ -1726,9 +2019,13 @@
 
           <div class="form-group">
             <label class="form-label">4. 持病・お薬切れの確認</label>
-            <label class="checkbox-box" style="margin-bottom:10px; background:var(--amber-bg); border-color:var(--amber-border);">
+            <label class="checkbox-box" style="margin-bottom:8px; background:var(--amber-bg); border-color:var(--amber-border);">
               <input id="fMedsOut" type="checkbox">
               <span><strong>いつもの薬が切れている（または今日・明日で切れる）</strong></span>
+            </label>
+            <label class="checkbox-box" style="margin-bottom:10px; background:var(--teal-bg); border-color:var(--teal-border);">
+              <input id="fPharmacistBypass" type="checkbox">
+              <span><strong>お薬手帳（または薬袋）あり・体調変化なし</strong>（医師の待ち列を通さず薬剤師・お薬リクエストへ直行）</span>
             </label>
             <textarea id="fSymptoms" class="form-textarea" rows="2" placeholder="例：インスリン注射／薬が切れている"></textarea>
           </div>
@@ -1769,6 +2066,7 @@
       document.getElementById('fStayType').value = '車中泊';
       document.getElementById('fStayDetail').value = '道の駅・白の軽';
       document.getElementById('fMedsOut').checked = true;
+      document.getElementById('fPharmacistBypass').checked = false;
       document.getElementById('fSymptoms').value = 'インスリン注射／薬が切れている';
       document.getElementById('fClinic').value = 'なかむら内科（照合済）';
       document.getElementById('fAllergy').value = 'そば';
@@ -1794,13 +2092,15 @@
       const stayType = document.getElementById('fStayType').value;
       const stayDetail = document.getElementById('fStayDetail').value.trim();
       const medsOut = document.getElementById('fMedsOut').checked;
+      const pharmacistBypass = document.getElementById('fPharmacistBypass').checked;
       const symptoms = document.getElementById('fSymptoms').value.trim();
       const clinic = document.getElementById('fClinic').value.trim() || '未記入';
       const allergy = document.getElementById('fAllergy').value.trim() || 'なし';
       const inquiryPolicy = document.getElementById('fInquiryPolicy').value;
 
       const isMedical = category === 'からだ・薬';
-      const ticketNumber = isMedical ? state.nextTicketNumber++ : null;
+      const needsDoctorQueue = isMedical && !pharmacistBypass;
+      const ticketNumber = needsDoctorQueue ? state.nextTicketNumber++ : null;
       const recId = 'rec-' + Date.now();
       const now = new Date();
       const createdAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -1814,15 +2114,16 @@
         stayType,
         stayDetail,
         medsOut,
+        pharmacistBypass,
         symptoms,
         clinic,
         allergy,
         inquiryPolicy,
-        status: isMedical ? 'waiting' : 'recorded',
+        status: needsDoctorQueue ? 'waiting' : (pharmacistBypass ? 'pharmacist_direct' : 'recorded'),
         priority: medsOut,
         patrolHoursAgo: (stayType === '車中泊' || stayType === '在宅') ? 0 : null,
-        medsRequested: isMedical && (medsOut || symptoms.includes('薬') || symptoms.includes('インスリン')),
-        doctorAssignedName: '',
+        medsRequested: isMedical && (medsOut || pharmacistBypass || symptoms.includes('薬') || symptoms.includes('インスリン')),
+        doctorAssignedName: pharmacistBypass ? '薬剤師直行（薬機法49条特例・手帳確認）' : '',
         createdAt
       };
 
@@ -1855,7 +2156,10 @@
           <span class="badge badge-teal" style="margin-bottom:8px;">受付を登録しました</span>
           ${rec.ticketNumber !== null ? `
             <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">紙に書いてご本人へお渡しする番号</div>
-            <div style="font-size:3.2rem; font-weight:900; color:var(--navy); margin:6px 0;">${rec.ticketNumber}番</div>
+            <div style="font-size:3.1rem; font-weight:900; color:var(--navy); margin:6px 0;">${rec.ticketNumber}番</div>
+          ` : rec.pharmacistBypass ? `
+            <h2 style="margin:8px 0; color:var(--teal);">薬剤師・お薬リクエストへ直行しました</h2>
+            <div style="font-size:0.86rem; color:var(--text-muted);">医師の診察待ちを通さず、お薬のまとめ依頼へ登録しています。</div>
           ` : `
             <h2 style="margin:8px 0; color:var(--navy);">記録を保存しました</h2>
           `}
@@ -1884,7 +2188,6 @@
       const tiles = state.waitingQueue.map(id => {
         const r = state.records.find(rec => rec.id === id);
         if (!r || r.ticketNumber === null) return '';
-        // 優先度によって見た目を変えない（周囲に悟られない設計）
         return `<div class="board-num-tile">${r.ticketNumber}番</div>`;
       }).join('');
 
@@ -1986,9 +2289,7 @@
     function finishCurrentCallOps() {
       const currentNum = state.currentCallingNumber;
       const rec = state.records.find(r => r.ticketNumber === currentNum);
-      if (rec) {
-        rec.status = 'done';
-      }
+      if (rec) rec.status = 'done';
       if (state.waitingQueue.length > 0) {
         callNextPatient(state.waitingQueue[0]);
       } else {
@@ -2009,7 +2310,7 @@
             </div>
             <div>
               ${r.doctorAssignedName
-                ? `<span class="badge badge-teal">遠隔医師 確認済：${r.doctorAssignedName}</span>`
+                ? `<span class="badge badge-teal">${r.doctorAssignedName}</span>`
                 : `<span class="badge badge-amber">医師の診察待ち</span>`
               }
             </div>
@@ -2047,14 +2348,14 @@
           <td>${i + 1}</td>
           <td><strong>${r.name}</strong><br>${r.age ? `${r.age}歳` : ''}</td>
           <td>${r.symptoms || '-'}</td>
-          <td>${r.clinic}<br><span style="color:#6b7280;">アレルギー: ${r.allergy}</span></td>
+          <td>${r.clinic}<br><span style="color:#64748b;">アレルギー: ${r.allergy}</span></td>
           <td>${r.doctorAssignedName || '診察待ち'}</td>
         </tr>
       `).join('');
 
       document.getElementById('printPreviewContent').innerHTML = `
-        <div style="border:1px solid #374151; padding:16px; border-radius:6px; background:#ffffff;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.84rem; margin-bottom:10px; border-bottom:2px solid #111827; padding-bottom:8px;">
+        <div style="border:1px solid #334155; padding:16px; border-radius:8px; background:#ffffff;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.84rem; margin-bottom:10px; border-bottom:2px solid #0f172a; padding-bottom:8px;">
             <div><strong>送信元：</strong>小石川公民館 避難所受付</div>
             <div><strong>作成日時：</strong>${dateStr}</div>
           </div>
@@ -2068,14 +2369,14 @@
                 <th style="width:115px;">氏名・年齢</th>
                 <th>お薬・症状メモ</th>
                 <th>かかりつけ・アレルギー</th>
-                <th style="width:165px;">確認医師</th>
+                <th style="width:165px;">確認医師・区分</th>
               </tr>
             </thead>
             <tbody>
               ${rows || '<tr><td colspan="5">対象データがありません</td></tr>'}
             </tbody>
           </table>
-          <div style="font-size:0.79rem; color:#4b5563; margin-top:8px;">
+          <div style="font-size:0.79rem; color:#475569; margin-top:8px;">
             ※お薬の受け取り目安時刻を過ぎても来られない場合は、避難所スタッフの巡回で安否確認を行います。
           </div>
         </div>
@@ -2277,13 +2578,11 @@
         state.scenario.step = 2;
       }
 
-      // 1秒間の待ち行列検索ローディング演出
       navigate({ role: 'doctor', doctorStep: 'searching', modal: null }, false);
 
       clearTimeout(doctorSearchTimer);
       doctorSearchTimer = setTimeout(() => {
         state.doctor.assignedRecordId = state.waitingQueue[0] || null;
-        // 検索画面を置き換えて割り当て画面へ（戻るで検索画面に留まらないようにする）
         navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false, true);
         if (state.doctor.assignedRecordId) {
           showToast('全避難所の待ち行列から優先度の高い方が割り当てられました');
@@ -2451,7 +2750,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      // 初期表示：まずホーム画面を履歴の起点として replaceState し、初回シナリオモーダルを表示
       state.modal = 'scenario';
       const initialSnapshot = getNavSnapshot();
       try {
