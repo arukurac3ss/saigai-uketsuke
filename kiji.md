@@ -285,7 +285,8 @@ HTMLファイル1つで動く試作を作った。登録も通信も不要で、
 
 - 説明ページ（トップ）：https://arukurac3ss.github.io/saigai-uketsuke/
 - 試作（v2）：https://arukurac3ss.github.io/saigai-uketsuke/mock.html
-- ソース・ご意見：https://github.com/arukurac3ss/saigai-uketsuke （Issue：https://github.com/arukurac3ss/saigai-uketsuke/issues ）
+- ご意見・ご連絡（note）：https://note.com/alpacaclassic/n/n22aad013411e
+- ソース・ご指摘：https://github.com/arukurac3ss/saigai-uketsuke （Issue：https://github.com/arukurac3ss/saigai-uketsuke/issues ）
 
 ---
 

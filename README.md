@@ -13,6 +13,7 @@
 * **[トップページ（概要・仕組みの説明）](https://arukurac3ss.github.io/saigai-uketsuke/)** — 発災6〜72時間の「医療の谷間」と、全国の医師へ待ち時間順で割り当てる構成
 * **[試作を触ってみる（v2）](https://arukurac3ss.github.io/saigai-uketsuke/mock.html)** — 登録・通信不要。3分体験シナリオつきでブラウザ動作
 * **[なぜ作ったのか（記事）](https://arukurac3ss.github.io/saigai-uketsuke/kiji.html)** — 調査・既存システム比較・設計判断・未実装の整理
+* **[note 記事（コメント・ご意見窓口）](https://note.com/alpacaclassic/n/n22aad013411e)** — GitHub アカウント不要でコメント・連絡可能
 * **[前のバージョン（v1）](https://arukurac3ss.github.io/saigai-uketsuke/v1/)** — 初期試作版のアーカイブ
 
 ## 試作の動かし方
@@ -55,7 +56,7 @@
 
 この仕組みは一人では動きません。避難所に置くのも、医師を集めるのも、自分ではできません。既存の防災システムやオンライン診療サービスに組み込んでくださる方、自治体・医師会・Civic Techなどで引き取ってくださる方を探しています。
 
-改変していただいてかまいません。名前が残らなくてもかまいません。「そこは違う」というご指摘だけでもありがたいです。Issue でも、記事末尾の連絡先でも構いません。
+改変していただいてかまいません。名前が残らなくてもかまいません。「そこは違う」というご指摘だけでもありがたいです。[GitHub Issue](https://github.com/arukurac3ss/saigai-uketsuke/issues) でも、[note のコメント・お問い合わせ](https://note.com/alpacaclassic/n/n22aad013411e) でも構いません。
 
 ## ファイル構成
 
