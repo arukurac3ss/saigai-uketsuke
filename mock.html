@@ -1029,11 +1029,51 @@
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       font-weight: 600;
       box-shadow: var(--shadow-lg);
       max-width: 92vw;
       text-align: center;
+    }
+
+    /* PC幅向けレイアウト整備（タブレット・スマホでは1列を維持） */
+    .pc-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .pc-list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .pc-list-grid .item-card {
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .app-header-inner,
+      .main-container {
+        max-width: 1120px;
+      }
+
+      .pc-split {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .pc-split .video-frame {
+        margin-bottom: 0;
+      }
+
+      .pc-list-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
     }
 
     /* 薬局向け印刷プレビューテーブル */
@@ -1331,6 +1371,7 @@
           symptoms: '血圧の薬があと1日分。めまいが少しある',
           clinic: '小石川クリニック',
           allergy: 'なし',
+          idCheck: 'マイナンバー・免許証を目視確認（保存なし）',
           inquiryPolicy: '本人に確認してから',
           status: 'waiting',
           priority: false,
@@ -1352,6 +1393,7 @@
           symptoms: '眠れず不安が強い（こころの相談）',
           clinic: 'なし',
           allergy: 'なし',
+          idCheck: '匿名・非開示希望（理由を聞かない）',
           inquiryPolicy: '伝えない',
           status: 'waiting',
           priority: false,
@@ -1373,6 +1415,7 @@
           symptoms: '足のむくみ・だるさ（前回確認時は様子見）',
           clinic: 'みどり内科',
           allergy: 'なし',
+          idCheck: '確認書類なし（このまま受付）',
           inquiryPolicy: '本人に確認してから',
           status: 'patrol_only',
           priority: false,
@@ -1400,6 +1443,7 @@
           symptoms: 'インスリン注射／薬が切れている',
           clinic: 'なかむら内科（照合済）',
           allergy: 'そば',
+          idCheck: 'マイナンバー・免許証を目視確認（保存なし）',
           inquiryPolicy: '本人に確認してから',
           status: 'waiting',
           priority: true,
@@ -2109,13 +2153,23 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">5. プライバシー確認（だれかに居場所をたずねられたとき）</label>
-            <select id="fInquiryPolicy" class="form-select">
-              <option value="本人に確認してから">必ず本人に確認してからにする</option>
-              <option value="伝えてよい">家族であれば伝えてよい</option>
-              <option value="伝えない">居場所を伝えない（理由は聞きません）</option>
-            </select>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">5. 本人確認（番号や画像は登録・保存しません）</label>
+              <select id="fIdCheck" class="form-select">
+                <option value="マイナンバー・免許証を目視確認（保存なし）">マイナンバー・免許証を目視確認（保存なし）</option>
+                <option value="確認書類なし（このまま受付）">確認書類なし（このまま受付）</option>
+                <option value="匿名・非開示希望（理由を聞かない）">匿名・非開示希望（理由を聞かない）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">6. プライバシー確認（居場所をたずねられたとき）</label>
+              <select id="fInquiryPolicy" class="form-select">
+                <option value="本人に確認してから">必ず本人に確認してからにする</option>
+                <option value="伝えてよい">家族であれば伝えてよい</option>
+                <option value="伝えない">居場所を伝えない（理由は聞きません）</option>
+              </select>
+            </div>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:18px;">
@@ -2138,6 +2192,7 @@
       document.getElementById('fSymptoms').value = 'インスリン注射／薬が切れている';
       document.getElementById('fClinic').value = 'なかむら内科（照合済）';
       document.getElementById('fAllergy').value = 'そば';
+      document.getElementById('fIdCheck').value = 'マイナンバー・免許証を目視確認（保存なし）';
       document.getElementById('fInquiryPolicy').value = '本人に確認してから';
 
       state.intakeSampleFilled = true;
@@ -2164,6 +2219,7 @@
       const symptoms = document.getElementById('fSymptoms').value.trim();
       const clinic = document.getElementById('fClinic').value.trim() || '未記入';
       const allergy = document.getElementById('fAllergy').value.trim() || 'なし';
+      const idCheck = document.getElementById('fIdCheck').value;
       const inquiryPolicy = document.getElementById('fInquiryPolicy').value;
 
       const isMedical = category === 'からだ・薬';
@@ -2186,6 +2242,7 @@
         symptoms,
         clinic,
         allergy,
+        idCheck,
         inquiryPolicy,
         status: needsDoctorQueue ? 'waiting' : (pharmacistBypass ? 'pharmacist_direct' : 'recorded'),
         priority: medsOut,
@@ -2330,7 +2387,7 @@
         </div>
 
         <div class="section-heading"><span>お待ちの順番（スタッフにのみお名前・優先度を表示）</span></div>
-        ${queueItems || '<div class="card">現在お待ちの方はいません。</div>'}
+        ${queueItems ? `<div class="pc-list-grid">${queueItems}</div>` : '<div class="card">現在お待ちの方はいません。</div>'}
       `;
     }
 
@@ -2402,7 +2459,7 @@
           </button>
         </div>
 
-        ${items || '<div class="card">現在、お薬のリクエストはありません。</div>'}
+        ${items ? `<div class="pc-list-grid">${items}</div>` : '<div class="card">現在、お薬のリクエストはありません。</div>'}
       `;
     }
 
@@ -2512,7 +2569,7 @@
           ${inlineIcon('car')}
           <div>車中泊・在宅で避難されている方が自動で表示されます。経過時間が長くなるとアンバーで強調表示され、見落としを防ぎます。</div>
         </div>
-        ${items || '<div class="card">現在、巡回対象の方はいません。</div>'}
+        ${items ? `<div class="pc-list-grid">${items}</div>` : '<div class="card">現在、巡回対象の方はいません。</div>'}
       `;
     }
 
@@ -2816,6 +2873,7 @@
             <div><strong>状況・お薬：</strong><strong style="color:var(--amber);">${rec.symptoms || '特記事項なし'}</strong></div>
             <div><strong>かかりつけ：</strong>${rec.clinic}</div>
             <div><strong>アレルギー：</strong>${rec.allergy}</div>
+            <div><strong>本人確認：</strong>${rec.idCheck || '確認書類なし'}</div>
           </div>
 
           <div style="margin-top:20px; display:flex; justify-content:flex-end;">
@@ -2843,31 +2901,42 @@
       const hlFinish = (state.scenario.active === 2 && state.scenario.step === 4) ? 'guide-highlight' : '';
 
       return `
-        <div class="video-frame">
-          <div class="video-status">● オンライン通話中（小石川公民館・間仕切り奥の診察PC）</div>
-          <div class="video-avatar">${svgTag('user')}</div>
-          <div style="font-size:1.15rem; font-weight:700;">
-            ${rec ? `${rec.name}（${rec.age || '-'}歳） ／ ${rec.ticketNumber}番` : '通話中'}
+        <div class="pc-split">
+          <div class="video-frame">
+            <div class="video-status">● オンライン通話中（小石川公民館・間仕切り奥の診察PC）</div>
+            <div class="video-avatar">${svgTag('user')}</div>
+            <div style="font-size:1.15rem; font-weight:700;">
+              ${rec ? `${rec.name}（${rec.age || '-'}歳） ／ ${rec.ticketNumber}番` : '通話中'}
+            </div>
+            <div style="font-size:0.94rem; color:#cbd5e1; margin-top:4px;">
+              ${rec ? rec.symptoms : ''}
+            </div>
+            <div class="video-privacy-note">
+              ${inlineIcon('camera')}
+              <span>お薬手帳・マイナンバーカード・免許証はカメラにかざして確認。端末に画像は保存しません。</span>
+            </div>
           </div>
-          <div style="font-size:0.94rem; color:#cbd5e1; margin-top:4px;">
-            ${rec ? rec.symptoms : ''}
-          </div>
-          <div class="video-privacy-note">
-            ${inlineIcon('camera')}
-            <span>お薬手帳・マイナンバーカードはカメラにかざして確認。端末に画像は保存しません。</span>
-          </div>
-        </div>
 
-        <div class="card">
-          <label class="checkbox-box" style="margin-bottom:14px;">
-            <input id="dLinkMeds" type="checkbox" checked>
-            <span><strong>お薬リクエストに医師名（${getDoctorDisplayLabel(true)}）を連携する</strong></span>
-          </label>
-          <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
-            ※診療記録はこの仕組みに残さず、医療機関側の通常運用に委ねます。
-          </div>
-          <div style="display:flex; justify-content:flex-end;">
-            <button class="btn btn-teal btn-lg ${hlFinish}" onclick="doctorFinishCall()">診察を終える</button>
+          <div class="card" style="margin-bottom:0;">
+            ${rec ? `
+              <h2 class="card-title" style="margin-bottom:8px;">受付票（通話しながら確認）</h2>
+              <div class="detail-box" style="margin-top:0; padding-top:8px; margin-bottom:14px; grid-template-columns:1fr;">
+                <div><strong>滞在場所：</strong>${rec.stayType}${rec.stayDetail ? `（${rec.stayDetail}）` : ''}</div>
+                <div><strong>状況・お薬：</strong><strong style="color:var(--amber);">${rec.symptoms || '特記事項なし'}</strong></div>
+                <div><strong>かかりつけ：</strong>${rec.clinic} ／ <strong>アレルギー：</strong>${rec.allergy}</div>
+                <div><strong>本人確認：</strong>${rec.idCheck || '確認書類なし'}</div>
+              </div>
+            ` : ''}
+            <label class="checkbox-box" style="margin-bottom:14px;">
+              <input id="dLinkMeds" type="checkbox" checked>
+              <span><strong>お薬リクエストに医師名（${getDoctorDisplayLabel(true)}）を連携する</strong></span>
+            </label>
+            <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+              ※診療記録はこの仕組みに残さず、医療機関側の通常運用に委ねます。
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-teal btn-lg ${hlFinish}" onclick="doctorFinishCall()">診察を終える</button>
+            </div>
           </div>
         </div>
       `;
