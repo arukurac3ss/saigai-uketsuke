@@ -50,13 +50,23 @@
       box-sizing: border-box;
     }
 
+    html {
+      font-size: 19px;
+    }
+
+    @media (max-width: 640px) {
+      html {
+        font-size: 17.5px;
+      }
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      font-size: 17px;
+      font-size: 1rem;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -117,14 +127,22 @@
     }
 
     .icon-inline svg {
-      width: 18px;
-      height: 18px;
+      width: 1.3em;
+      height: 1.3em;
+      min-width: 22px;
+      min-height: 22px;
       display: block;
     }
 
     .icon-inline.sm svg {
-      width: 15px;
-      height: 15px;
+      width: 1.15em;
+      height: 1.15em;
+      min-width: 18px;
+      min-height: 18px;
+    }
+
+    .notice-box > .icon-inline {
+      margin-top: 2px;
     }
 
     /* =========================================================
@@ -157,7 +175,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      height: 42px;
+      height: 46px;
       background: var(--demo-bg);
       color: var(--demo-text);
       padding: 0 12px;
@@ -166,7 +184,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13.5px;
+      font-size: 15px;
       border-bottom: 1px solid #334155;
     }
 
@@ -212,9 +230,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 28px;
-      padding: 0 11px;
-      font-size: 13px;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 14px;
       font-weight: 600;
       color: #ffffff;
       background: rgba(255, 255, 255, 0.12);
@@ -233,11 +251,11 @@
        ========================================================= */
     .app-header {
       position: sticky;
-      top: 42px;
+      top: 46px;
       z-index: 80;
       background: #ffffff;
-      border-bottom: 1px solid var(--border-light);
-      padding: 11px 14px;
+      border-bottom: 2px solid var(--border-light);
+      padding: 16px 18px;
     }
 
     .app-header-inner {
@@ -247,7 +265,7 @@
       flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .app-title-group {
@@ -257,7 +275,7 @@
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -270,19 +288,38 @@
       flex-shrink: 0;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       white-space: nowrap;
+    }
+
+    .app-header-actions .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.94rem;
     }
 
     .facility-name {
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: 1.38rem;
       color: var(--navy);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
       white-space: nowrap;
+    }
+
+    .facility-name .icon-inline svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 13px 14px;
+      }
+      .facility-name {
+        font-size: 1.2rem;
+      }
     }
 
     .app-header.doctor-mode .facility-name {
@@ -292,12 +329,12 @@
     .screen-pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: #f1f5f9;
       color: #475569;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 700;
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -655,6 +692,15 @@
       background: #fafdff;
     }
 
+    .menu-card.static {
+      cursor: default;
+    }
+
+    .menu-card.static:hover {
+      border-color: var(--border-light);
+      background: var(--surface);
+    }
+
     .menu-card-body {
       flex: 1;
       min-width: 0;
@@ -742,7 +788,13 @@
     }
 
     .form-input, .form-select {
-      height: 44px;
+      height: 48px;
+    }
+
+    .form-select {
+      padding-top: 0;
+      padding-bottom: 0;
+      line-height: normal;
     }
 
     .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -767,7 +819,7 @@
     .radio-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       padding: 10px 15px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -775,6 +827,15 @@
       cursor: pointer;
       font-weight: 600;
       font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .radio-pill input {
+      margin: 0;
+      width: 1.05em;
+      height: 1.05em;
+      accent-color: var(--navy);
+      flex-shrink: 0;
     }
 
     .radio-pill:has(input:checked) {
@@ -785,7 +846,7 @@
 
     .checkbox-box {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       padding: 12px 14px;
       border: 1px solid var(--border);
@@ -793,12 +854,14 @@
       background: #ffffff;
       cursor: pointer;
       font-size: 0.96rem;
+      line-height: 1.45;
     }
 
     .checkbox-box input {
-      margin-top: 3px;
-      width: 18px;
-      height: 18px;
+      margin: 0;
+      width: 1.15em;
+      height: 1.15em;
+      accent-color: var(--navy);
       flex-shrink: 0;
     }
 
@@ -1542,6 +1605,9 @@
 
       return {
         role: scenarioNum === 2 ? 'doctor' : 'shelter',
+        shelterName: '小石川公民館',
+        deviceRole: 'すべて表示（標準）',
+        operatorName: '担当A（昼番）',
         screen: 'home',
         doctorStep: 'home',
         modal: null,
@@ -2006,6 +2072,7 @@
           call_ops: '呼び出しの操作',
           meds: 'お薬の受け渡し',
           patrol: '巡回する',
+          settings: '端末・避難所の設定',
           help: '使い方をみる'
         };
         const hlBack = (state.scenario.active === 1 && state.scenario.step === 3 && state.screen === 'board') ? 'guide-highlight' : '';
@@ -2013,7 +2080,7 @@
         if (state.boardLocked && state.screen === 'board') {
           content.innerHTML = `
             <div class="app-title-group">
-              <span class="facility-name">${inlineIcon('building')}小石川公民館</span>
+              <span class="facility-name">${inlineIcon('building')}${state.shelterName}</span>
               <span class="screen-pill">モニター掲示ロック中</span>
             </div>
             <div class="app-header-actions">
@@ -2033,7 +2100,7 @@
         } else {
           content.innerHTML = `
             <div class="app-title-group">
-              <span class="facility-name">${inlineIcon('building')}小石川公民館</span>
+              <span class="facility-name">${inlineIcon('building')}${state.shelterName}</span>
               <span class="screen-pill">${labels[state.screen] || ''}</span>
             </div>
             <div class="app-header-actions">
@@ -2097,13 +2164,14 @@
         case 'call_ops': main.innerHTML = tplShelterCallOps(); break;
         case 'meds': main.innerHTML = tplShelterMeds(); break;
         case 'patrol': main.innerHTML = tplShelterPatrol(); break;
+        case 'settings': main.innerHTML = tplShelterSettings(); break;
         case 'help': main.innerHTML = tplShelterHelp(); break;
         default: main.innerHTML = tplShelterHome(); break;
       }
     }
 
     function tplShelterHome() {
-      const localRecs = state.records.filter(r => !r.shelterName || r.shelterName === '小石川公民館');
+      const localRecs = state.records.filter(r => !r.shelterName || r.shelterName === state.shelterName);
       const waitCount = state.waitingQueue.length;
       const medsList = localRecs.filter(r => r.medsRequested);
       const medsAlertCount = medsList.filter(r => r.deliveryChangedByDoctor && !r.medsHandedOver).length;
@@ -2113,6 +2181,9 @@
       const hlMeds = (state.scenario.active === 1 && state.scenario.step === 3) ? 'guide-highlight' : '';
       const hlPatrol = (state.scenario.active === 3 && state.scenario.step === 1) ? 'guide-highlight' : '';
       const hlBoard = ((state.scenario.active === 1 && state.scenario.step === 2) || (state.scenario.active === 3 && state.scenario.step === 3)) ? 'guide-highlight' : '';
+      const roleNote = state.deviceRole && state.deviceRole !== 'すべて表示（標準）'
+        ? `<span class="badge badge-navy" style="margin-left:6px;">役割：${state.deviceRole}</span>`
+        : '';
 
       return `
         <div class="section-heading"><span>避難されている方向け</span></div>
@@ -2128,7 +2199,10 @@
           </button>
         </div>
 
-        <div class="section-heading" style="margin-top:24px;"><span>スタッフ向け（小石川公民館）</span></div>
+        <div class="section-heading" style="margin-top:24px; flex-wrap:wrap;">
+          <span>スタッフ向け（${state.shelterName}${state.operatorName ? ` ／ 担当：${state.operatorName}` : ''}）</span>
+          ${roleNote}
+        </div>
         <div class="menu-grid">
           <button class="menu-card ${hlIntake}" onclick="navigateShelter('intake')">
             ${iconBox('clipboard', 'navy')}
@@ -2173,6 +2247,16 @@
             </div>
           </button>
 
+          <button class="menu-card" onclick="navigateShelter('settings')">
+            ${iconBox('building', 'navy')}
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-card-title">端末・避難所の設定</span>
+                <span class="badge badge-neutral">交代・役割</span>
+              </div>
+            </div>
+          </button>
+
           <button class="menu-card" onclick="navigateShelter('help')">
             ${iconBox('book', 'navy')}
             <div class="menu-card-body">
@@ -2192,10 +2276,106 @@
             <li><strong>呼び出しの操作：</strong>次の方を呼ぶ、診察を終える操作を行い、掲示板へリアルタイム反映します。</li>
             <li><strong>お薬の受け渡し：</strong>受け取り方法（配送／薬局受取）や医師側からの変更通知、受け渡し完了を管理します（処方箋は医師から薬局へ直接送付）。</li>
             <li><strong>巡回する：</strong>車中泊・在宅避難者を自動で一覧化し、経過時間でアラート表示・体調悪化時に先頭へ引き上げます。</li>
+            <li><strong>端末・避難所の設定：</strong>ログイン不要で、避難所名・端末の役割（受付／掲示／巡回）・操作担当者（交代用）を切り替えられます。</li>
             <li><strong>使い方をみる：</strong>撮影しない本人確認などのプライバシー原則と、非医療スタッフ向けの優先目安です。</li>
           </ul>
         </div>
       `;
+    }
+
+    function tplShelterSettings() {
+      const presets = ['小石川公民館', '大塚小学校 避難所', 'B地区 市民センター'];
+      const isPreset = presets.includes(state.shelterName);
+      const roles = ['すべて表示（標準）', '受付用（タブレット）', '掲示用（モニター）', '巡回用（スマホ）'];
+
+      return `
+        <div class="notice-box notice-navy">
+          ${inlineIcon('info')}
+          <div><strong>ログイン不要の交代設定：</strong>深夜の交代要員がパスワードで詰まらないよう、ログインは設けていません。避難所名・この端末の役割・操作担当者だけをここで切り替えます。</div>
+        </div>
+
+        <form class="card" onsubmit="saveShelterSettings(event)">
+          <h2 class="card-title">${inlineIcon('building')}端末・避難所の設定</h2>
+
+          <div class="form-group">
+            <label class="form-label">1. 避難所を選ぶ</label>
+            <div class="radio-pills">
+              ${presets.map(p => `
+                <label class="radio-pill">
+                  <input type="radio" name="shelterPreset" value="${p}" ${state.shelterName === p ? 'checked' : ''} onchange="onShelterPresetChange(this.value)">
+                  <span>${p}</span>
+                </label>
+              `).join('')}
+              <label class="radio-pill">
+                <input type="radio" name="shelterPreset" value="__other__" ${!isPreset ? 'checked' : ''} onchange="onShelterPresetChange(this.value)">
+                <span>その他（自由入力）</span>
+              </label>
+            </div>
+            <input id="sShelterCustom" class="form-input ${isPreset ? 'hidden' : ''}" type="text" value="${!isPreset ? state.shelterName : ''}" placeholder="例：〇〇中学校 避難所" style="margin-top:10px;" ${!isPreset ? 'required' : ''}>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">2. この端末の役割</label>
+            <div class="radio-pills">
+              ${roles.map(role => `
+                <label class="radio-pill">
+                  <input type="radio" name="deviceRole" value="${role}" ${state.deviceRole === role ? 'checked' : ''}>
+                  <span>${role}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">3. 操作する人（担当スタッフ名・交代時に変更可／任意）</label>
+            <input id="sOperatorName" class="form-input" type="text" value="${state.operatorName}" placeholder="例：担当A（昼番）／ 佐藤（夜勤）">
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:18px;">
+            <button type="button" class="btn btn-ghost" onclick="navigateShelter('home')">もどる</button>
+            <button type="submit" class="btn btn-primary btn-lg">この設定で使う</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function onShelterPresetChange(val) {
+      const customEl = document.getElementById('sShelterCustom');
+      if (!customEl) return;
+      const isOther = val === '__other__';
+      customEl.classList.toggle('hidden', !isOther);
+      customEl.required = isOther;
+      if (isOther) customEl.focus();
+    }
+
+    function saveShelterSettings(e) {
+      e.preventDefault();
+      const oldName = state.shelterName;
+      const presetEl = document.querySelector('input[name="shelterPreset"]:checked');
+      const presetVal = presetEl ? presetEl.value : '小石川公民館';
+      const customVal = (document.getElementById('sShelterCustom').value || '').trim();
+      const newName = (presetVal === '__other__' ? customVal : presetVal) || '小石川公民館';
+      const roleEl = document.querySelector('input[name="deviceRole"]:checked');
+      const newRole = roleEl ? roleEl.value : 'すべて表示（標準）';
+      const newOperator = document.getElementById('sOperatorName').value.trim();
+
+      state.records.forEach(r => {
+        if (!r.shelterName || r.shelterName === oldName) {
+          r.shelterName = newName;
+        }
+      });
+
+      state.shelterName = newName;
+      state.deviceRole = newRole;
+      state.operatorName = newOperator;
+
+      if (newRole === '掲示用（モニター）') {
+        navigateShelter('board');
+        showToast(`${newName}（${newRole}）に設定し、掲示板を開きました`);
+      } else {
+        navigateShelter('home');
+        showToast(`${newName} ／ ${newRole}${newOperator ? ` ／ 担当：${newOperator}` : ''} に設定しました`);
+      }
     }
 
     function tplShelterIntake() {
@@ -2363,7 +2543,7 @@
 
       const newRec = {
         id: recId,
-        shelterName: '小石川公民館',
+        shelterName: state.shelterName,
         ticketNumber,
         category,
         name,
@@ -2454,7 +2634,7 @@
       }).join('');
 
       const medsReadyRecs = state.records.filter(r =>
-        (!r.shelterName || r.shelterName === '小石川公民館') &&
+        (!r.shelterName || r.shelterName === state.shelterName) &&
         r.ticketNumber !== null &&
         !r.medsHandedOver &&
         (r.rxReceiptConfirmed || r.deliveryChangedByDoctor)
@@ -2465,7 +2645,7 @@
 
       return `
         <div class="board-now">
-          <div class="board-now-label">ただいま診察中（間仕切りの奥へお入りください）</div>
+          <div class="board-now-label">ただいま診察中</div>
           <div class="board-now-num">${state.currentCallingNumber}番</div>
         </div>
 
@@ -2522,13 +2702,13 @@
                 <span style="margin-left:6px;">${r.name}${r.age ? `（${r.age}歳）` : ''}</span>
                 ${r.priority ? `<span class="badge badge-amber" style="margin-left:6px;">優先</span>` : ''}
               </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                ${idx > 0 ? `<button class="btn btn-amber btn-sm" onclick="moveQueueTop('${r.id}')">先頭へ</button>` : ''}
-                <button class="btn btn-primary btn-sm" onclick="callNextPatient('${r.id}')">次の方を呼ぶ</button>
-              </div>
             </div>
-            <div class="item-meta" style="margin-bottom:0;">
+            <div class="item-meta">
               ${r.symptoms || '特記事項なし'} ／ 滞在：${r.stayType}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+              ${idx > 0 ? `<button class="btn btn-amber btn-sm" onclick="moveQueueTop('${r.id}')">先頭へ</button>` : ''}
+              <button class="btn btn-primary btn-sm" onclick="callNextPatient('${r.id}')">次の方を呼ぶ</button>
             </div>
           </div>
         `;
@@ -2537,7 +2717,7 @@
       return `
         <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
           <div>
-            <div style="font-size:0.92rem; color:var(--text-muted);">現在、間仕切り奥の診察PCで通話中</div>
+            <div style="font-size:0.92rem; color:var(--text-muted);">現在、オンライン診察で通話中</div>
             <div style="font-size:1.5rem; font-weight:900; color:var(--navy);">${state.currentCallingNumber}番</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2583,21 +2763,21 @@
     }
 
     function tplShelterMeds() {
-      const medList = state.records.filter(r => (!r.shelterName || r.shelterName === '小石川公民館') && r.medsRequested);
+      const medList = state.records.filter(r => (!r.shelterName || r.shelterName === state.shelterName) && r.medsRequested);
 
       const pharmacyRows = state.localPharmacies.map(p => `
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; padding:12px 0; border-top:1px solid var(--border-light);">
-          <div style="flex:1; min-width:220px;">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-              <strong>${p.name}</strong>
-              <span class="badge ${p.isOpen ? 'badge-teal' : 'badge-neutral'}">${p.status}</span>
-            </div>
-            <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">${p.location} ／ ${p.note}</div>
-            <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">情報元：${p.source || '事前登録'}（更新 ${p.updatedAt || '-'}）</div>
+        <div style="padding:14px 0; border-top:1px solid var(--border-light);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <strong>${p.name}</strong>
+            <span class="badge ${p.isOpen ? 'badge-teal' : 'badge-neutral'}">${p.status}</span>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="togglePharmacyStatus('${p.id}')">
-            ${p.isOpen ? '休止中に切替（現場確認）' : '開局中に戻す（現場確認）'}
-          </button>
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">${p.location} ／ ${p.note}</div>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">情報元：${p.source || '事前登録'}（更新 ${p.updatedAt || '-'}）</div>
+          <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="togglePharmacyStatus('${p.id}')">
+              ${p.isOpen ? '休止中に切替（現場確認）' : '開局中に戻す（現場確認）'}
+            </button>
+          </div>
         </div>
       `).join('');
 
@@ -2738,7 +2918,7 @@
     }
 
     function tplShelterPatrol() {
-      const targets = state.records.filter(r => (!r.shelterName || r.shelterName === '小石川公民館') && (r.stayType === '車中泊' || r.stayType === '在宅'));
+      const targets = state.records.filter(r => (!r.shelterName || r.shelterName === state.shelterName) && (r.stayType === '車中泊' || r.stayType === '在宅'));
       const hlBoard = (state.scenario.active === 3 && state.scenario.step === 3) ? 'guide-highlight' : '';
 
       const items = targets.map(r => {
@@ -2878,15 +3058,19 @@
 
       return `
         <div class="section-heading"><span>全国の避難所の待ち状況</span></div>
-        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-          <div>
-            <div style="font-size:0.95rem; color:var(--text-muted);">現在オンライン診療をお待ちの方</div>
-            <div style="font-size:1.75rem; font-weight:900; color:var(--teal); line-height:1.3;">
-              ${totalWait}名
-              ${priorityWait > 0 ? `<span class="badge badge-amber" style="margin-left:8px; vertical-align:middle;">うち薬切れ・優先 ${priorityWait}名</span>` : ''}
+        <div class="menu-grid">
+          <div class="menu-card static">
+            ${iconBox('monitor', 'teal')}
+            <div class="menu-card-body">
+              <div class="menu-card-top" style="flex-wrap:wrap;">
+                <span class="menu-card-title">現在オンライン診療をお待ちの方</span>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="badge badge-teal">待ち ${totalWait}名</span>
+                  ${priorityWait > 0 ? `<span class="badge badge-amber">うち優先 ${priorityWait}名</span>` : ''}
+                </div>
+              </div>
             </div>
           </div>
-          <span class="badge badge-teal">全避難所を集約</span>
         </div>
 
         <div class="section-heading" style="margin-top:24px;"><span>医師メニュー（${getDoctorDisplayLabel()}）</span></div>
@@ -2937,7 +3121,7 @@
       const doneList = state.records.filter(r => r.status === 'done');
 
       const items = doneList.map(r => {
-        const isLocal = !r.shelterName || r.shelterName === '小石川公民館';
+        const isLocal = !r.shelterName || r.shelterName === state.shelterName;
         const linkedPh = isLocal ? state.localPharmacies.find(p => p.id === r.rxPharmacyId) : null;
         const hasDest = Boolean(r.rxDestination);
         const isClosedPh = Boolean(linkedPh && !linkedPh.isOpen);
@@ -2976,7 +3160,7 @@
               ${isLocal ? `
                 <div style="margin-bottom:8px;">
                   <label class="form-label" style="font-size:0.88rem; margin-bottom:4px;">処方箋の送り先（避難所側の開局状況と連動・切替可）</label>
-                  <select class="form-select" style="height:40px; font-size:0.9rem;" onchange="doctorChangePharmacy('${r.id}', this.value)">
+                  <select class="form-select" style="font-size:0.92rem;" onchange="doctorChangePharmacy('${r.id}', this.value)">
                     ${phOptions}
                   </select>
                 </div>
@@ -3126,19 +3310,26 @@
           <h2 class="card-title">本日の待機登録（4項目のみ・初期値セット済）</h2>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">1. いつまで対応できそうですか</label>
+              <label class="form-label">1. いつ対応できそうですか（時間帯・長さ）</label>
               <select id="dUntil" class="form-select">
-                <option value="今日 18:00 まで" selected>今日 18:00 まで</option>
-                <option value="今日 15:00 まで">今日 15:00 まで</option>
                 <option value="今から 30分だけ">今から 30分だけ</option>
+                <option value="今から 1時間だけ">今から 1時間だけ</option>
+                <option value="午前中のみ（〜12:00）" selected>午前中のみ（〜12:00）</option>
+                <option value="昼休みのみ（12:00〜14:00）">昼休みのみ（12:00〜14:00）</option>
+                <option value="午後のみ（13:00〜17:00）">午後のみ（13:00〜17:00）</option>
+                <option value="今日 18:00 まで">今日 18:00 まで</option>
+                <option value="夜間のみ（19:00〜22:00）">夜間のみ（19:00〜22:00）</option>
+                <option value="深夜のみ（22:00〜24:00）">深夜のみ（22:00〜24:00）</option>
               </select>
             </div>
             <div class="form-group">
               <label class="form-label">2. 何件まで対応できますか</label>
               <select id="dMax" class="form-select">
-                <option value="続けて 5件 まで" selected>続けて 5件 まで</option>
-                <option value="続けて 3件 まで">続けて 3件 まで</option>
                 <option value="まず 1件 だけ">まず 1件 だけ</option>
+                <option value="続けて 2件 まで">続けて 2件 まで</option>
+                <option value="続けて 3件 まで" selected>続けて 3件 まで</option>
+                <option value="続けて 5件 まで">続けて 5件 まで</option>
+                <option value="時間の許すかぎり">時間の許すかぎり</option>
               </select>
             </div>
           </div>
@@ -3280,7 +3471,7 @@
       return `
         <div class="pc-split">
           <div class="video-frame">
-            <div class="video-status">● オンライン通話中（小石川公民館・間仕切り奥の診察PC）</div>
+            <div class="video-status">● オンライン通話中（${state.shelterName}・診察用端末）</div>
             <div class="video-avatar">${svgTag('user')}</div>
             <div style="font-size:1.15rem; font-weight:700;">
               ${rec ? `${rec.name}（${rec.age || '-'}歳） ／ ${rec.ticketNumber}番` : '通話中'}

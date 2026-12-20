@@ -36,13 +36,17 @@
 
     * { box-sizing: border-box; }
 
+    html {
+      font-size: 18.5px;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
       color: var(--text);
       background: var(--bg);
       line-height: 1.85;
-      font-size: 18px;
+      font-size: 1rem;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -577,7 +581,7 @@
 
     /* Responsive */
     @media (max-width: 720px) {
-      body { font-size: 16.5px; }
+      html { font-size: 17px; }
       section { padding: 44px 0; }
       .hero { padding: 32px 0 40px; }
       .app-overview { padding: 18px 16px; }
@@ -798,7 +802,7 @@
                 <span>② 被災地外の医師</span>
                 <span class="scenario-time">約1分</span>
               </div>
-              <div>待機登録 → 自動割当 → 通話</div>
+              <div>医師ホーム → 待機 → 通話・送り先</div>
             </div>
             <div class="scenario-item amber">
               <div class="scenario-item-head">
