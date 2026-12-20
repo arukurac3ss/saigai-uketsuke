@@ -846,6 +846,12 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .board-num-tile.meds-ready {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+      color: var(--teal);
+    }
+
     /* =========================================================
        10. リスト・医師画面
        ========================================================= */
@@ -1357,8 +1363,10 @@
           deliveryMethod: '薬局へ取りに行く',
           deliveryChangedByDoctor: false,
           deliveryChangeNote: '',
+          rxPharmacyId: 'ph-1',
           rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
           prescriptionSent: false,
+          rxReceiptConfirmed: false,
           medsHandedOver: false,
           status: 'waiting',
           priority: false,
@@ -1386,8 +1394,10 @@
           deliveryMethod: '避難所へ配送',
           deliveryChangedByDoctor: false,
           deliveryChangeNote: '',
+          rxPharmacyId: 'ph-1',
           rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
           prescriptionSent: false,
+          rxReceiptConfirmed: false,
           medsHandedOver: false,
           status: 'waiting',
           priority: false,
@@ -1415,8 +1425,10 @@
           deliveryMethod: '避難所へ配送',
           deliveryChangedByDoctor: false,
           deliveryChangeNote: '',
+          rxPharmacyId: 'ph-1',
           rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
           prescriptionSent: false,
+          rxReceiptConfirmed: false,
           medsHandedOver: false,
           status: 'patrol_only',
           priority: false,
@@ -1444,8 +1456,10 @@
           deliveryMethod: '薬局へ取りに行く',
           deliveryChangedByDoctor: false,
           deliveryChangeNote: '',
+          rxPharmacyId: 'ph-1',
           rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
           prescriptionSent: false,
+          rxReceiptConfirmed: false,
           medsHandedOver: false,
           status: 'done',
           priority: false,
@@ -1473,8 +1487,10 @@
           deliveryMethod: '避難所へ配送',
           deliveryChangedByDoctor: false,
           deliveryChangeNote: '',
+          rxPharmacyId: '',
           rxDestination: '',
           prescriptionSent: false,
+          rxReceiptConfirmed: false,
           medsHandedOver: false,
           status: 'done',
           priority: false,
@@ -1508,8 +1524,10 @@
           deliveryMethod: '避難所へ配送',
           deliveryChangedByDoctor: false,
           deliveryChangeNote: '',
+          rxPharmacyId: 'ph-1',
           rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
           prescriptionSent: false,
+          rxReceiptConfirmed: false,
           medsHandedOver: false,
           status: 'waiting',
           priority: true,
@@ -1555,25 +1573,34 @@
         waitingQueue,
         localPharmacies: [
           {
+            id: 'ph-1',
             name: '文京地区 薬剤師会 災害窓口（小石川拠点）',
             status: '開局中（処方箋受付・配送）',
             isOpen: true,
             location: '小石川2丁目 保健センター前',
-            note: 'オンライン診療の処方箋の標準送り先・避難所配送対応'
+            note: 'オンライン診療の処方箋の標準送り先・避難所配送対応',
+            source: '薬剤師会・事前登録',
+            updatedAt: '09:00'
           },
           {
+            id: 'ph-2',
             name: 'みどり薬局 小石川店',
             status: '開局中（直接受取可）',
             isOpen: true,
             location: '公民館から徒歩5分（春日通り沿い）',
-            note: 'お薬手帳があり動ける方は、直接来局での相談・受取が可能'
+            note: 'お薬手帳があり動ける方は、直接来局での相談・受取が可能',
+            source: '薬剤師会・事前登録',
+            updatedAt: '09:15'
           },
           {
+            id: 'ph-3',
             name: 'さくら調剤薬局',
             status: '被災・休止中',
             isOpen: false,
             location: '小石川4丁目',
-            note: '休止中のため、処方箋は上記拠点から配送へ切替対応'
+            note: '休止中のため、処方箋は上記拠点から配送へ切替対応',
+            source: '薬剤師会・公式更新',
+            updatedAt: '09:30'
           }
         ]
       };
@@ -1774,6 +1801,7 @@
         if (rec && !rec.doctorAssignedName) {
           rec.doctorAssignedName = '山田 太郎 医師（内科・糖尿病）';
           rec.prescriptionSent = true;
+          rec.rxReceiptConfirmed = true;
           rec.medsRequested = true;
         }
       }
@@ -2031,20 +2059,23 @@
           calling: { text: 'オンライン通話中', cls: 'badge-navy' }
         };
         const st = stMap[state.doctorStep] || stMap.home;
-        const inWaitingFlow = ['searching', 'assigned', 'calling'].includes(state.doctorStep);
+        const canLeaveNow = ['searching', 'assigned'].includes(state.doctorStep);
         content.innerHTML = `
           <div class="app-title-group">
             <span class="facility-name">${inlineIcon('stethoscope')}${getDoctorDisplayLabel()}</span>
             <span class="badge ${st.cls}">${st.text}</span>
           </div>
           <div class="app-header-actions">
-            ${inWaitingFlow
+            ${canLeaveNow
               ? `<button class="btn btn-amber btn-sm" onclick="doctorLeaveOneTap()">ワンタップ離脱</button>`
-              : (state.doctorStep !== 'home'
-                  ? `<button class="btn btn-ghost btn-sm" onclick="navigateDoctor('home')">${inlineIcon('arrowLeft', true)}もどる</button>`
-                  : (state.scenario.active === 0
-                      ? `<button class="btn btn-ghost btn-sm" onclick="switchToShelterFree()">${inlineIcon('building', true)}避難所画面へ</button>`
-                      : `<span class="badge badge-teal">広域支援枠</span>`
+              : (state.doctorStep === 'calling'
+                  ? `<span class="badge badge-amber">終了時に待機離脱可</span>`
+                  : (state.doctorStep !== 'home'
+                      ? `<button class="btn btn-ghost btn-sm" onclick="navigateDoctor('home')">${inlineIcon('arrowLeft', true)}もどる</button>`
+                      : (state.scenario.active === 0
+                          ? `<button class="btn btn-ghost btn-sm" onclick="switchToShelterFree()">${inlineIcon('building', true)}避難所画面へ</button>`
+                          : `<span class="badge badge-teal">広域支援枠</span>`
+                        )
                     )
                 )
             }
@@ -2346,8 +2377,10 @@
         deliveryMethod,
         deliveryChangedByDoctor: false,
         deliveryChangeNote: '',
+        rxPharmacyId: 'ph-1',
         rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
         prescriptionSent: false,
+        rxReceiptConfirmed: false,
         medsHandedOver: false,
         idCheck,
         inquiryPolicy,
@@ -2420,6 +2453,16 @@
         return `<div class="board-num-tile">${r.ticketNumber}番</div>`;
       }).join('');
 
+      const medsReadyRecs = state.records.filter(r =>
+        (!r.shelterName || r.shelterName === '小石川公民館') &&
+        r.ticketNumber !== null &&
+        !r.medsHandedOver &&
+        (r.rxReceiptConfirmed || r.deliveryChangedByDoctor)
+      );
+      const medsTiles = medsReadyRecs.map(r =>
+        `<div class="board-num-tile meds-ready">${r.ticketNumber}番</div>`
+      ).join('');
+
       return `
         <div class="board-now">
           <div class="board-now-label">ただいま診察中（間仕切りの奥へお入りください）</div>
@@ -2440,6 +2483,19 @@
           <div class="notice-box notice-teal" style="margin-top:16px; margin-bottom:0;">
             ${inlineIcon('shield')}
             <div>お名前は表示しません。番号の順ではなく、<strong>左から順</strong>にお呼びします。お体の状態によって順番が前後することがあります。</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <h2 class="card-title" style="margin:0; color:var(--teal);">${inlineIcon('pill')}お薬のご案内（受付へお越しください）</h2>
+            <span class="badge badge-teal">ご案内中 ${medsReadyRecs.length}名</span>
+          </div>
+          <div style="font-size:0.92rem; color:var(--text-muted); margin-bottom:8px;">
+            処方箋の送付完了や、受け取り方法のご案内がある番号です（お名前は出しません）。ご自身の番号が出たら受付へお越しください。
+          </div>
+          <div class="board-waiting-list">
+            ${medsTiles || '<div style="color:var(--text-muted); padding:10px 0;">現在、お薬のご案内待ちの番号はありません</div>'}
           </div>
         </div>
 
@@ -2530,12 +2586,18 @@
       const medList = state.records.filter(r => (!r.shelterName || r.shelterName === '小石川公民館') && r.medsRequested);
 
       const pharmacyRows = state.localPharmacies.map(p => `
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px; padding:10px 0; border-top:1px solid var(--border-light);">
-          <div>
-            <strong>${p.name}</strong>
-            <div style="font-size:0.9rem; color:var(--text-muted);">${p.location} ／ ${p.note}</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; padding:12px 0; border-top:1px solid var(--border-light);">
+          <div style="flex:1; min-width:220px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              <strong>${p.name}</strong>
+              <span class="badge ${p.isOpen ? 'badge-teal' : 'badge-neutral'}">${p.status}</span>
+            </div>
+            <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">${p.location} ／ ${p.note}</div>
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">情報元：${p.source || '事前登録'}（更新 ${p.updatedAt || '-'}）</div>
           </div>
-          <span class="badge ${p.isOpen ? 'badge-teal' : 'badge-neutral'}">${p.status}</span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="togglePharmacyStatus('${p.id}')">
+            ${p.isOpen ? '休止中に切替（現場確認）' : '開局中に戻す（現場確認）'}
+          </button>
         </div>
       `).join('');
 
@@ -2543,11 +2605,13 @@
         const hlHandover = (state.scenario.active === 1 && state.scenario.step === 4 && r.id === state.lastRegisteredId && !r.medsHandedOver) ? 'guide-highlight' : '';
         const statusBadge = r.medsHandedOver
           ? `<span class="badge badge-neutral">受け渡し済</span>`
-          : r.prescriptionSent
-            ? `<span class="badge badge-teal">処方箋送付済（手配中）</span>`
-            : r.doctorAssignedName
-              ? `<span class="badge badge-navy">診察済（送付待ち）</span>`
-              : `<span class="badge badge-amber">医師の診察待ち</span>`;
+          : r.rxReceiptConfirmed
+            ? `<span class="badge badge-teal">薬局受領済（調剤・手配中）</span>`
+            : r.prescriptionSent
+              ? `<span class="badge badge-amber">送付済（薬局の受領待ち）</span>`
+              : r.doctorAssignedName
+                ? `<span class="badge badge-navy">診察済（送付待ち）</span>`
+                : `<span class="badge badge-amber">医師の診察待ち</span>`;
 
         return `
           <div class="item-card ${r.deliveryChangedByDoctor && !r.medsHandedOver ? 'alert-amber' : ''}">
@@ -2593,13 +2657,71 @@
         ${items ? `<div class="pc-list-grid">${items}</div>` : '<div class="card">現在、お薬の受け渡し対象はありません。</div>'}
 
         <div class="card" style="margin-top:20px;">
-          <h2 class="card-title" style="margin-bottom:6px;">${inlineIcon('pill')}登録されている地域の対応薬局（ご案内用）</h2>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 8px;">
-            ご自身で薬局へ行ける方への案内や、処方箋の送り先の確認に使えます（お薬手帳があり動ける方は開局中の薬局へ直接ご相談いただけます）。
+          <h2 class="card-title" style="margin-bottom:6px;">${inlineIcon('pill')}登録されている地域の対応薬局（ご案内・状況更新）</h2>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 10px;">
+            平時の事前データ（医療情報ネット・地域薬剤師会）をベースに、薬剤師会の公式更新と避難所での現場確認（開局／休止切替・臨時拠点追加）を併用する想定です。
           </p>
           ${pharmacyRows}
+
+          <details style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+            <summary style="cursor:pointer; font-weight:700; color:var(--navy);">＋ 臨時拠点・モバイルファーマシーを追加する（現場報告）</summary>
+            <form onsubmit="addTempPharmacy(event)" style="margin-top:12px;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">拠点名・薬局名</label>
+                  <input id="newPhName" class="form-input" type="text" placeholder="例：モバイルファーマシー1号車" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">場所</label>
+                  <input id="newPhLoc" class="form-input" type="text" placeholder="例：小石川公民館 駐車場前" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">メモ（対応時間・受け取り可否など）</label>
+                <input id="newPhNote" class="form-input" type="text" placeholder="例：本日16時まで開局・処方箋受付可">
+              </div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary btn-sm">この拠点を一覧に追加</button>
+              </div>
+            </form>
+          </details>
         </div>
       `;
+    }
+
+    function togglePharmacyStatus(phId) {
+      const ph = state.localPharmacies.find(p => p.id === phId);
+      if (!ph) return;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      ph.isOpen = !ph.isOpen;
+      ph.status = ph.isOpen ? '開局中（現場確認）' : '休止中（現場確認）';
+      ph.source = '避難所での現場確認';
+      ph.updatedAt = timeStr;
+      renderAll();
+      showToast(`${ph.name} を「${ph.status}」に更新しました`);
+    }
+
+    function addTempPharmacy(e) {
+      e.preventDefault();
+      const name = document.getElementById('newPhName').value.trim();
+      const location = document.getElementById('newPhLoc').value.trim();
+      const note = document.getElementById('newPhNote').value.trim() || '避難所スタッフにより臨時追加';
+      if (!name || !location) return;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      state.localPharmacies.unshift({
+        id: 'ph-' + Date.now(),
+        name,
+        status: '開局中（臨時拠点）',
+        isOpen: true,
+        location,
+        note,
+        source: '避難所での臨時追加',
+        updatedAt: timeStr
+      });
+      renderAll();
+      showToast(`${name} を地域の対応薬局に追加しました`);
     }
 
     function markMedsHandedOver(recId) {
@@ -2751,7 +2873,7 @@
         return r && r.priority;
       }).length;
       const doneList = state.records.filter(r => r.status === 'done');
-      const unsentCount = doneList.filter(r => !r.prescriptionSent).length;
+      const unsentCount = doneList.filter(r => !r.rxReceiptConfirmed).length;
       const hlEnter = (state.scenario.active === 2 && state.scenario.step === 1) ? 'guide-highlight' : '';
 
       return `
@@ -2815,31 +2937,58 @@
       const doneList = state.records.filter(r => r.status === 'done');
 
       const items = doneList.map(r => {
+        const isLocal = !r.shelterName || r.shelterName === '小石川公民館';
+        const linkedPh = isLocal ? state.localPharmacies.find(p => p.id === r.rxPharmacyId) : null;
         const hasDest = Boolean(r.rxDestination);
+        const isClosedPh = Boolean(linkedPh && !linkedPh.isOpen);
+
+        const rxStatusBadge = r.rxReceiptConfirmed
+          ? `<span class="badge badge-teal">薬局受領済（確定）</span>`
+          : r.prescriptionSent
+            ? `<span class="badge badge-amber">送付済（受領確認待ち）</span>`
+            : `<span class="badge badge-neutral">未送付</span>`;
+
+        const phOptions = isLocal ? state.localPharmacies.map(p => `
+          <option value="${p.id}" ${p.id === r.rxPharmacyId ? 'selected' : ''}>
+            [${p.isOpen ? '開局中' : '休止中'}] ${p.name}（${p.source} ${p.updatedAt}）
+          </option>
+        `).join('') : '';
+
         return `
-          <div class="item-card ${!hasDest ? 'alert-amber' : ''}">
+          <div class="item-card ${(!hasDest || isClosedPh || (r.prescriptionSent && !r.rxReceiptConfirmed)) ? 'alert-amber' : ''}">
             <div class="item-header">
               <div>
                 <span class="badge badge-navy">${r.shelterName || '小石川公民館'}</span>
                 <strong style="margin-left:6px; font-size:1.05rem;">${r.name}</strong>${r.age ? `（${r.age}歳）` : ''}
                 ${r.ticketNumber ? `<span class="badge badge-neutral" style="margin-left:4px;">${r.ticketNumber}番</span>` : ''}
               </div>
-              <div>
-                ${r.prescriptionSent
-                  ? `<span class="badge badge-teal">処方箋 送付済</span>`
-                  : `<span class="badge badge-amber">未送付</span>`
-                }
-              </div>
+              <div>${rxStatusBadge}</div>
             </div>
 
-            <div class="item-meta">
-              <div>
-                <strong>処方箋の送り先：</strong>
-                ${hasDest
-                  ? `<span>${r.rxDestination}</span>`
-                  : `<span class="badge badge-amber">送り先調整中（地域薬剤師会の登録待ち）</span>`
-                }
+            ${isClosedPh ? `
+              <div class="notice-box notice-amber" style="padding:10px 12px; margin:8px 0; font-size:0.9rem;">
+                ${inlineIcon('alert', true)}
+                <div><strong>注意：</strong>選択中の薬局は「${linkedPh.status}」（${linkedPh.source} ${linkedPh.updatedAt}）です。下のプルダウンから開局中の薬局へ切り替えてください。</div>
               </div>
+            ` : ''}
+
+            <div class="item-meta">
+              ${isLocal ? `
+                <div style="margin-bottom:8px;">
+                  <label class="form-label" style="font-size:0.88rem; margin-bottom:4px;">処方箋の送り先（避難所側の開局状況と連動・切替可）</label>
+                  <select class="form-select" style="height:40px; font-size:0.9rem;" onchange="doctorChangePharmacy('${r.id}', this.value)">
+                    ${phOptions}
+                  </select>
+                </div>
+              ` : `
+                <div>
+                  <strong>処方箋の送り先：</strong>
+                  ${hasDest
+                    ? `<span>${r.rxDestination}</span>`
+                    : `<span class="badge badge-amber">送り先調整中（地域薬剤師会の登録待ち）</span>`
+                  }
+                </div>
+              `}
               <div style="margin-top:6px;">
                 <strong>受け取り方法：</strong>
                 <span class="badge ${r.deliveryMethod === '避難所へ配送' ? 'badge-navy' : 'badge-neutral'}">${r.deliveryMethod || '避難所へ配送'}</span>
@@ -2856,8 +3005,12 @@
                 <button class="btn btn-amber btn-sm" onclick="doctorSwitchToDelivery('${r.id}')">薬局被災等：配送に変更し避難所へ通知</button>
               ` : ''}
               ${!r.prescriptionSent ? `
-                <button class="btn btn-teal btn-sm" onclick="doctorMarkRxSent('${r.id}')" ${!hasDest ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''}>
-                  ${inlineIcon('check', true)}処方箋を送付済みにする
+                <button class="btn btn-primary btn-sm" onclick="doctorMarkRxSent('${r.id}')" ${(!hasDest || isClosedPh) ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''}>
+                  処方箋を送付（受領待ちにする）
+                </button>
+              ` : !r.rxReceiptConfirmed ? `
+                <button class="btn btn-teal btn-sm" onclick="doctorConfirmRxReceipt('${r.id}')">
+                  ${inlineIcon('check', true)}薬局の受領を確認済みにする
                 </button>
               ` : ''}
             </div>
@@ -2868,11 +3021,23 @@
       return `
         <div class="notice-box notice-teal">
           ${inlineIcon('info')}
-          <div><strong>複数避難所の診察済み・処方箋の送り先一覧：</strong>診察時に送り先が決まっていない場合も、地域薬剤師会が拠点を登録し次第ここに表示されます。処方内容はこのシステムに残さず、医療機関から直接送付します。</div>
+          <div><strong>複数避難所の診察済み・処方箋の送り先一覧：</strong>避難所側と連動した薬局の開局状況を確認しながら送り先を切り替えられます。「送付済」→「薬局受領済（確定）」の2段階で確認し、受領確定後に避難所の掲示板へ番号が表示されます。</div>
         </div>
 
         ${items ? `<div class="pc-list-grid">${items}</div>` : '<div class="card">まだ診察済みの記録はありません。</div>'}
       `;
+    }
+
+    function doctorChangePharmacy(recId, phId) {
+      const rec = state.records.find(r => r.id === recId);
+      const ph = state.localPharmacies.find(p => p.id === phId);
+      if (!rec || !ph) return;
+      rec.rxPharmacyId = ph.id;
+      rec.rxDestination = `${ph.name}（${ph.location}）`;
+      rec.prescriptionSent = false;
+      rec.rxReceiptConfirmed = false;
+      renderAll();
+      showToast(`送り先を「${ph.name}」に変更しました（再送付できます）`);
     }
 
     function doctorSwitchToDelivery(recId) {
@@ -2900,7 +3065,17 @@
       rec.prescriptionSent = true;
       rec.medsRequested = true;
       renderAll();
-      showToast(`${rec.name}さんの処方箋を送付済みにしました（避難所の受け渡し画面に反映）`);
+      showToast(`${rec.name}さんの処方箋を送付しました（薬局の受領確認待ち）`);
+    }
+
+    function doctorConfirmRxReceipt(recId) {
+      const rec = state.records.find(r => r.id === recId);
+      if (!rec) return;
+      rec.prescriptionSent = true;
+      rec.rxReceiptConfirmed = true;
+      rec.medsRequested = true;
+      renderAll();
+      showToast(`${rec.name}さんの処方箋が薬局受領済になりました（避難所の掲示板へ番号反映）`);
     }
 
     function tplDoctorProfile() {
@@ -3136,15 +3311,16 @@
             <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
               ※処方箋は医師から薬局へ直接送付します。送り先は「診察済み・処方箋の送り先」画面で確認でき、診療記録はこの仕組みに残しません。
             </div>
-            <div style="display:flex; justify-content:flex-end;">
-              <button class="btn btn-teal btn-lg ${hlFinish}" onclick="doctorFinishCall()">診察を終える</button>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+              <button class="btn btn-amber ${hlFinish}" onclick="doctorFinishCall(true)">この診察で終えて待機を抜ける</button>
+              <button class="btn btn-teal btn-lg" onclick="doctorFinishCall(false)">診察を終えて次の方へ</button>
             </div>
           </div>
         </div>
       `;
     }
 
-    function doctorFinishCall() {
+    function doctorFinishCall(leaveAfter = false) {
       const linkMeds = document.getElementById('dLinkMeds').checked;
       const rec = state.records.find(r => r.id === state.doctor.assignedRecordId);
 
@@ -3157,14 +3333,24 @@
         state.waitingQueue = state.waitingQueue.filter(id => id !== rec.id);
       }
 
-      state.doctor.assignedRecordId = state.waitingQueue[0] || null;
-
-      if (state.scenario.active === 2 && state.scenario.step === 4) {
-        navigate({ role: 'doctor', doctorStep: 'rx_list', modal: null }, false, true);
-        openCompleteModal(2);
+      if (leaveAfter) {
+        state.doctor.assignedRecordId = null;
+        if (state.scenario.active === 2 && state.scenario.step === 4) {
+          navigate({ role: 'doctor', doctorStep: 'rx_list', modal: null }, false, true);
+          openCompleteModal(2);
+        } else {
+          navigate({ role: 'doctor', doctorStep: 'rx_list', modal: null }, false);
+          showToast('診察を完了し、次の自動割り当てを止めて待機を抜けました');
+        }
       } else {
-        navigate({ role: 'doctor', doctorStep: 'rx_list', modal: null }, false);
-        showToast('診察を完了しました。処方箋の送り先をこの画面から確認できます');
+        state.doctor.assignedRecordId = state.waitingQueue[0] || null;
+        if (state.scenario.active === 2 && state.scenario.step === 4) {
+          navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false, true);
+          openCompleteModal(2);
+        } else {
+          navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false);
+          showToast('診察を完了しました。次の待機中の方を表示しています');
+        }
       }
     }
 
