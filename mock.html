@@ -1196,11 +1196,11 @@
         </div>
         <div class="scenario-option-body">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-            <strong style="color:var(--navy); font-size:1.02rem;">1. 【避難所スタッフ】受付〜お薬まとめ依頼</strong>
+            <strong style="color:var(--navy); font-size:1.02rem;">1. 【避難所スタッフ】受付〜お薬の受け渡し</strong>
             <span class="badge badge-navy">約2分</span>
           </div>
           <div style="font-size:0.92rem; color:var(--text-muted);">
-            受付 → 掲示板 → お薬印刷プレビュー
+            受付 → 掲示板 → お薬の受け渡し管理
           </div>
         </div>
       </button>
@@ -1292,26 +1292,6 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       モーダル：薬局・モバイルファーマシー向け 印刷・FAXプレビュー
-       ========================================================= -->
-  <div id="printModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width: 760px;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
-        <div>
-          <span class="badge badge-teal">薬局・モバイルファーマシー提出用</span>
-          <h2 class="modal-title" style="margin-top:6px;">お薬リクエスト まとめ一覧（印刷・FAXプレビュー）</h2>
-        </div>
-        <button class="btn btn-ghost btn-sm no-print" onclick="closeModal()">閉じる</button>
-      </div>
-      <div id="printPreviewContent"></div>
-      <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:16px;">
-        <button class="btn btn-secondary" onclick="window.print()">印刷 / PDF保存</button>
-        <button id="btnPrintConfirm" class="btn btn-teal" onclick="confirmPrintPreview()">送信イメージを確認した</button>
-      </div>
-    </div>
-  </div>
-
   <!-- トースト通知（alert() の代替） -->
   <div id="toast" class="toast hidden no-print"></div>
 
@@ -1360,6 +1340,7 @@
       const baseRecords = [
         {
           id: 'rec-10',
+          shelterName: '小石川公民館',
           ticketNumber: 10,
           category: 'からだ・薬',
           name: '高橋 誠',
@@ -1373,6 +1354,12 @@
           allergy: 'なし',
           idCheck: 'マイナンバー・免許証を目視確認（保存なし）',
           inquiryPolicy: '本人に確認してから',
+          deliveryMethod: '薬局へ取りに行く',
+          deliveryChangedByDoctor: false,
+          deliveryChangeNote: '',
+          rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
+          prescriptionSent: false,
+          medsHandedOver: false,
           status: 'waiting',
           priority: false,
           patrolHoursAgo: null,
@@ -1382,6 +1369,7 @@
         },
         {
           id: 'rec-11',
+          shelterName: '小石川公民館',
           ticketNumber: 11,
           category: 'からだ・薬',
           name: '鈴木 陽子',
@@ -1395,6 +1383,12 @@
           allergy: 'なし',
           idCheck: '匿名・非開示希望（理由を聞かない）',
           inquiryPolicy: '伝えない',
+          deliveryMethod: '避難所へ配送',
+          deliveryChangedByDoctor: false,
+          deliveryChangeNote: '',
+          rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
+          prescriptionSent: false,
+          medsHandedOver: false,
           status: 'waiting',
           priority: false,
           patrolHoursAgo: null,
@@ -1404,6 +1398,7 @@
         },
         {
           id: 'rec-patrol-1',
+          shelterName: '小石川公民館',
           ticketNumber: null,
           category: '物資・生活',
           name: '佐藤 花子',
@@ -1417,12 +1412,76 @@
           allergy: 'なし',
           idCheck: '確認書類なし（このまま受付）',
           inquiryPolicy: '本人に確認してから',
+          deliveryMethod: '避難所へ配送',
+          deliveryChangedByDoctor: false,
+          deliveryChangeNote: '',
+          rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
+          prescriptionSent: false,
+          medsHandedOver: false,
           status: 'patrol_only',
           priority: false,
           patrolHoursAgo: 4,
           medsRequested: false,
           doctorAssignedName: '',
           createdAt: '07:40'
+        },
+        {
+          id: 'rec-done-local',
+          shelterName: '小石川公民館',
+          ticketNumber: 8,
+          category: 'からだ・薬',
+          name: '中村 健一',
+          age: 71,
+          stayType: '避難所の中',
+          stayDetail: '1階 和室',
+          medsOut: true,
+          pharmacistBypass: false,
+          symptoms: '高血圧・血液をさらさらにする薬が切れた',
+          clinic: 'こいしかわ内科',
+          allergy: 'なし',
+          idCheck: 'マイナンバー・免許証を目視確認（保存なし）',
+          inquiryPolicy: '本人に確認してから',
+          deliveryMethod: '薬局へ取りに行く',
+          deliveryChangedByDoctor: false,
+          deliveryChangeNote: '',
+          rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
+          prescriptionSent: false,
+          medsHandedOver: false,
+          status: 'done',
+          priority: false,
+          patrolHoursAgo: null,
+          medsRequested: true,
+          doctorAssignedName: '山田 太郎 医師（内科・糖尿病）',
+          createdAt: '09:20'
+        },
+        {
+          id: 'rec-done-other-a',
+          shelterName: 'A小学校 避難所',
+          ticketNumber: 4,
+          category: 'からだ・薬',
+          name: '伊藤 美咲',
+          age: 35,
+          stayType: '避難所の中',
+          stayDetail: '体育館 西側',
+          medsOut: true,
+          pharmacistBypass: false,
+          symptoms: 'ぜんそく吸入薬が切れた',
+          clinic: 'あおば呼吸器科',
+          allergy: 'なし',
+          idCheck: 'マイナンバー・免許証を目視確認（保存なし）',
+          inquiryPolicy: '本人に確認してから',
+          deliveryMethod: '避難所へ配送',
+          deliveryChangedByDoctor: false,
+          deliveryChangeNote: '',
+          rxDestination: '',
+          prescriptionSent: false,
+          medsHandedOver: false,
+          status: 'done',
+          priority: false,
+          patrolHoursAgo: null,
+          medsRequested: true,
+          doctorAssignedName: '山田 太郎 医師（内科・糖尿病）',
+          createdAt: '09:45'
         }
       ];
 
@@ -1432,6 +1491,7 @@
       if (scenarioNum === 2) {
         baseRecords.unshift({
           id: 'rec-12-otsuki',
+          shelterName: '小石川公民館',
           ticketNumber: 12,
           category: 'からだ・薬',
           name: '大槻 進',
@@ -1445,6 +1505,12 @@
           allergy: 'そば',
           idCheck: 'マイナンバー・免許証を目視確認（保存なし）',
           inquiryPolicy: '本人に確認してから',
+          deliveryMethod: '避難所へ配送',
+          deliveryChangedByDoctor: false,
+          deliveryChangeNote: '',
+          rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
+          prescriptionSent: false,
+          medsHandedOver: false,
           status: 'waiting',
           priority: true,
           patrolHoursAgo: 1,
@@ -1486,7 +1552,30 @@
         },
 
         records: baseRecords,
-        waitingQueue
+        waitingQueue,
+        localPharmacies: [
+          {
+            name: '文京地区 薬剤師会 災害窓口（小石川拠点）',
+            status: '開局中（処方箋受付・配送）',
+            isOpen: true,
+            location: '小石川2丁目 保健センター前',
+            note: 'オンライン診療の処方箋の標準送り先・避難所配送対応'
+          },
+          {
+            name: 'みどり薬局 小石川店',
+            status: '開局中（直接受取可）',
+            isOpen: true,
+            location: '公民館から徒歩5分（春日通り沿い）',
+            note: 'お薬手帳があり動ける方は、直接来局での相談・受取が可能'
+          },
+          {
+            name: 'さくら調剤薬局',
+            status: '被災・休止中',
+            isOpen: false,
+            location: '小石川4丁目',
+            note: '休止中のため、処方箋は上記拠点から配送へ切替対応'
+          }
+        ]
       };
     }
 
@@ -1579,7 +1668,6 @@
        モーダル開閉 & トースト通知
        ========================================================= */
     function openModal(modalName) {
-      if (modalName === 'print') buildPrintPreview();
       navigate({ modal: modalName }, false);
     }
 
@@ -1684,7 +1772,8 @@
         state.scenario.step = 3;
         const rec = state.records.find(r => r.id === state.lastRegisteredId);
         if (rec && !rec.doctorAssignedName) {
-          rec.doctorAssignedName = '山田 太郎 医師（札幌・内科）';
+          rec.doctorAssignedName = '山田 太郎 医師（内科・糖尿病）';
+          rec.prescriptionSent = true;
           rec.medsRequested = true;
         }
       }
@@ -1733,9 +1822,9 @@
       const crossBtn = document.getElementById('btnCrossExperience');
 
       if (scenarioNum === 1) {
-        titleEl.textContent = '避難所スタッフ体験（受付〜お薬依頼）を完了しました';
-        bodyEl.textContent = '受付で薬切れを聞き取り、プライバシーを守って掲示し、遠隔医師と連携された処方情報を薬局向けにまとめて出力する流れを体験いただきました。';
-        pointsEl.innerHTML = `${inlineIcon('info')}<div><strong>設計のポイント：</strong>医療内容は行政台帳へ渡さず、薬局側も専用ログイン不要で印刷・FAXのまま調剤準備に入れる設計です。</div>`;
+        titleEl.textContent = '避難所スタッフ体験（受付〜お薬の受け渡し）を完了しました';
+        bodyEl.textContent = '受付で薬切れと受け取り希望を聞き取り、プライバシーを守って掲示し、遠隔医師から薬局へ直接送付されたお薬の受け渡しを管理する流れを体験いただきました。';
+        pointsEl.innerHTML = `${inlineIcon('info')}<div><strong>設計のポイント：</strong>処方箋そのものは医師から薬局へ直接送り、避難所側では受け渡し状況と医師からの変更通知（配送切替など）だけを管理します。</div>`;
         crossBtn.textContent = '続けて医師画面も体験する';
         crossBtn.dataset.target = '2';
       } else if (scenarioNum === 2) {
@@ -1821,12 +1910,12 @@
           intent.textContent = '意図：お名前も優先度も表示せず、受付順で左から並びます。';
         } else if (step === 3) {
           inst.textContent = state.screen === 'home'
-            ? '「お薬のリクエスト」を開いて、遠隔医師と連携された一覧を確認してください'
-            : '「もどる」でホームに戻り、「お薬のリクエスト」を開いてください';
-          intent.textContent = '意図：遠隔の医師（山田医師）の診察が完了し、お薬リストに自動連携されました。';
+            ? '「お薬の受け渡し」を開いて、遠隔医師から薬局へ処方箋が送付された状態を確認してください'
+            : '「もどる」でホームに戻り、「お薬の受け渡し」を開いてください';
+          intent.textContent = '意図：処方箋は医師から薬局へ直接送付され、避難所側では受け渡し管理だけを行います。';
         } else if (step === 4) {
-          inst.textContent = '「薬局向け印刷・FAXプレビュー」を押して出力イメージを確認してください';
-          intent.textContent = '意図：薬局側が専用システムを覚えなくても、締め切りまとめ一覧で調剤準備に入れます。';
+          inst.textContent = '大槻 進さんの「本人に受け渡し済にする」を押して流れを完了してください';
+          intent.textContent = '意図：配送された薬の受け渡し漏れや、医師側からの「配送へ変更」通知をここで確実に拾います。';
         }
       } else if (s === 2) {
         pill.textContent = `ステップ ${step}/4`;
@@ -1870,7 +1959,6 @@
     function renderModals() {
       document.getElementById('scenarioModal').classList.toggle('hidden', state.modal !== 'scenario');
       document.getElementById('completeModal').classList.toggle('hidden', state.modal !== 'complete');
-      document.getElementById('printModal').classList.toggle('hidden', state.modal !== 'print');
     }
 
     /* =========================================================
@@ -1888,7 +1976,7 @@
           intake_done: '受付完了',
           board: 'いまの待ち状況',
           call_ops: '呼び出しの操作',
-          meds: 'お薬のリクエスト',
+          meds: 'お薬の受け渡し',
           patrol: '巡回する',
           help: '使い方をみる'
         };
@@ -1935,6 +2023,7 @@
         header.classList.add('doctor-mode');
         const stMap = {
           home: { text: 'ホーム', cls: 'badge-neutral' },
+          rx_list: { text: '処方箋の送り先', cls: 'badge-teal' },
           profile: { text: '登録情報の修正', cls: 'badge-neutral' },
           register: { text: '待機条件の入力', cls: 'badge-neutral' },
           searching: { text: '割り当て検索中', cls: 'badge-amber' },
@@ -1983,9 +2072,11 @@
     }
 
     function tplShelterHome() {
+      const localRecs = state.records.filter(r => !r.shelterName || r.shelterName === '小石川公民館');
       const waitCount = state.waitingQueue.length;
-      const medsCount = state.records.filter(r => r.medsRequested).length;
-      const patrolCount = state.records.filter(r => r.stayType === '車中泊' || r.stayType === '在宅').length;
+      const medsList = localRecs.filter(r => r.medsRequested);
+      const medsAlertCount = medsList.filter(r => r.deliveryChangedByDoctor && !r.medsHandedOver).length;
+      const patrolCount = localRecs.filter(r => r.stayType === '車中泊' || r.stayType === '在宅').length;
 
       const hlIntake = (state.scenario.active === 1 && state.scenario.step === 1) ? 'guide-highlight' : '';
       const hlMeds = (state.scenario.active === 1 && state.scenario.step === 3) ? 'guide-highlight' : '';
@@ -2032,8 +2123,11 @@
             ${iconBox('pill', 'teal')}
             <div class="menu-card-body">
               <div class="menu-card-top">
-                <span class="menu-card-title">お薬のリクエスト</span>
-                <span class="badge badge-teal">${medsCount}件</span>
+                <span class="menu-card-title">お薬の受け渡し</span>
+                ${medsAlertCount > 0
+                  ? `<span class="badge badge-amber">変更通知 ${medsAlertCount}件</span>`
+                  : `<span class="badge badge-teal">${medsList.length}件</span>`
+                }
               </div>
             </div>
           </button>
@@ -2065,7 +2159,7 @@
             <li><strong>いまの待ち状況を見る：</strong>モニター掲示用です。お名前や優先度は表示せず、番号のみを出します。</li>
             <li><strong>受付をする：</strong>からだ・薬／物資・生活／人をさがすの聞き取りから、掲示板・巡回・お薬へ自動連動します。</li>
             <li><strong>呼び出しの操作：</strong>次の方を呼ぶ、診察を終える操作を行い、掲示板へリアルタイム反映します。</li>
-            <li><strong>お薬のリクエスト：</strong>薬切れ相談の一覧です。薬局・モバイルファーマシー向けの印刷・FAXプレビューを出せます。</li>
+            <li><strong>お薬の受け渡し：</strong>受け取り方法（配送／薬局受取）や医師側からの変更通知、受け渡し完了を管理します（処方箋は医師から薬局へ直接送付）。</li>
             <li><strong>巡回する：</strong>車中泊・在宅避難者を自動で一覧化し、経過時間でアラート表示・体調悪化時に先頭へ引き上げます。</li>
             <li><strong>使い方をみる：</strong>撮影しない本人確認などのプライバシー原則と、非医療スタッフ向けの優先目安です。</li>
           </ul>
@@ -2131,13 +2225,9 @@
 
           <div class="form-group">
             <label class="form-label">4. 持病・お薬切れの確認</label>
-            <label class="checkbox-box" style="margin-bottom:8px; background:var(--amber-bg); border-color:var(--amber-border);">
+            <label class="checkbox-box" style="margin-bottom:10px; background:var(--amber-bg); border-color:var(--amber-border);">
               <input id="fMedsOut" type="checkbox">
               <span><strong>いつもの薬が切れている（または今日・明日で切れる）</strong></span>
-            </label>
-            <label class="checkbox-box" style="margin-bottom:10px; background:var(--teal-bg); border-color:var(--teal-border);">
-              <input id="fPharmacistBypass" type="checkbox">
-              <span><strong>お薬手帳（または薬袋）あり・体調変化なし</strong>（医師の待ち列を通さず薬剤師・お薬リクエストへ直行）</span>
             </label>
             <textarea id="fSymptoms" class="form-textarea" rows="2" placeholder="例：インスリン注射／薬が切れている"></textarea>
           </div>
@@ -2150,6 +2240,17 @@
             <div class="form-group">
               <label class="form-label">アレルギー（薬・食べ物）</label>
               <input id="fAllergy" class="form-input" type="text" placeholder="例：そば / なし">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">お薬の受け取り希望（薬局の被災状況により医師側で配送へ変更する場合あり）</label>
+            <select id="fDeliveryMethod" class="form-select">
+              <option value="避難所へ配送">避難所・車中泊へ届けてほしい（配送・巡回受け渡し）</option>
+              <option value="薬局へ取りに行く">地域の開局薬局へ自分で取りに行く</option>
+            </select>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">
+              ※近隣の開局中薬局：<strong>${state.localPharmacies.filter(p => p.isOpen).map(p => `${p.name}（${p.location}）`).join(' ／ ')}</strong>。お薬手帳がありご自身で行ける方は、直接薬局へご相談いただくこともできます。
             </div>
           </div>
 
@@ -2188,10 +2289,10 @@
       document.getElementById('fStayType').value = '車中泊';
       document.getElementById('fStayDetail').value = '道の駅・白の軽';
       document.getElementById('fMedsOut').checked = true;
-      document.getElementById('fPharmacistBypass').checked = false;
       document.getElementById('fSymptoms').value = 'インスリン注射／薬が切れている';
       document.getElementById('fClinic').value = 'なかむら内科（照合済）';
       document.getElementById('fAllergy').value = 'そば';
+      document.getElementById('fDeliveryMethod').value = '避難所へ配送';
       document.getElementById('fIdCheck').value = 'マイナンバー・免許証を目視確認（保存なし）';
       document.getElementById('fInquiryPolicy').value = '本人に確認してから';
 
@@ -2215,15 +2316,15 @@
       const stayType = document.getElementById('fStayType').value;
       const stayDetail = document.getElementById('fStayDetail').value.trim();
       const medsOut = document.getElementById('fMedsOut').checked;
-      const pharmacistBypass = document.getElementById('fPharmacistBypass').checked;
       const symptoms = document.getElementById('fSymptoms').value.trim();
       const clinic = document.getElementById('fClinic').value.trim() || '未記入';
       const allergy = document.getElementById('fAllergy').value.trim() || 'なし';
+      const deliveryMethod = document.getElementById('fDeliveryMethod').value;
       const idCheck = document.getElementById('fIdCheck').value;
       const inquiryPolicy = document.getElementById('fInquiryPolicy').value;
 
       const isMedical = category === 'からだ・薬';
-      const needsDoctorQueue = isMedical && !pharmacistBypass;
+      const needsDoctorQueue = isMedical;
       const ticketNumber = needsDoctorQueue ? state.nextTicketNumber++ : null;
       const recId = 'rec-' + Date.now();
       const now = new Date();
@@ -2231,6 +2332,7 @@
 
       const newRec = {
         id: recId,
+        shelterName: '小石川公民館',
         ticketNumber,
         category,
         name,
@@ -2238,17 +2340,22 @@
         stayType,
         stayDetail,
         medsOut,
-        pharmacistBypass,
         symptoms,
         clinic,
         allergy,
+        deliveryMethod,
+        deliveryChangedByDoctor: false,
+        deliveryChangeNote: '',
+        rxDestination: '文京地区 薬剤師会 災害窓口（FAX: 03-XXXX-1100）',
+        prescriptionSent: false,
+        medsHandedOver: false,
         idCheck,
         inquiryPolicy,
-        status: needsDoctorQueue ? 'waiting' : (pharmacistBypass ? 'pharmacist_direct' : 'recorded'),
+        status: needsDoctorQueue ? 'waiting' : 'recorded',
         priority: medsOut,
         patrolHoursAgo: (stayType === '車中泊' || stayType === '在宅') ? 0 : null,
-        medsRequested: isMedical && (medsOut || pharmacistBypass || symptoms.includes('薬') || symptoms.includes('インスリン')),
-        doctorAssignedName: pharmacistBypass ? '薬剤師直行（薬機法49条特例・手帳確認）' : '',
+        medsRequested: isMedical && (medsOut || symptoms.includes('薬') || symptoms.includes('インスリン')),
+        doctorAssignedName: '',
         createdAt
       };
 
@@ -2282,9 +2389,6 @@
           ${rec.ticketNumber !== null ? `
             <div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">紙に書いてご本人へお渡しする番号</div>
             <div style="font-size:3.1rem; font-weight:900; color:var(--navy); margin:6px 0;">${rec.ticketNumber}番</div>
-          ` : rec.pharmacistBypass ? `
-            <h2 style="margin:8px 0; color:var(--teal);">薬剤師・お薬リクエストへ直行しました</h2>
-            <div style="font-size:0.94rem; color:var(--text-muted);">医師の診察待ちを通さず、お薬のまとめ依頼へ登録しています。</div>
           ` : `
             <h2 style="margin:8px 0; color:var(--navy);">記録を保存しました</h2>
           `}
@@ -2294,7 +2398,7 @@
             <ul style="margin:6px 0 0; padding-left:1.3em;">
               ${rec.ticketNumber !== null ? `<li>掲示板の待ち行列（番号のみ表示・優先度は隠す）</li>` : ''}
               ${(rec.stayType === '車中泊' || rec.stayType === '在宅') ? `<li>巡回リスト（${rec.stayType}のため自動追加）</li>` : ''}
-              ${rec.medsRequested ? `<li>お薬のリクエスト（締め切りまとめ対象）</li>` : ''}
+              ${rec.medsRequested ? `<li>お薬の受け渡し管理（${rec.deliveryMethod}）</li>` : ''}
               <li>行政台帳には<strong>医療・薬の内容を含めません</strong></li>
             </ul>
           </div>
@@ -2423,104 +2527,96 @@
     }
 
     function tplShelterMeds() {
-      const medList = state.records.filter(r => r.medsRequested);
-      const hlPrint = (state.scenario.active === 1 && state.scenario.step === 4) ? 'guide-highlight' : '';
+      const medList = state.records.filter(r => (!r.shelterName || r.shelterName === '小石川公民館') && r.medsRequested);
 
-      const items = medList.map(r => `
-        <div class="item-card">
-          <div class="item-header">
-            <div>
-              <strong>${r.name}</strong>${r.age ? `（${r.age}歳）` : ''}
-              ${r.ticketNumber ? `<span class="badge badge-neutral" style="margin-left:6px;">${r.ticketNumber}番</span>` : ''}
-            </div>
-            <div>
-              ${r.doctorAssignedName
-                ? `<span class="badge badge-teal">${r.doctorAssignedName}</span>`
-                : `<span class="badge badge-amber">医師の診察待ち</span>`
-              }
-            </div>
+      const pharmacyRows = state.localPharmacies.map(p => `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px; padding:10px 0; border-top:1px solid var(--border-light);">
+          <div>
+            <strong>${p.name}</strong>
+            <div style="font-size:0.9rem; color:var(--text-muted);">${p.location} ／ ${p.note}</div>
           </div>
-          <div class="item-meta" style="margin-bottom:0;">
-            <div><strong>内容：</strong>${r.symptoms || 'お薬の相談'}</div>
-            <div><strong>かかりつけ：</strong>${r.clinic} ／ <strong>アレルギー：</strong>${r.allergy}</div>
-            <div><strong>滞在：</strong>${r.stayType}${r.stayDetail ? `（${r.stayDetail}）` : ''}</div>
-          </div>
+          <span class="badge ${p.isOpen ? 'badge-teal' : 'badge-neutral'}">${p.status}</span>
         </div>
       `).join('');
+
+      const items = medList.map(r => {
+        const hlHandover = (state.scenario.active === 1 && state.scenario.step === 4 && r.id === state.lastRegisteredId && !r.medsHandedOver) ? 'guide-highlight' : '';
+        const statusBadge = r.medsHandedOver
+          ? `<span class="badge badge-neutral">受け渡し済</span>`
+          : r.prescriptionSent
+            ? `<span class="badge badge-teal">処方箋送付済（手配中）</span>`
+            : r.doctorAssignedName
+              ? `<span class="badge badge-navy">診察済（送付待ち）</span>`
+              : `<span class="badge badge-amber">医師の診察待ち</span>`;
+
+        return `
+          <div class="item-card ${r.deliveryChangedByDoctor && !r.medsHandedOver ? 'alert-amber' : ''}">
+            <div class="item-header">
+              <div>
+                <strong>${r.name}</strong>${r.age ? `（${r.age}歳）` : ''}
+                ${r.ticketNumber ? `<span class="badge badge-neutral" style="margin-left:6px;">${r.ticketNumber}番</span>` : ''}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${statusBadge}
+              </div>
+            </div>
+            ${r.deliveryChangedByDoctor ? `
+              <div class="notice-box notice-amber" style="padding:10px 12px; margin:8px 0; font-size:0.9rem;">
+                ${inlineIcon('alert', true)}
+                <div><strong>医師より「配送」へ変更（本人へ案内要）：</strong>${r.deliveryChangeNote || '薬局被災等のため避難所への配送に変更されました'}</div>
+              </div>
+            ` : ''}
+            <div class="item-meta">
+              <div><strong>受け取り方法：</strong><span class="badge ${r.deliveryMethod === '避難所へ配送' ? 'badge-navy' : 'badge-neutral'}">${r.deliveryMethod || '避難所へ配送'}</span></div>
+              <div style="margin-top:4px;"><strong>対応薬局・送り先：</strong>${r.rxDestination || '調整中'}</div>
+              <div><strong>内容：</strong>${r.symptoms || 'お薬の相談'}</div>
+              <div><strong>滞在：</strong>${r.stayType}${r.stayDetail ? `（${r.stayDetail}）` : ''}</div>
+              ${r.doctorAssignedName ? `<div><strong>担当：</strong>${r.doctorAssignedName}</div>` : ''}
+            </div>
+            ${!r.medsHandedOver ? `
+              <div style="display:flex; justify-content:flex-end;">
+                <button class="btn btn-teal btn-sm ${hlHandover}" onclick="markMedsHandedOver('${r.id}')">
+                  ${inlineIcon('check', true)}本人に受け渡し済にする
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
 
       return `
-        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-          <div>
-            <div style="font-weight:800; color:var(--teal);">本日のまとめ送信 締め切り：15:00</div>
-            <div style="font-size:0.92rem; color:var(--text-muted);">締め切りまでにまとめて地域の薬局・モバイルファーマシーへ送ります。</div>
-          </div>
-          <button class="btn btn-teal ${hlPrint}" onclick="openModal('print')">
-            ${inlineIcon('printer')}薬局向け印刷・FAXプレビュー
-          </button>
+        <div class="notice-box notice-teal">
+          ${inlineIcon('info')}
+          <div><strong>処方箋は医師から薬局へ直接送付されます。</strong>この画面では、避難所側での受け渡し状況と医師側からの「受取 → 配送」変更通知を管理します。</div>
         </div>
 
-        ${items ? `<div class="pc-list-grid">${items}</div>` : '<div class="card">現在、お薬のリクエストはありません。</div>'}
-      `;
-    }
+        ${items ? `<div class="pc-list-grid">${items}</div>` : '<div class="card">現在、お薬の受け渡し対象はありません。</div>'}
 
-    function buildPrintPreview() {
-      const medList = state.records.filter(r => r.medsRequested);
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-      const rows = medList.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${r.name}</strong><br>${r.age ? `${r.age}歳` : ''}</td>
-          <td>${r.symptoms || '-'}</td>
-          <td>${r.clinic}<br><span style="color:#64748b;">アレルギー: ${r.allergy}</span></td>
-          <td>${r.doctorAssignedName || '診察待ち'}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('printPreviewContent').innerHTML = `
-        <div style="border:1px solid #334155; padding:16px; border-radius:8px; background:#ffffff;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.84rem; margin-bottom:10px; border-bottom:2px solid #0f172a; padding-bottom:8px;">
-            <div><strong>送信元：</strong>小石川公民館 避難所受付</div>
-            <div><strong>作成日時：</strong>${dateStr}</div>
-          </div>
-          <p style="font-size:0.83rem; margin:0 0 10px;">
-            地域の開局薬局・薬剤師会・モバイルファーマシーご担当者様：専用システムへのログインは不要です。このまま調剤準備にお使いいただけます。
+        <div class="card" style="margin-top:20px;">
+          <h2 class="card-title" style="margin-bottom:6px;">${inlineIcon('pill')}登録されている地域の対応薬局（ご案内用）</h2>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 8px;">
+            ご自身で薬局へ行ける方への案内や、処方箋の送り先の確認に使えます（お薬手帳があり動ける方は開局中の薬局へ直接ご相談いただけます）。
           </p>
-          <table class="fax-table">
-            <thead>
-              <tr>
-                <th style="width:34px;">No</th>
-                <th style="width:115px;">氏名・年齢</th>
-                <th>お薬・症状メモ</th>
-                <th>かかりつけ・アレルギー</th>
-                <th style="width:165px;">確認医師・区分</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows || '<tr><td colspan="5">対象データがありません</td></tr>'}
-            </tbody>
-          </table>
-          <div style="font-size:0.79rem; color:#475569; margin-top:8px;">
-            ※お薬の受け取り目安時刻を過ぎても来られない場合は、避難所スタッフの巡回で安否確認を行います。
-          </div>
+          ${pharmacyRows}
         </div>
       `;
-
-      const confirmBtn = document.getElementById('btnPrintConfirm');
-      confirmBtn.classList.toggle('guide-highlight', state.scenario.active === 1 && state.scenario.step === 4);
     }
 
-    function confirmPrintPreview() {
+    function markMedsHandedOver(recId) {
+      const rec = state.records.find(r => r.id === recId);
+      if (!rec) return;
+      rec.medsHandedOver = true;
       if (state.scenario.active === 1 && state.scenario.step === 4) {
+        renderAll();
         openCompleteModal(1);
       } else {
-        closeModal();
+        renderAll();
+        showToast(`${rec.name}さんへのお薬を受け渡し済にしました`);
       }
     }
 
     function tplShelterPatrol() {
-      const targets = state.records.filter(r => r.stayType === '車中泊' || r.stayType === '在宅');
+      const targets = state.records.filter(r => (!r.shelterName || r.shelterName === '小石川公民館') && (r.stayType === '車中泊' || r.stayType === '在宅'));
       const hlBoard = (state.scenario.active === 3 && state.scenario.step === 3) ? 'guide-highlight' : '';
 
       const items = targets.map(r => {
@@ -2633,6 +2729,8 @@
       const main = document.getElementById('appMain');
       if (state.doctorStep === 'home') {
         main.innerHTML = tplDoctorHome();
+      } else if (state.doctorStep === 'rx_list') {
+        main.innerHTML = tplDoctorRxList();
       } else if (state.doctorStep === 'profile') {
         main.innerHTML = tplDoctorProfile();
       } else if (state.doctorStep === 'register') {
@@ -2652,6 +2750,8 @@
         const r = state.records.find(rec => rec.id === id);
         return r && r.priority;
       }).length;
+      const doneList = state.records.filter(r => r.status === 'done');
+      const unsentCount = doneList.filter(r => !r.prescriptionSent).length;
       const hlEnter = (state.scenario.active === 2 && state.scenario.step === 1) ? 'guide-highlight' : '';
 
       return `
@@ -2679,6 +2779,16 @@
             </div>
           </button>
 
+          <button class="menu-card" onclick="navigateDoctor('rx_list')">
+            ${iconBox('pill', 'navy')}
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-card-title">診察済み・処方箋の送り先</span>
+                <span class="badge ${unsentCount > 0 ? 'badge-amber' : 'badge-neutral'}">${unsentCount > 0 ? `未送付 ${unsentCount}件` : `${doneList.length}件`}</span>
+              </div>
+            </div>
+          </button>
+
           <button class="menu-card" onclick="navigateDoctor('profile')">
             ${iconBox('user', 'navy')}
             <div class="menu-card-body">
@@ -2694,11 +2804,103 @@
           <p class="home-notes-title">現在の登録情報と補足</p>
           <ul>
             <li><strong>お名前：</strong>${state.doctor.name} ／ <strong>専門：</strong>${state.doctor.specialty} ／ <strong>病院名（任意）：</strong>${state.doctor.clinic || '表示しない（未設定）'}</li>
-            <li>登録されていたお名前・専門・病院名に誤りがある場合は、「登録情報の確認・修正」から医師ご自身ですぐ修正できます。</li>
-            <li><strong>本日の待機に入る：</strong>対応できる時間・件数など4項目を入力すると、待ち時間の長い方（薬切れ優先）から自動で接続されます。</li>
+            <li><strong>診察済み・処方箋の送り先：</strong>複数避難所の診察結果ごとに、紐づく地域の薬局・薬剤師会窓口（未確定なら調整中）を確認できます。薬局が被災している場合は「配送へ変更」して避難所へ通知できます。</li>
+            <li><strong>登録情報の確認・修正：</strong>お名前・専門・病院名（任意）に誤りがある場合は医師ご自身ですぐ修正できます。</li>
           </ul>
         </div>
       `;
+    }
+
+    function tplDoctorRxList() {
+      const doneList = state.records.filter(r => r.status === 'done');
+
+      const items = doneList.map(r => {
+        const hasDest = Boolean(r.rxDestination);
+        return `
+          <div class="item-card ${!hasDest ? 'alert-amber' : ''}">
+            <div class="item-header">
+              <div>
+                <span class="badge badge-navy">${r.shelterName || '小石川公民館'}</span>
+                <strong style="margin-left:6px; font-size:1.05rem;">${r.name}</strong>${r.age ? `（${r.age}歳）` : ''}
+                ${r.ticketNumber ? `<span class="badge badge-neutral" style="margin-left:4px;">${r.ticketNumber}番</span>` : ''}
+              </div>
+              <div>
+                ${r.prescriptionSent
+                  ? `<span class="badge badge-teal">処方箋 送付済</span>`
+                  : `<span class="badge badge-amber">未送付</span>`
+                }
+              </div>
+            </div>
+
+            <div class="item-meta">
+              <div>
+                <strong>処方箋の送り先：</strong>
+                ${hasDest
+                  ? `<span>${r.rxDestination}</span>`
+                  : `<span class="badge badge-amber">送り先調整中（地域薬剤師会の登録待ち）</span>`
+                }
+              </div>
+              <div style="margin-top:6px;">
+                <strong>受け取り方法：</strong>
+                <span class="badge ${r.deliveryMethod === '避難所へ配送' ? 'badge-navy' : 'badge-neutral'}">${r.deliveryMethod || '避難所へ配送'}</span>
+                ${r.deliveryChangedByDoctor ? `<span class="badge badge-amber" style="margin-left:4px;">医師側で配送へ変更済（避難所へ通知済）</span>` : ''}
+              </div>
+              <div style="margin-top:4px;"><strong>相談内容：</strong>${r.symptoms || '-'}</div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
+              ${!hasDest ? `
+                <button class="btn btn-ghost btn-sm" onclick="doctorSetDemoRxDest('${r.id}')">送り先確定を再現（デモ）</button>
+              ` : ''}
+              ${r.deliveryMethod === '薬局へ取りに行く' ? `
+                <button class="btn btn-amber btn-sm" onclick="doctorSwitchToDelivery('${r.id}')">薬局被災等：配送に変更し避難所へ通知</button>
+              ` : ''}
+              ${!r.prescriptionSent ? `
+                <button class="btn btn-teal btn-sm" onclick="doctorMarkRxSent('${r.id}')" ${!hasDest ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''}>
+                  ${inlineIcon('check', true)}処方箋を送付済みにする
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="notice-box notice-teal">
+          ${inlineIcon('info')}
+          <div><strong>複数避難所の診察済み・処方箋の送り先一覧：</strong>診察時に送り先が決まっていない場合も、地域薬剤師会が拠点を登録し次第ここに表示されます。処方内容はこのシステムに残さず、医療機関から直接送付します。</div>
+        </div>
+
+        ${items ? `<div class="pc-list-grid">${items}</div>` : '<div class="card">まだ診察済みの記録はありません。</div>'}
+      `;
+    }
+
+    function doctorSwitchToDelivery(recId) {
+      const rec = state.records.find(r => r.id === recId);
+      if (!rec) return;
+      rec.deliveryMethod = '避難所へ配送';
+      rec.deliveryChangedByDoctor = true;
+      rec.deliveryChangeNote = '希望薬局が被災・休止のため、拠点薬局からの配送へ変更';
+      rec.medsRequested = true;
+      renderAll();
+      showToast(`${rec.name}さんの受け取りを「配送」に変更し、${rec.shelterName || '避難所'}へ通知しました`);
+    }
+
+    function doctorSetDemoRxDest(recId) {
+      const rec = state.records.find(r => r.id === recId);
+      if (!rec) return;
+      rec.rxDestination = `${rec.shelterName || '対象地区'} 担当モバイルファーマシー窓口（FAX: 03-XXXX-2200）`;
+      renderAll();
+      showToast('地域薬剤師会から処方箋の送り先が登録されました（デモ）');
+    }
+
+    function doctorMarkRxSent(recId) {
+      const rec = state.records.find(r => r.id === recId);
+      if (!rec || !rec.rxDestination) return;
+      rec.prescriptionSent = true;
+      rec.medsRequested = true;
+      renderAll();
+      showToast(`${rec.name}さんの処方箋を送付済みにしました（避難所の受け渡し画面に反映）`);
     }
 
     function tplDoctorProfile() {
@@ -2929,10 +3131,10 @@
             ` : ''}
             <label class="checkbox-box" style="margin-bottom:14px;">
               <input id="dLinkMeds" type="checkbox" checked>
-              <span><strong>お薬リクエストに医師名（${getDoctorDisplayLabel(true)}）を連携する</strong></span>
+              <span><strong>診察完了と医師名（${getDoctorDisplayLabel(true)}）を連携する</strong></span>
             </label>
             <div style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
-              ※診療記録はこの仕組みに残さず、医療機関側の通常運用に委ねます。
+              ※処方箋は医師から薬局へ直接送付します。送り先は「診察済み・処方箋の送り先」画面で確認でき、診療記録はこの仕組みに残しません。
             </div>
             <div style="display:flex; justify-content:flex-end;">
               <button class="btn btn-teal btn-lg ${hlFinish}" onclick="doctorFinishCall()">診察を終える</button>
@@ -2958,11 +3160,11 @@
       state.doctor.assignedRecordId = state.waitingQueue[0] || null;
 
       if (state.scenario.active === 2 && state.scenario.step === 4) {
-        navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false, true);
+        navigate({ role: 'doctor', doctorStep: 'rx_list', modal: null }, false, true);
         openCompleteModal(2);
       } else {
-        navigate({ role: 'doctor', doctorStep: 'assigned', modal: null }, false);
-        showToast('診察を完了し、避難所のお薬リクエストへ医師名を連携しました');
+        navigate({ role: 'doctor', doctorStep: 'rx_list', modal: null }, false);
+        showToast('診察を完了しました。処方箋の送り先をこの画面から確認できます');
       }
     }
 
